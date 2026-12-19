@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" alt="APEX" width="100%">
+</p>
+
 # APEX
 
 تطبيق التمرين بتاعك: تمرين، أكل، وتقدّم في مكان واحد.
