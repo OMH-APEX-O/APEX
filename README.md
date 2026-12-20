@@ -1,6 +1,6 @@
-<p align="center">
-  <img src="assets/cover.png" alt="APEX" width="100%">
-</p>
+
+ 
+ 
 
 # APEX
 
@@ -10,24 +10,42 @@ APEX تطبيق O.M.H الشخصي، ومش متاح على Google Play. كل ن
 
 ## آخر إصدار
 
-آخر نسخة هي **0.3.0**. نزّل الـ APK من صفحة [Releases](../../releases/latest)، افتح الملف، واضغط تثبيت. لو التطبيق متثبت عندك، التحديث بيتثبت فوق القديم من غير حذف، وحسابك وبياناتك بيفضلوا زي ما هما.
+آخر نسخة هي **0.3.2**. نزّل الـ APK من صفحة [Releases](../../releases/latest)، افتح الملف، واضغط تثبيت. لو التطبيق متثبت عندك، التحديث بيتثبت فوق القديم من غير حذف، وحسابك وبياناتك بيفضلوا زي ما هما.
 
 ## سجل الإصدارات
 
+- **0.3.2**: رسالة المزود مش متفعّل بقت تحت أزرار Google و Facebook وبتفضل ظاهرة، وبتتبع لغة التطبيق، وشيلنا زرار Microsoft.
+- **0.3.1**: أيقونة جديدة للتطبيق.
 - **0.3.0**: فحص التحديث جوه التطبيق. التطبيق بيقرا آخر إصدار من هنا، ويقولك إن في نسخة جديدة، والتحديث بيتم بضغطة واحدة.
 - **0.2.0**: 13 لغة.
 - **0.1.x**: أول بناء للتطبيق.
 
 ## Releases
 
-كل نسخة ليها Release لوحده، والتاج دايمًا بالشكل `vX.Y.Z`، والـ APK مرفق مع كل Release.
+كل نسخة ليها Release لوحده، والتاج دايمًا بالشكل \`vX.Y.Z\`، والـ APK مرفق مع كل Release.
 
 ## English
 
 APEX is Omar's own fitness app: train, eat, progress. It is not on Google Play, and every version is downloaded straight from this repo.
 
-Latest version: **0.3.0**. Get the APK from [Releases](../../releases/latest), open it and tap Install. An update installs over the version you already have, so your account and data stay.
+Latest version: **0.3.2**. Get the APK from [Releases](../../releases/latest), open it and tap Install. An update installs over the version you already have, so your account and data stay.
 
-History: 0.1.x first build, 0.2.0 thirteen languages, 0.3.0 the in-app update check.
+History: 0.1.x first build, 0.2.0 thirteen languages, 0.3.0 the in-app update check, 0.3.1 the new launcher icon, 0.3.2 the provider notice and the two social buttons.
 
-Convention: one release per version, tag `vX.Y.Z`, APK attached every time.
+Convention: one release per version, tag \`vX.Y.Z\`, APK attached every time.
+
+
+## الكود (Source)
+
+كل الكود اللي بيتبني منه الـ APK موجود في الريبو ده في ملف واحد مضغوط: [`APEX-0.3.2-source.zip`](APEX-0.3.2-source.zip).
+
+- `app/` تطبيق الويب نفسه (HTML/CSS/JS + الفيديو واللوجو).
+- `android/` غلاف الـ WebView: `AndroidManifest.xml`، الجافا، الأيقونات، و`build.sh`.
+- `tools/` سكريبت الملف الواحد وملفات الاختبار.
+- `HANDOFF.md` فيه خطوات البناء والتوقيع والاختبار بالتفصيل.
+
+**مفتاح التوقيع مش موجود في الريبو** (ومينفعش يتحط في ريبو عام). من غيره أي بناء جديد بيتوقّع بشهادة مختلفة ومش هيتثبت فوق النسخة اللي عندك.
+
+## Source
+
+The full source of the current APK is in this repo as one archive: [`APEX-0.3.2-source.zip`](APEX-0.3.2-source.zip). Unzip it and read `HANDOFF.md` for the toolchain, the build and signing commands, and the test suites. The signing keystore is deliberately not committed.
