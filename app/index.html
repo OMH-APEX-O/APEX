@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#08080a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="APEX" />
+<title>APEX</title>
+<link rel="stylesheet" href="css/app.css" />
+<!-- the skip-intro decision is read here, before anything paints, so the very
+     first frame already carries the brand mark at the size the move starts from -->
+<script>try{if(localStorage.getItem('omh.skipIntro')==='1'){document.documentElement.classList.add('skip-intro');
+/* The mark is painted at 128% and stays there until the screen is really his.
+   Starting the pull-back here is what made it invisible: it ran behind the
+   shell's black curtain and was over before the curtain lifted, so all he saw
+   was a still mark and then a jump. The shell calls OMHIntroReveal the moment
+   it drops the curtain, and that is the only place the one move begins. */
+var started=false;
+function reveal(){ if(started) return; started=true;
+  var lk=document.getElementById('introLockup');
+  if(lk){lk.style.transform='';lk.classList.add('is-revealing');} }
+window.OMHIntroReveal=reveal;
+/* a page with no shell (or a shell that never answers) still moves: this is
+   the fallback, never the normal path */
+setTimeout(reveal,1200);
+/* the shell holds a black curtain over the page until the intro says it has a
+   picture; with no video the mark is already painted, so it lifts at once */
+requestAnimationFrame(function(){requestAnimationFrame(function(){
+try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady();}catch(e){}});});}}catch(e){}</script>
+<link rel="preload" as="image" href="assets/logo.jpg" />
+<!-- strings first: every visible word comes from this table -->
+<script src="js/strings.js"></script>
+<!-- guard loaded before the app so any later error still reaches the error screen -->
+<script src="js/error-screen.js"></script>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ 0. INTRO ============ -->
+  <section class="screen screen--intro is-active" id="screen-intro">
+    <!-- no poster attribute on purpose: a still would flash before the first video frame.
+         The element's own #000 background covers the gap, so the intro starts on frame one. -->
+    <video id="introVideo" class="intro__video" src="assets/intro.mp4"
+           playsinline webkit-playsinline preload="auto" disableRemotePlayback
+           controlslist="nodownload noplaybackrate"></video>
+    <!-- a black layer over the video: it is removed on the video's first real
+         frame (is-live), so the player's own play glyph can never be seen -->
+    <div class="intro__cover" id="introCover" aria-hidden="true"></div>
+    <!-- "skip the intro" means no video, not no brand: this mark holds for a
+         moment and then the app opens. The word under it is the same one the
+         sign-in screen carries, so the intro and the app read as one thing. -->
+    <div class="intro__lockup" id="introLockup" aria-hidden="true"
+           style="transform:translate(-50%,-50%) scale(1.28)">
+      <img class="intro__logo" id="introLogo" src="assets/logo.jpg" alt="" />
+      <p class="intro__tag">APEX</p>
+    </div>
+
+    <p class="intro__version" id="introVersion"></p>
+  </section>
+
+  <!-- ============ 1. LANGUAGE ============ -->
+  <section class="screen screen--lang" id="screen-lang">
+    <div class="lang">
+      <button class="lang__back" id="langBack" type="button" hidden aria-label="Back">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <header class="lang__head">
+        <img class="lang__logo" src="assets/logo.jpg" alt="APEX" />
+        <h1 class="lang__title" data-i18n="lang_title">اختار لغتك</h1>
+        <p class="lang__sub" data-i18n="lang_sub">التطبيق هيتكلم لغتك من هنا ورايح.</p>
+      </header>
+
+      <div class="lang__list" id="langList" role="listbox" aria-labelledby="langTitle"></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LOGIN / SIGNUP ============ -->
+  <section class="screen screen--auth" id="screen-auth">
+    <div class="auth">
+
+      <header class="auth__brand">
+        <img class="auth__logo" id="authLogo" src="assets/logo.jpg" alt="APEX" />
+        <p class="auth__tag">APEX</p>
+      </header>
+
+      <div class="tabs" role="tablist" data-i18n-aria="tabs_aria" aria-label="تسجيل الدخول أو إنشاء حساب">
+        <button class="tabs__btn is-active" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="formLogin" data-i18n="login_tab">تسجيل الدخول</button>
+        <button class="tabs__btn" id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="formSignup" data-i18n="signup_tab">إنشاء حساب</button>
+      </div>
+
+      <!-- login -->
+      <form class="form" id="formLogin" novalidate>
+        <label class="field">
+          <span class="field__label" data-i18n="email_label">البريد الإلكتروني</span>
+          <input class="field__input" id="loginEmail" type="email" inputmode="email" autocomplete="email"
+                 dir="ltr" placeholder="name@example.com" autocapitalize="off" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span class="field__label" data-i18n="password_label">كلمة السر</span>
+          <span class="field__wrap">
+            <input class="field__input" id="loginPassword" type="password" autocomplete="current-password"
+                   dir="ltr" placeholder="••••••••" />
+            <button class="field__eye" type="button" data-eye="loginPassword" data-i18n-aria="show_password" aria-label="إظهار كلمة السر">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5c-5.5 0-9.6 4.2-10.8 6.2a1.5 1.5 0 0 0 0 1.6C2.4 14.8 6.5 19 12 19s9.6-4.2 10.8-6.2a1.5 1.5 0 0 0 0-1.6C21.6 9.2 17.5 5 12 5zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.2a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z"/></svg>
+            </button>
+          </span>
+        </label>
+        <p class="form__error" id="loginError" role="alert" hidden></p>
+        <button class="btn btn--gold" id="loginSubmit" type="submit" data-i18n="login_submit">تسجيل الدخول</button>
+        <button class="link" id="forgotLink" type="button" data-i18n="forgot_link">نسيت كلمة السر؟</button>
+      </form>
+
+      <!-- signup -->
+      <form class="form" id="formSignup" hidden novalidate>
+        <label class="field">
+          <span class="field__label" data-i18n="name_label">الاسم</span>
+          <input class="field__input" id="signupName" type="text" autocomplete="name" data-i18n-ph="name_placeholder" placeholder="اسمك" />
+        </label>
+        <label class="field">
+          <span class="field__label" data-i18n="email_label">البريد الإلكتروني</span>
+          <input class="field__input" id="signupEmail" type="email" inputmode="email" autocomplete="email"
+                 dir="ltr" placeholder="name@example.com" autocapitalize="off" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span class="field__label"><span data-i18n="password_label">كلمة السر</span> <em class="field__hint" data-i18n="pw_hint_min">(٨ حروف على الأقل)</em></span>
+          <span class="field__wrap">
+            <input class="field__input" id="signupPassword" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••••" />
+            <button class="field__eye" type="button" data-eye="signupPassword" data-i18n-aria="show_password" aria-label="إظهار كلمة السر">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5c-5.5 0-9.6 4.2-10.8 6.2a1.5 1.5 0 0 0 0 1.6C2.4 14.8 6.5 19 12 19s9.6-4.2 10.8-6.2a1.5 1.5 0 0 0 0-1.6C21.6 9.2 17.5 5 12 5zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.2a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z"/></svg>
+            </button>
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label" data-i18n="confirm_password_label">تأكيد كلمة السر</span>
+          <input class="field__input" id="signupPassword2" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••••" />
+        </label>
+        <div class="field">
+          <span class="field__label" data-i18n="gender_label">النوع</span>
+          <div class="seg" id="signupGender" role="radiogroup" aria-label="gender_label">
+            <button class="seg__btn" type="button" data-gender="m" role="radio" aria-checked="false"><span data-i18n="gender_male">ذكر</span></button>
+            <button class="seg__btn" type="button" data-gender="f" role="radio" aria-checked="false"><span data-i18n="gender_female">أنثى</span></button>
+          </div>
+        </div>
+        <div class="accept" id="acceptRow">
+          <input class="accept__input" id="acceptLegal" type="checkbox" aria-labelledby="signupLegal" />
+          <p class="legal-line" id="signupLegal"></p>
+        </div>
+
+        <p class="form__error" id="signupError" role="alert" hidden></p>
+        <button class="btn btn--gold" id="signupSubmit" type="submit" data-i18n="signup_submit">إنشاء الحساب</button>
+      </form>
+
+      <div class="or"><span data-i18n="or_continue">أو تابع باستخدام</span></div>
+      <div class="social">
+        <button class="social__btn" type="button" id="btnGoogleLogin" aria-label="المتابعة عبر Google">
+          <svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span id="googleLoginLabel">المتابعة عبر Google</span>
+        </button>
+      </div>
+      <p class="form__error" id="googleLoginError" role="alert" hidden></p>
+      <p class="legal-line legal-line--passive" id="googlePassive" hidden></p>
+      <!-- first Google sign-in: the account is not created until name, gender
+           and consent are in hand, exactly like the email form -->
+      <div class="form gfinish" id="googleFinish" hidden>
+        <h2 class="page__title" data-i18n="google_finish_title">كمّل بياناتك</h2>
+        <p class="page__sub" data-i18n="google_finish_sub">محتاجين اسمك ونوعك قبل ما نبدأ.</p>
+        <label class="field">
+          <span class="field__label" data-i18n="name_label">الاسم</span>
+          <input class="field__input" id="googleName" type="text" autocomplete="name" />
+        </label>
+        <div class="field">
+          <span class="field__label" data-i18n="gender_label">النوع</span>
+          <div class="seg" id="googleGender" role="radiogroup" aria-label="gender_label">
+            <button class="seg__btn" type="button" data-gender="m" role="radio" aria-checked="false"><span data-i18n="gender_male">ذكر</span></button>
+            <button class="seg__btn" type="button" data-gender="f" role="radio" aria-checked="false"><span data-i18n="gender_female">أنثى</span></button>
+          </div>
+        </div>
+        <div class="accept" id="acceptRowG">
+          <input class="accept__input" id="acceptLegalG" type="checkbox" aria-labelledby="googleLegal" />
+          <p class="legal-line" id="googleLegal"></p>
+        </div>
+        <p class="form__error" id="googleFinishError" role="alert" hidden></p>
+        <button class="btn btn--gold" id="googleFinishBtn" type="button" data-i18n="google_finish_btn">كمّل الحساب</button>
+      </div>
+
+
+      <button class="langbtn" id="authLangBtn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0 0c2.5-2.4 3.8-5.5 3.8-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3M3.4 9h17.2M3.4 15h17.2"/></svg>
+        <span id="authLangName">العربية</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 3. FORGOT PASSWORD ============ -->
+  <section class="screen screen--auth" id="screen-forgot">
+    <div class="auth">
+      <header class="auth__brand auth__brand--slim">
+        <img class="auth__logo auth__logo--slim" src="assets/logo.jpg" alt="APEX" />
+      </header>
+
+      <h1 class="page__title" data-i18n="forgot_title">نسيت كلمة السر</h1>
+      <p class="page__sub" data-i18n="forgot_sub">اكتب بريدك الإلكتروني.</p>
+
+      <form class="form" id="formForgotEmail" novalidate>
+        <label class="field">
+          <span class="field__label" data-i18n="email_label">البريد الإلكتروني</span>
+          <input class="field__input" id="forgotEmail" type="email" inputmode="email" autocomplete="email"
+                 dir="ltr" placeholder="name@example.com" autocapitalize="off" spellcheck="false" />
+        </label>
+        <p class="form__error" id="forgotError" role="alert" hidden></p>
+        <p class="note" id="forgotSent" role="status" data-i18n="forgot_sent" hidden></p>
+        <button class="btn btn--gold" id="forgotSubmit" type="submit" data-i18n="forgot_submit">ابعت لينك الاستعادة</button>
+        <button class="link" id="forgotBack" type="button" data-i18n="forgot_back_login">رجوع لتسجيل الدخول</button>
+      </form>
+
+      <p class="auth__legal" data-i18n="forgot_legal">استخدم اللينك اللي هيوصلك في بريدك.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. HOME ============ -->
+  <section class="screen screen--home" id="screen-home">
+    <header class="home__head">
+      <div class="home__cover">
+        <img class="home__cover-img" id="homeCoverImg" src="assets/cover-default.jpg" alt="" />
+        <span class="home__cover-shade" aria-hidden="true"></span>
+      </div>
+      <span class="home__avatar" id="homeAvatar" aria-hidden="true">OMH</span>
+      <p class="home__hi" id="homeHi">أهلاً بيك</p>
+      <h1 class="home__name" id="homeName">—</h1>
+    </header>
+
+    <div class="home__body">
+      <button class="hero" id="heroCard" type="button">
+        <span class="hero__blur" aria-hidden="true"><img id="heroBlurImg" src="assets/models/male-verified.png" alt="" /><span class="hero__scrim"></span></span>
+        <span class="hero__photo"><img id="heroPhotoImg" src="assets/models/male-verified.png" alt="" /></span>
+        <span class="hero__text st-wait" id="heroText">
+          <span class="hero__eyebrow" id="heroEyebrow">حسابك</span>
+          <span class="hero__title" id="heroTitle">فعّل حسابك</span>
+          <span class="hero__mail" id="heroMail">—</span>
+        </span>
+      </button>
+
+      <button class="hrow" id="btnProfile" type="button">
+        <span class="hrow__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></span>
+        <span class="hrow__label" data-i18n="profile_title">البروفايل</span>
+        <span class="hrow__sub" data-i18n="home_profile_sub">الاسم وكلمة السر</span>
+        <svg class="hrow__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <button class="hrow" id="homeLangBtn" type="button">
+        <span class="hrow__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0 0c2.5-2.4 3.8-5.5 3.8-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3M3.4 9h17.2M3.4 15h17.2"/></svg></span>
+        <span class="hrow__label" data-i18n="home_lang_label">اللغة</span>
+        <span class="hrow__sub" id="homeLangName">العربية</span>
+        <svg class="hrow__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <button class="hrow" id="btnComplaint" type="button">
+        <span class="hrow__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5h18v11H3zM3.6 7.2l8.4 6 8.4-6"/></svg></span>
+        <span class="hrow__label" data-i18n="complaint_btn">الإبلاغ عن مشكلة</span>
+        <svg class="hrow__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <button class="btn btn--quiet" id="btnLogout" type="button" data-i18n="logout_btn">تسجيل الخروج</button>
+
+      <p class="home__foot" id="homeFoot">APEX · 0.3.15</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. VERIFY EMAIL ============ -->
+  <section class="screen screen--auth" id="screen-verify">
+    <div class="auth">
+      <header class="auth__brand auth__brand--slim">
+        <img class="auth__logo" src="assets/logo.jpg" alt="APEX" />
+      </header>
+
+      <h1 class="page__title" data-i18n-g="verify_title">فعّل بريدك</h1>
+      <p class="page__sub" id="verifyBody">—</p>
+      <p class="note" data-i18n="verify_note">التفعيل مش شرط عشان تستخدم التطبيق دلوقتي.</p>
+
+      <p class="form__error" id="verifyError" role="alert" hidden></p>
+      <p class="note" id="verifyStatus" role="status" hidden></p>
+
+      <button class="btn btn--gold" id="verifyResend" type="button" data-i18n-g="verify_resend">ابعت اللينك تاني</button>
+      <button class="btn btn--ghost" id="verifyCheck" type="button" data-i18n-g="verify_check">دخلت بالفعل</button>
+      <button class="btn btn--quiet" id="verifyLater" type="button" data-i18n-g="verify_later">بعدين</button>
+    </div>
+  </section>
+
+  <!-- ============ 6. PROFILE ============ -->
+  <section class="screen screen--auth" id="screen-profile">
+    <div class="auth">
+      <div class="topbar">
+        <button class="topbar__back" id="profileBack" type="button" data-i18n-aria="back" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 class="topbar__title" data-i18n="profile_title">البروفايل</h1>
+      </div>
+
+      <div class="who">
+        <span class="who__avatar" id="profileAvatar" aria-hidden="true">A</span>
+        <span class="who__meta">
+          <span class="who__name" id="profileName">—</span>
+          <span class="who__email" id="profileEmail">—</span>
+        </span>
+        <button class="chip chip--state" id="profileVerified" type="button" hidden>—</button>
+      </div>
+
+      <section class="block">
+        <h2 class="block__title" data-i18n="profile_name_section">الاسم</h2>
+        <label class="field">
+          <input class="field__input" id="profileNameInput" type="text" autocomplete="name" maxlength="60" />
+        </label>
+        <p class="form__error" id="profileNameError" role="alert" hidden></p>
+        <button class="btn btn--gold" id="profileSaveName" type="button" data-i18n-g="profile_save_name">احفظ الاسم</button>
+      </section>
+
+      <section class="block">
+        <h2 class="block__title" data-i18n="profile_photo_section">الصورة الشخصية</h2>
+        <div class="coverpick">
+          <span class="avatarpick" id="profileAvatarPreview">ع</span>
+          <div class="pickrow">
+            <button class="btn btn--gold coverpick__btn" id="profilePhotoPick" type="button">اختار صورة</button>
+            <button class="btn btn--ghost coverpick__btn" id="profilePhotoEdit" type="button" hidden>عدّل الصورة</button>
+            <button class="btn btn--ghost coverpick__btn" id="profilePhotoView" type="button" hidden>شوف الصورة</button>
+            <button class="btn btn--ghost coverpick__btn pickrow__clear" id="profilePhotoClear" type="button" data-i18n="profile_photo_clear" hidden>شيل الصورة</button>
+          </div>
+          <input id="profilePhotoInput" type="file" accept="image/*" hidden />
+          <p class="form__error" id="profilePhotoError" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="block__title" data-i18n="profile_cover_section">صورة الغلاف</h2>
+        <div class="coverpick">
+          <img class="coverpick__img" id="profileCoverImg" src="assets/cover-default.jpg" alt="" />
+          <div class="pickrow">
+            <button class="btn btn--gold coverpick__btn" id="profileCoverPick" type="button">اختار صورة</button>
+            <button class="btn btn--ghost coverpick__btn" id="profileCoverEdit" type="button" hidden>عدّل الصورة</button>
+            <button class="btn btn--ghost coverpick__btn" id="profileCoverView" type="button" hidden>شوف الصورة</button>
+            <button class="btn btn--ghost coverpick__btn pickrow__clear" id="profileCoverClear" type="button" data-i18n="profile_cover_clear" hidden>شيل الصورة</button>
+          </div>
+          <input id="profileCoverInput" type="file" accept="image/*" hidden />
+          <p class="form__error" id="profileCoverError" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="block__title" data-i18n="gender_label">النوع</h2>
+        <div class="seg" id="profileGender" role="radiogroup" aria-label="gender_label">
+            <button class="seg__btn" type="button" data-gender="m" role="radio" aria-checked="false"><span data-i18n="gender_male">ذكر</span></button>
+            <button class="seg__btn" type="button" data-gender="f" role="radio" aria-checked="false"><span data-i18n="gender_female">أنثى</span></button>
+          </div>
+          <p class="field__note" data-i18n="gender_hint">النوع بيحدد شكل التطبيق والكلام اللي بيخاطبك.</p>
+      </section>
+
+      <section class="block">
+        <h2 class="block__title" data-i18n="profile_pw_section">تغيير كلمة السر</h2>
+        <label class="field">
+          <span class="field__label" data-i18n="profile_current_pw">كلمة السر الحالية</span>
+          <input class="field__input" id="profilePwNow" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••" />
+        </label>
+        <label class="field">
+          <span class="field__label" data-i18n="new_password_label">كلمة السر الجديدة</span>
+          <input class="field__input" id="profilePwNew" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••••" />
+        </label>
+        <label class="field">
+          <span class="field__label" data-i18n="confirm_new_password_label">تأكيد كلمة السر الجديدة</span>
+          <input class="field__input" id="profilePwNew2" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••••" />
+        </label>
+        <p class="form__error" id="profilePwError" role="alert" hidden></p>
+        <button class="btn btn--gold" id="profileChangePw" type="button" data-i18n-g="profile_change_pw">غيّر كلمة السر</button>
+      </section>
+
+      <section class="block" id="profileSettings">
+        <h2 class="block__title" data-i18n="settings_section">الإعدادات</h2>
+        <button class="row" id="settingsLang" type="button">
+          <span class="row__label" data-i18n="settings_lang">اللغة</span>
+          <span class="row__value" id="settingsLangValue">العربية</span>
+          <svg class="row__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="row row--switch">
+          <span class="row__text">
+            <span class="row__label" data-i18n="settings_skip_intro">تخطّي المقدمة</span>
+            <span class="row__sub" data-i18n="settings_skip_intro_sub">التطبيق يبدأ من غير فيديو</span>
+          </span>
+          <button class="db" id="settingsSkipIntro" type="button" role="switch" aria-checked="false" aria-labelledby="settingsSkipIntroLabel">
+            <span class="db__track" aria-hidden="true"><span class="db__light"></span><span class="db__knob"><i></i><i></i></span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="block__title" data-i18n="profile_legal_section">الشروط والخصوصية</h2>
+        <button class="row" id="profileTerms" type="button">
+          <span class="row__label" data-i18n="terms_title">شروط الاستخدام</span>
+          <svg class="row__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button class="row" id="profilePrivacy" type="button">
+          <span class="row__label" data-i18n="privacy_title">سياسة الخصوصية</span>
+          <svg class="row__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </section>
+
+      <section class="block block--danger">
+        <p class="del__google" id="profileGoogleLine"></p>
+        <button class="btn btn--danger" id="btnDeleteAccount" type="button">حذف الحساب</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ 7. TERMS / PRIVACY ============ -->
+  <section class="screen screen--auth" id="screen-legal">
+    <div class="auth">
+      <div class="topbar">
+        <button class="topbar__back" id="legalBack" type="button" data-i18n-aria="back" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 class="topbar__title" id="legalTitle">—</h1>
+      </div>
+      <p class="legal__updated" id="legalUpdated">—</p>
+      <article class="legal" id="legalBody"></article>
+    </div>
+  </section>
+
+</div><!-- /app -->
+
+<!-- toast -->
+<div class="toast" id="toast" hidden>
+  <div class="toast__inner" role="status" aria-live="assertive">
+    <span class="toast__icon" aria-hidden="true">!</span>
+    <span id="toastText"></span>
+  </div>
+</div>
+
+
+  <!-- ============ delete account: full-bleed, gender-matched model ============ -->
+  <section class="screen screen--bleed" id="screen-confirm">
+    <div class="bleed">
+      <img class="bleed__photo bleed__photo--baked" id="confirmModel" src="assets/models/male-ask.jpg" alt="" />
+      <div class="bleed__body">
+        <h1 class="bleed__title" id="confirmTitle">هتحذف حسابك؟</h1>
+        <p class="bleed__sub" id="confirmBody">هيتم حذف حسابك وبياناتك كلها.</p>
+        <button class="btn btn--danger" id="confirmYes" type="button">نعم</button>
+        <button class="btn btn--outline" id="confirmNo" type="button">لا</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen screen--bleed screen--bleed-flat" id="screen-reason">
+    <div class="del">
+      <div class="del__head">
+        <button class="topbar__back" id="reasonBack" type="button" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 class="del__title" id="reasonTitle">ليه هتحذف حسابك؟</h1>
+      </div>
+      <p class="del__sub" id="reasonSub">اختار سبب، وساعدنا نحسن التطبيق.</p>
+      <div class="del__list" id="reasonList" role="radiogroup"></div>
+      <p class="reason-google" id="reasonGoogle"></p>
+      <p class="form__error" id="reasonError" role="alert" hidden></p>
+      <label class="field del__free" id="reasonOtherField" hidden>
+        <input class="field__input" id="reasonOther" type="text" maxlength="200" />
+      </label>
+      <button class="btn btn--danger" id="reasonDelete" type="button">احذف الحساب</button>
+    </div>
+  </section>
+
+  <!-- the farewell: a card laid over whatever screen is open, never a screen
+       of its own. Fixed markup, fixed size, no viewport units, nothing read
+       from the account. It is only ever shown after the deletion succeeded. -->
+  <div class="bye" id="screen-deleted" role="dialog" aria-modal="true" aria-labelledby="deletedTitle" hidden>
+    <div class="bleed">
+      <img class="bleed__photo bleed__photo--baked" id="deletedModel" src="assets/models/male-bye.jpg" alt="" />
+      <div class="bleed__body">
+        <h1 class="bleed__title" id="deletedTitle">تم حذف حسابك</h1>
+        <p class="bleed__sub" id="deletedBody">نتمنى رجوعك مرة تانية.</p>
+        <button class="btn btn--gold bye__ok" id="deletedOk" type="button">تمام</button>
+      </div>
+    </div>
+  </div>
+
+<!-- update page: a full page of its own, shown after the intro when a newer
+     release is out. The picture keeps its own shape (never cropped) and
+     dissolves into the page's black at its bottom edge with the same soft
+     mask the account screens use; the words begin on clean black. -->
+<section class="upd" id="updatePage" role="dialog" aria-modal="true" aria-labelledby="updateTitle" hidden>
+  <div class="upd__hero"><img class="upd__pic" id="updatePic" src="assets/models/male-verified.png" alt="" /></div>
+  <div class="upd__sheet">
+    <p class="upd__kicker"><span class="upd__dot" aria-hidden="true"></span><span data-i18n="update_page_kicker">فيه تحديث جديد</span></p>
+    <h1 class="upd__title" id="updateTitle" data-i18n="update_page_title">نسخة أحدث جاهزة للتثبيت</h1>
+    <p class="upd__ver" id="updateVer">الإصدار 0.3.48</p>
+    <ul class="upd__notes" id="updateNotes" hidden></ul>
+    <div class="upd__spacer"></div>
+    <p class="upd__status" id="updateStatus" role="status" aria-live="polite"></p>
+    <button class="btn btn--gold upd__go" id="updateBtn" type="button" data-i18n="update_btn">نزّل التحديث</button>
+    <button class="upd__later" id="updateLater" type="button" data-i18n="update_later">تخطى</button>
+  </div>
+</section>
+
+<noscript><p style="padding:24px;font-family:sans-serif" data-i18n="noscript">التطبيق محتاج JavaScript.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/update.js"></script>
+<script src="js/delete.js"></script>
+<script src="js/crop.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/firebase-auth.js"></script>
+<script src="js/app.js"></script>
+<!-- viewing the picture he already set -->
+<div class="picview" id="picView" role="dialog" aria-modal="true" hidden>
+  <img class="picview__img" id="picViewImg" alt="" />
+  <button class="btn btn--gold picview__close" id="picViewClose" type="button">إغلاق</button>
+</div>
+
+<!-- one crop modal for both pictures: the frame is the shape the picture will be -->
+<div class="crop" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropTitle" hidden>
+  <div class="crop__panel">
+    <h2 class="crop__title" id="cropTitle">عدّل الصورة</h2>
+    <div class="crop__frame" id="cropFrame" data-shape="square">
+      <img class="crop__img" id="cropImg" alt="" />
+    </div>
+    <p class="crop__hint" id="cropHint">اسحب الصورة لتظبيطها، وكبّرها بإصبعين</p>
+    <div class="crop__actions">
+      <button class="btn btn--gold" id="cropUse" type="button">استخدم الصورة</button>
+      <button class="btn btn--ghost" id="cropCancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

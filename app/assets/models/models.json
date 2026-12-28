@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "note": "Permanent character assets for APEX. Two recurring characters used on the home card, the welcome message and the guided client tour. Colour grade: midway between original render and first soften pass (strength 0.21). Names chosen by the user: Maro (male), Bebo (female), Latin letters as written.",
+  "characters": {
+    "male": {
+      "display_name": "Maro",
+      "display_name_status": "chosen",
+      "verified": "male-verified.png",
+      "waiting": "male-waiting.png",
+      "source_render": "../../../model-originals/male-verified-src.png",
+      "source_render_waiting": "../../../model-originals/male-waiting-src.png",
+      "appearance": "half-body, black fitted tank top, gold gym lighting"
+    },
+    "female": {
+      "display_name": "Bebo",
+      "display_name_status": "chosen",
+      "verified": "female-verified.png",
+      "waiting": "female-waiting.png",
+      "source_render": "../../../model-originals/female-verified-src.png",
+      "source_render_waiting": "../../../model-originals/female-waiting-src.png",
+      "appearance": "half-body, black fitted tank covering midriff, gold gym lighting"
+    }
+  }
+}

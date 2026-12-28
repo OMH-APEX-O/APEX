@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application' version '8.8.2'
+}
+
+def webId = providers.environmentVariable('GOOGLE_WEB_CLIENT_ID').orElse('').get()
+def firebaseKey = providers.environmentVariable('FIREBASE_WEB_API_KEY').orElse('').get()
+if (webId && !(webId ==~ /[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com/)) throw new GradleException('Invalid Google Web OAuth client ID')
+if (firebaseKey && !(firebaseKey ==~ /AIza[A-Za-z0-9_-]{35}/)) throw new GradleException('Invalid Firebase client configuration')
+
+android {
+    namespace 'com.omh.fitness'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'com.omh.fitness'
+        minSdk 21
+        targetSdk 34
+        versionCode 55
+        versionName '0.3.48'
+        resValue 'string', 'firebase_web_api_key', firebaseKey
+        resValue 'string', 'google_web_client_id', webId
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['java']
+            res.srcDirs = ['res']
+            assets.srcDirs = [layout.buildDirectory.dir('web-stage/assets').get().asFile]
+        }
+    }
+}
+
+tasks.register('stageWebAssets', Sync) {
+    from('../app') { exclude('README.md') }
+    into(layout.buildDirectory.dir('web-stage/assets/www'))
+}
+tasks.named('preBuild').configure { dependsOn('stageWebAssets') }
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-auth:21.1.1'
+    implementation 'androidx.credentials:credentials:1.3.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}

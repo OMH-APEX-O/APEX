@@ -1,0 +1,1592 @@
+/* ============================================================
+   APEX - fitness app, stage 1
+   Dark + gold, Arabic RTL, phone first. No external assets.
+   ============================================================ */
+
+@font-face{
+  font-family:"APEX Display";font-style:normal;font-weight:800;font-display:block;
+  src:url("../assets/fonts/cairo-800-ar.woff2") format("woff");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+@font-face{
+  font-family:"APEX Display";font-style:normal;font-weight:800;font-display:block;
+  src:url("../assets/fonts/cairo-800-latin.woff2") format("woff");
+}
+/* the initial in the default picture: a real Arabic face with room for the
+   tails of ع ج ح ي, not a system font that clips them at the circle's edge */
+@font-face{
+  font-family:"APEX Initial";font-style:normal;font-weight:700;font-display:block;
+  src:url("../assets/fonts/amiri-initial.woff") format("woff");
+}
+
+:root{
+  --bg:#08080a;
+  --panel:#121218;
+  --panel-2:#1a1a22;
+  --line:rgba(216,180,92,.22);
+  --line-strong:rgba(216,180,92,.48);
+  --gold:#d8b45c;
+  --gold-2:#f4d98f;
+  --gold-deep:#a8813a;
+  --text:#f4efe3;
+  --muted:#9b968b;
+  --danger:#e2705f;
+  --ok:#6dbb77;
+  --radius:16px;
+  --tap:54px;
+  --font:"Noto Kufi Arabic","Cairo","Tajawal","Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",sans-serif;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+
+/* no visible scrollbars anywhere; scrolling itself is untouched */
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0;height:0;display:none;background:transparent}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-thumb{background:transparent;border:0}
+
+html{height:100%;background:var(--bg)}
+body{
+  margin:0;min-height:100%;
+  font-family:var(--font);
+  color:var(--text);
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(120,86,26,.45) 0%, rgba(8,8,10,0) 60%),
+    radial-gradient(80% 50% at 100% 100%, rgba(96,66,18,.28) 0%, rgba(8,8,10,0) 65%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+
+.app{min-height:100dvh}
+
+/* ---------- screens ---------- */
+.screen{display:none;min-height:100dvh;flex-direction:column}
+.screen.is-active{display:flex}
+
+/* per-language fonts: the CJK ones need a stack that actually has the glyphs */
+html[lang="zh"]{--font:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Heiti SC","Droid Sans Fallback",system-ui,sans-serif}
+html[lang="ja"]{--font:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic","Meiryo","Droid Sans Fallback",system-ui,sans-serif}
+html[lang="ko"]{--font:"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","NanumGothic","Apple SD Gothic Neo","Droid Sans Fallback",system-ui,sans-serif}
+html[lang="fa"]{--font:"Vazirmatn","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+html[lang="ru"]{--font:"Noto Sans","Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+html[lang="de"],html[lang="fr"],html[lang="it"],html[lang="es"],html[lang="nl"],html[lang="tr"],html[lang="en"]{--font:"Noto Sans","Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+
+/* ---------- intro ---------- */
+.screen--intro{
+  position:fixed;inset:0;height:100vh;height:100dvh;background:#000;overflow:hidden;padding:0;
+  align-items:center;justify-content:center;
+}
+.intro__video{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  background:#000;background-color:#000;border:0;outline:0;
+  -webkit-appearance:none;appearance:none;
+  /* invisible until the element has a real frame: no placeholder, no grey box */
+  opacity:0;transition:opacity .16s linear;
+}
+.screen--intro.is-live .intro__video{opacity:1}
+/* every native media control Chromium can paint on a video element */
+.intro__video::-webkit-media-controls,
+.intro__video::-webkit-media-controls-enclosure,
+.intro__video::-webkit-media-controls-panel,
+.intro__video::-webkit-media-controls-play-button,
+.intro__video::-webkit-media-controls-start-playback-button,
+.intro__video::-webkit-media-controls-overlay-play-button,
+.intro__video::-webkit-media-controls-current-time-display,
+.intro__video::-webkit-media-controls-time-remaining-display,
+.intro__video::-webkit-media-controls-timeline,
+.intro__video::-webkit-media-controls-volume-slider{display:none !important;-webkit-appearance:none}
+.intro__cover{position:absolute;inset:0;background:#000;z-index:3;pointer-events:none}
+/* the mark and its word are one lockup: the entrance scales the pair together,
+   and the word sits under the mark exactly as it does on the sign-in screen */
+.intro__lockup{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:296px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  z-index:2;opacity:0;transition:opacity .3s ease;
+}
+.intro__logo{display:block;width:100%;height:auto;mix-blend-mode:screen}  /* the artwork sits on black */
+.intro__tag{margin:0;font-size:11.5px;letter-spacing:3px;color:var(--gold);opacity:.85;font-weight:600;line-height:1}
+.screen--intro.is-logo .intro__lockup{opacity:1}
+.screen--intro.is-logo .intro__version{opacity:1}
+.screen--intro.is-live .intro__cover{display:none}
+.intro__version{
+  position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;margin:0;text-align:center;
+  color:rgba(244,239,227,.52);font-size:11.5px;letter-spacing:.6px;line-height:1;
+  font-variant-numeric:tabular-nums;pointer-events:none;z-index:2;
+  opacity:0;transition:opacity .3s ease;
+}
+/* the version line belongs to the intro: it appears with the first frame,
+   so a video that never starts can never leave it alone on a black screen */
+.screen--intro.is-live .intro__version{opacity:1}
+
+/* ---------- skip the intro: the mark is the first thing painted (0.3.37) ----------
+   "شفت شاشة سوداء قبل اللوجو" - the black frame was the boot: the intro painted
+   its own black ground while the app was still reading storage, and only then did
+   the mark fade in. The html class is set by a script in the head, before the
+   first paint, so the first frame already has the mark on it: no video, no cover,
+   no fade, nothing black in front of it. */
+html.skip-intro .screen--intro{background:#000}
+html.skip-intro .intro__video,
+html.skip-intro .intro__cover{display:none !important}
+/* The mark is already on the launch frame at 128%. The intro's first frame is
+   that same 128%, set here rather than animated, so there is no jump and no
+   second run: the motion starts once, on the frame after the mark is painted,
+   when the script adds .is-revealing. A CSS animation cannot do this: it starts
+   when the stylesheet applies, finishes behind the launch frame, and then plays
+   again from the top the moment the page becomes visible. */
+html.skip-intro .intro__lockup{opacity:1;transition:none;transform:translate(-50%,-50%) scale(1.28)}
+html.skip-intro .intro__lockup.is-revealing{
+  transform:translate(-50%,-50%) scale(1);
+  transition:transform .9s cubic-bezier(.16,.84,.24,1);
+}
+html.skip-intro .intro__version{opacity:1;transition:none}
+
+/* the plain ground the app falls back to if the painted one ever takes the
+   WebView's renderer down with it */
+html.safe-ground .screen--lang,html.safe-ground .screen--auth{background-image:none;background-color:#050505}
+
+/* the diagnostic strip: what the last run did before it stopped, on screen */
+#diagStrip{
+  position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;
+  padding:10px 12px;border-radius:10px;
+  background:rgba(120,20,20,.94);border:1px solid rgba(255,120,120,.6);
+  color:#fff;font:12px/1.5 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;
+  max-height:38vh;overflow:auto;word-break:break-word;
+}
+
+/* ---------- language ---------- */
+/* he sent a picture of this screen and said "put this one exactly": its own
+   black ground with the gold rays in the four corners, a bigger logo, a bigger
+   title, and cards with a bright gold edge and a dark gloss inside. Only this
+   screen changes; every other screen keeps the ground it had. */
+.screen--lang{
+  justify-content:flex-start;overflow-y:auto;background-color:#050505;
+  background-image:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+    url(../assets/lang-bg.svg);
+  background-position:0 0,center center;
+  background-size:auto,cover;
+  background-repeat:repeat,no-repeat;
+}
+.lang{
+  position:relative;width:100%;max-width:520px;margin:0 auto;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(26px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:16px;
+}
+.lang__back{
+  position:absolute;inset-inline-start:16px;top:calc(18px + env(safe-area-inset-top));
+  width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--text);
+}
+[dir="rtl"] .lang__back svg{transform:scaleX(-1)}
+.lang__head{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;margin-top:0}
+.lang__logo{width:min(70%,261px);height:auto;display:block;mix-blend-mode:screen}
+.lang__title{margin:4px 0 0;font-size:25px;font-weight:800;letter-spacing:.2px}
+.lang__sub{margin:8px 0 0;color:#c9c6bf;font-size:14px;line-height:1.55;max-width:34ch}
+.lang__list{display:grid;grid-template-columns:1fr 1fr;gap:9.5px;margin-top:4px}
+.lang__item{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:0 14px;
+  border:1px solid rgba(216,180,92,.85);border-radius:12px;color:var(--text);
+  background:linear-gradient(180deg,#0d0d0d 0%,#030301 100%);
+  font:inherit;font-size:16px;text-align:start;cursor:pointer;
+}
+/* the card is the flag, all of it: nothing is laid over the cloth. The name is
+   white on the flags that carry a dark band behind it and near-black on the
+   light ones, decided per country when the cloth was made. */
+.lang__item:active{filter:brightness(1.18)}
+.lang__item.is-on{border-color:var(--gold-2)}
+.lang__flag{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden}
+.lang__flag img{width:100%;height:100%;object-fit:fill;display:block}
+.lang__cut{display:none}
+.lang__native{position:relative;z-index:2;flex:1;font-weight:600;line-height:1.35;text-align:center;unicode-bidi:plaintext;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.lang__check{position:relative;z-index:2;width:18px;height:18px;color:var(--gold-2);opacity:0;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+.lang__item.is-lightbg{color:#0a0a0a}
+.lang__item.is-lightbg .lang__native{text-shadow:0 1px 2px rgba(255,255,255,.55)}
+.lang__item.is-lightbg .lang__check{color:#6d4f10;filter:drop-shadow(0 1px 1px rgba(255,255,255,.5))}
+.lang__item.is-on .lang__check{opacity:1}
+
+.langbtn{
+  display:inline-flex;align-items:center;gap:8px;align-self:center;min-height:44px;padding:0 14px;
+  border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);
+  font:inherit;font-size:13px;cursor:pointer;
+}
+.langbtn:active{background:rgba(255,255,255,.04)}
+
+/* ---------- auth ---------- */
+/* The whole form has to fit the phone without scrolling: small brand row,
+   tight gaps, 50px fields. When the keyboard opens the viewport gets short,
+   so .is-typing drops the brand row and the tabs to keep the form in view. */
+/* He asked for the sign-in screen to carry the same golden streaks as the
+   language screen - "زيها كده" - so the two read as one app. The streaks, the
+   direction, the strength and the fabric weave are the language screen's own
+   layers, unchanged; only the ground under them is new here. */
+.screen--auth{
+  justify-content:flex-start;overflow-y:auto;scroll-padding-bottom:16px;max-height:100dvh;
+  background-color:#050505;
+  background-image:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+    url(../assets/lang-bg.svg);
+  background-position:0 0,center center;
+  background-size:auto,cover;
+  background-repeat:repeat,no-repeat;
+}
+.auth{
+  width:100%;max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:12px;
+}
+.auth__brand{display:flex;flex-direction:column;align-items:center;gap:10px}
+.auth__logo{
+  width:min(58%,220px);height:auto;display:block;margin:0 auto;
+  border:0;border-radius:0;box-shadow:none;background:transparent;
+  mix-blend-mode:screen;   /* the artwork sits on pure black: it melts into the page */
+}
+.auth__brand--slim{margin-top:4px}
+/* one logo, one size on every auth screen: login, create account, forgot, verify */
+.auth__logo--slim{width:min(58%,220px);height:auto;margin:0 auto}
+.auth__tag{margin:0;font-size:11.5px;letter-spacing:3px;color:var(--gold);opacity:.85;font-weight:600}
+.auth__legal{margin:2px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.screen--auth .tabs__btn{min-height:44px}
+.screen--auth .form{gap:8px}
+.screen--auth .field__label{margin-bottom:4px;font-size:12px}
+.screen--auth .field__input{min-height:47px}
+.screen--auth .btn{min-height:48px;font-size:16px}
+.screen--auth .auth{padding-bottom:6px}
+/* a little air above the logo so it never touches the top edge when the screen scrolls */
+.screen--auth .auth{padding-top:calc(18px + env(safe-area-inset-top))}
+.screen--auth{scroll-padding-top:12px}
+.screen--auth .auth__brand{gap:4px}
+/* the signup form is taller than a phone once the logo, the tabs, the fields,
+   the consent row, Google and the language button are all in it: it scrolls
+   instead of squeezing the controls. The login form still fits with no scroll. */
+.screen--auth{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen--auth .auth__brand{gap:6px}
+.screen--auth .link{min-height:40px}
+.screen--auth .langbtn{min-height:40px}
+.screen--auth .page__title{font-size:20px}
+.screen--auth .page__sub{font-size:13px;line-height:1.75}
+
+@media (max-height:700px){
+  .auth.is-typing{gap:10px}
+  .auth.is-typing .auth__brand{display:none}
+  .auth.is-typing .tabs{display:none}
+}
+
+/* tabs */
+.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:16px;background:#0c0c10}
+.tabs__btn{
+  flex:1;min-height:46px;border:0;border-radius:12px;background:transparent;color:var(--muted);
+  font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s;
+}
+.tabs__btn.is-active{
+  color:var(--gold-2);
+  background:linear-gradient(180deg,rgba(216,180,92,.24),rgba(216,180,92,.08));
+  box-shadow:inset 0 0 0 1px var(--line-strong);
+}
+
+/* forms */
+.form{display:flex;flex-direction:column;gap:12px}
+.field{display:block}
+.field__label{display:block;margin:0 4px 7px;font-size:13.5px;color:var(--muted);font-weight:500}
+.field__hint{font-style:normal;color:#7d786e;font-size:12px}
+.field__wrap{position:relative;display:block}
+.field__input{
+  width:100%;min-height:var(--tap);padding:0 15px;border-radius:14px;
+  background:#0b0b0f;border:1px solid var(--line);color:var(--text);
+  font:inherit;font-size:16px;line-height:1.3;
+}
+.field__wrap .field__input{padding-inline-end:48px}
+.field__input::placeholder{color:#5f5b53}
+.field__input:focus{outline:none;border-color:var(--line-strong);box-shadow:0 0 0 3px rgba(216,180,92,.13)}
+.field__input:disabled{opacity:.6}
+.field__eye{
+  position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;
+}
+.field__eye:active{background:rgba(255,255,255,.06)}
+.field__eye.is-on{color:var(--gold)}
+
+.form__error{
+  margin:0;padding:11px 14px;border-radius:12px;font-size:13.5px;line-height:1.7;
+  color:#ffd9d2;background:rgba(226,112,95,.12);border:1px solid rgba(226,112,95,.4);
+}
+
+/* buttons */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:var(--tap);
+  padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);
+  color:var(--text);font:inherit;font-size:17px;font-weight:700;cursor:pointer;
+  transition:transform .07s ease,filter .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.65;pointer-events:none}
+.btn--gold{
+  color:#241a06;border-color:rgba(255,255,255,.28);
+  background:linear-gradient(180deg,var(--gold-2) 0%,var(--gold) 55%,var(--gold-deep) 100%);
+  box-shadow:0 14px 30px -16px rgba(216,180,92,.9);
+}
+.btn--ghost{background:#101016;border-color:var(--line-strong);color:var(--gold-2)}
+.btn--quiet{background:transparent;border-color:rgba(255,255,255,.14);color:var(--muted);font-size:15.5px;font-weight:600}
+.link{
+  align-self:center;min-height:44px;padding:0 12px;border:0;background:transparent;
+  color:var(--gold);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:underline;
+  text-underline-offset:4px;text-decoration-color:rgba(216,180,92,.4);
+}
+
+/* divider + social */
+.or{position:relative;display:flex;align-items:center;justify-content:center;margin:2px 0}
+.or::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.09)}
+.or span{position:relative;padding:0 14px;background:transparent;color:var(--muted);font-size:12.5px}
+.social{display:grid;grid-template-columns:1fr;gap:12px}
+.social__btn{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:54px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);
+  background:#111117;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+}
+.social__btn:active{background:#1b1b24;transform:scale(.98)}
+.social__btn svg{display:block;pointer-events:none}
+.social__btn.is-tapped{border-color:var(--line-strong);background:#1b1b24}
+
+/* page bits */
+.page__title{margin:0;font-size:22px;font-weight:700}
+.page__sub{margin:-6px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+.note{
+  margin:0;padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.8;
+  color:var(--gold-2);background:rgba(216,180,92,.09);border:1px solid var(--line);
+}
+
+/* ---------- home ---------- */
+.screen--home{justify-content:flex-start}
+/* the account header reads like a profile: a cover behind, the picture centred
+   on it, then the name, then the activation card, then the rest */
+.home__head{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 10px) 18px 12px;
+  max-width:520px;width:100%;margin:0 auto;
+}
+.home__cover{
+  position:relative;width:100vw;margin-inline:calc(50% - 50vw);
+  height:150px;min-height:150px;max-height:150px;border-radius:0;overflow:hidden;
+  background:#0b0b0f;border:0;box-shadow:none;
+}
+.home__cover-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;max-height:150px;object-fit:cover;object-position:50% 38%;display:block}
+.home__cover.is-default .home__cover-shade{height:46%;
+  background:linear-gradient(180deg,rgba(6,6,8,0) 0%,rgba(6,6,8,.30) 58%,rgba(8,8,10,.92) 100%)}
+.home__cover-shade{
+  position:absolute;inset:auto 0 0 0;height:72%;
+  background:linear-gradient(180deg,rgba(6,6,8,0) 0%,rgba(6,6,8,.45) 46%,rgba(6,6,8,.88) 78%,var(--bg) 100%);
+}
+.home__head .home__avatar{margin-top:-46px;z-index:2;width:92px;height:92px;font-size:42px;line-height:1.45;
+  background:var(--bg);box-shadow:0 0 0 4px var(--bg),0 14px 30px -18px #000}
+.home__head .home__avatar::before{inset:0}
+.home__head .home__hi{margin-top:10px}
+.home__head .home__name{margin-top:2px;text-align:center;max-width:100%}
+.home__logo{width:58px;height:58px;flex:none;object-fit:contain;mix-blend-mode:screen}
+.home__who{flex:1;min-width:0}
+.home__hi{margin:0;font-size:12px;color:var(--muted)}
+.home__name{margin:2px 0 0;font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{
+  flex:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(216,180,92,.08);color:var(--gold-2);font-size:11.5px;font-weight:600;white-space:nowrap;
+}
+.home__body{
+  display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px;margin:0 auto;
+  padding:6px 18px calc(28px + env(safe-area-inset-bottom));
+}
+.card{
+  padding:18px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)) , var(--panel);
+}
+.card--hero{border-color:var(--line-strong);background:linear-gradient(160deg,rgba(216,180,92,.16),rgba(216,180,92,.02) 55%),var(--panel)}
+.card__eyebrow{margin:0 0 6px;font-size:11.5px;letter-spacing:1.4px;color:var(--gold);font-weight:700}
+.card__title{margin:0 0 8px;font-size:20px}
+.card__text{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.card__sub{margin:14px 0 8px;font-size:13.5px;color:var(--gold-2);font-weight:700}
+.card__sub:first-child{margin-top:0}
+.ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ticks li{position:relative;padding-inline-start:22px;font-size:13.5px;line-height:1.7;color:#ded8ca}
+.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--ok);font-weight:700}
+.ticks--muted li{color:var(--muted)}
+.ticks--muted li::before{content:"•";color:var(--gold);font-size:16px;top:-2px}
+.home__foot{margin:2px 0 0;text-align:center;color:#6d6960;font-size:12px;direction:ltr}
+
+/* ---------- toast ---------- */
+.toast{
+  /* he asked for messages to rise from the bottom, the way the update sheet
+     already does, instead of dropping in at the top */
+  position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:80;
+  transform:translateY(170%);transition:transform .32s cubic-bezier(.2,.85,.25,1);
+  pointer-events:none;
+}
+.toast.is-on{transform:none}
+.toast__inner{
+  display:flex;gap:11px;align-items:flex-start;max-width:520px;margin:0 auto;
+  padding:14px 16px;border-radius:16px;border:1px solid var(--line-strong);
+  background:#17130a;box-shadow:0 22px 50px -24px #000;font-size:14px;line-height:1.75;color:#f7f1e2;
+}
+.toast__icon{
+  flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(216,180,92,.18);color:var(--gold-2);font-weight:800;font-size:14px;
+}
+
+@media (min-width:560px){
+  .auth{padding-top:36px}
+  .home__head{padding-top:26px}
+}
+
+/* ============================================================
+   update card - in-app, quiet, never blocks the screen
+   ============================================================ */
+.update{
+  position:fixed;z-index:65;
+  inset-inline:0;bottom:0;
+  transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.85,.25,1);
+  pointer-events:none;
+}
+.update.is-on{transform:none;pointer-events:auto}
+/* a sheet that rises from the bottom edge of the app: the same approved card,
+   now anchored to the bottom instead of floating above it */
+.update__inner{
+  max-width:520px;max-height:calc(100dvh - 40px);
+  overflow-y:auto;margin:0 auto;
+  padding:8px 16px calc(14px + env(safe-area-inset-bottom));
+  border-radius:22px 22px 0 0;
+  border:1px solid var(--line-strong);border-bottom:0;
+  background:linear-gradient(180deg,#1a1509 0%,#12100b 100%);
+  box-shadow:0 -20px 60px -24px #000, 0 0 0 1px rgba(0,0,0,.4) inset;
+}
+.update__inner::before{
+  content:"";display:block;width:44px;height:4px;border-radius:2px;
+  margin:2px auto 12px;background:rgba(216,180,92,.38);
+}
+.update__head{
+  display:flex;align-items:center;gap:8px;margin:0 0 6px;
+  font-size:13px;font-weight:700;letter-spacing:.2px;color:var(--gold-2);
+}
+.update__dot{
+  width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 4px rgba(216,180,92,.16);
+}
+.update__body{margin:0 0 6px;font-size:14.5px;line-height:1.75;color:var(--text)}
+.update__notes{
+  margin:0 0 9px;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:5px;
+  max-height:min(44vh,300px);overflow-y:auto;
+  font-size:13px;line-height:1.65;color:var(--text);
+}
+.update__notes[hidden]{display:none}
+.update__notes li{position:relative;display:flex;align-items:flex-start;gap:7px;
+  margin:0;padding-inline-start:14px;text-align:start}
+.update__notes li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.62em;
+  width:5px;height:5px;border-radius:50%;background:var(--gold);
+}
+.update__notes li.has-emoji{padding-inline-start:0}
+.update__notes li.has-emoji::before{display:none}
+.update__emoji{flex:none;width:16px;height:16px;margin-top:1px;display:block}
+.update__text{flex:1 1 auto;min-width:0}
+.update__note{margin:0 0 12px;font-size:12px;line-height:1.7;color:var(--muted)}
+.update__actions{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.update__go{width:100%;min-height:48px;font-size:14.5px;line-height:1.3}
+.update__later{
+  width:100%;min-height:38px;padding:6px 10px;font-size:13px;line-height:1.3;
+  color:var(--muted);border:0;background:none;
+}
+.update__later:active{color:var(--text)}
+
+.update__status{margin:0 0 8px;font-size:12.5px;line-height:1.7;color:var(--gold-2)}
+.update__status:empty{display:none}
+.update__go[disabled]{opacity:.75}
+
+/* inline notice: feedback where the tap happened, not at the top of the page */
+.notice{
+  display:flex;align-items:flex-start;gap:10px;
+  margin:12px 0 0;padding:12px 12px 12px 13px;border-radius:14px;
+  border:1px solid var(--line-strong);background:#17130a;color:#f7f1e2;
+  font-size:13.5px;line-height:1.75;
+  animation:noticeIn .22s ease-out;
+}
+@keyframes noticeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.notice__icon{
+  flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(216,180,92,.2);color:var(--gold-2);font-size:12px;font-weight:800;
+}
+.notice__text{flex:1 1 auto;margin:0}
+.notice__x{
+  flex:none;width:28px;height:28px;margin:-4px -4px 0 0;border:0;background:none;
+  color:var(--muted);font-size:15px;line-height:1;cursor:pointer;border-radius:8px;
+}
+.notice__x:active{color:var(--text)}
+
+/* ============================================================
+   verify / profile / legal (0.3.15)
+   ============================================================ */
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar__back{
+  flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;
+}
+[dir="rtl"] .topbar__back svg{transform:scaleX(-1)}
+.topbar__title{margin:0;font-size:19px;font-weight:800}
+
+.who{
+  display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--panel);
+}
+.who__avatar{overflow:hidden}
+.who__avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.who__avatar{
+  flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;color:#241a06;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));
+}
+.who__meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.who__name{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who__email{font-size:12.5px;color:var(--muted);direction:ltr;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip--state{border-color:var(--line-strong)}
+.chip--state.is-ok{color:#a8e2b0;border-color:rgba(109,187,119,.45);background:rgba(109,187,119,.12)}
+button.chip{font-family:inherit;font-size:11.5px;line-height:1;-webkit-appearance:none;appearance:none;cursor:pointer}
+button.chip.is-act{color:var(--gold-2);border-color:rgba(216,180,92,.6);background:rgba(216,180,92,.14)}
+button.chip.is-act:active{background:rgba(216,180,92,.24)}
+button.chip:disabled{cursor:default;opacity:1}
+
+.block{
+  display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;
+  border:1px solid var(--line);background:var(--panel);
+}
+.block__title{margin:0;font-size:15px;letter-spacing:.4px;color:var(--gold-2);font-weight:800;text-align:center}
+
+.row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 12px;
+  border:1px solid var(--line);border-radius:12px;background:#0d0d12;color:var(--text);
+  font:inherit;font-size:15px;cursor:pointer;text-align:start;
+}
+.row:active{background:#15151c}
+.row__label{flex:1;min-width:0}
+.row__chev{flex:none;color:var(--muted)}
+[dir="rtl"] .row__chev{transform:scaleX(-1)}
+
+.legal__updated{margin:-4px 0 0;color:var(--muted);font-size:12px}
+.legal{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.legal h2{margin:8px 0 0;font-size:15px;font-weight:800;color:var(--gold-2)}
+.legal h2:first-child{margin-top:0}
+.legal p{margin:0;font-size:13.5px;line-height:1.95;color:#ded8ca}
+.legal ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
+.legal li{font-size:13.5px;line-height:1.9;color:#ded8ca}
+
+.legal-line{margin:2px 0 0;font-size:12px;line-height:1.95;color:var(--muted);text-align:center}
+.legal-line__link{
+  border:0;background:none;padding:0 2px;font:inherit;font-size:12px;color:var(--gold);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+
+.card--verify{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:14px 16px;border-radius:16px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(160deg,rgba(216,180,92,.14),rgba(216,180,92,.02) 60%),var(--panel);
+  color:var(--gold-2);font:inherit;font-size:13.5px;font-weight:600;line-height:1.65;cursor:pointer;
+}
+.card--verify__icon{flex:none}
+.card--verify__text{flex:1;min-width:0}
+.card--verify__chev{flex:none;opacity:.7}
+[dir="rtl"] .card--verify__chev{transform:scaleX(-1)}
+
+
+/* ---------- home: header avatar, hero account card, rows (0.3.15) ---------- */
+.home__avatar{
+  flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  isolation:isolate;position:relative;font-family:"APEX Initial","APEX Display",var(--font);font-size:27px;font-weight:700;
+  line-height:1.45;letter-spacing:0;padding-bottom:1px;color:transparent;
+}
+/* dark disc with a hairline gold edge, and the initial in a gold gradient */
+.home__avatar::before{
+  content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
+  background:radial-gradient(120% 120% at 30% 16%,#1e1c26,#0a0a0e 72%);
+  border:1px solid rgba(216,180,92,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 26px -16px #000;
+}
+.home__avatar__img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;border-radius:50%}
+.home__avatar__ltr{
+  display:block;line-height:1;
+  background:linear-gradient(180deg,#f9ecc2 0%,#dcb85f 52%,#a8842f 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));
+}
+.home__hi{margin:0;font-size:12px;color:var(--muted)}
+.home__name{margin:2px 0 0;font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{
+  flex:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(216,180,92,.08);color:var(--gold-2);font-size:11.5px;font-weight:600;white-space:nowrap;
+}
+.home__body{
+  display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px;margin:0 auto;
+  padding:6px 18px calc(28px + env(safe-area-inset-bottom));
+}
+.card{
+  padding:18px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)) , var(--panel);
+}
+.card--hero{border-color:var(--line-strong);background:linear-gradient(160deg,rgba(216,180,92,.16),rgba(216,180,92,.02) 55%),var(--panel)}
+.card__eyebrow{margin:0 0 6px;font-size:11.5px;letter-spacing:1.4px;color:var(--gold);font-weight:700}
+.card__title{margin:0 0 8px;font-size:20px}
+.card__text{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.card__sub{margin:14px 0 8px;font-size:13.5px;color:var(--gold-2);font-weight:700}
+.card__sub:first-child{margin-top:0}
+.ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ticks li{position:relative;padding-inline-start:22px;font-size:13.5px;line-height:1.7;color:#ded8ca}
+.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--ok);font-weight:700}
+.ticks--muted li{color:var(--muted)}
+.ticks--muted li::before{content:"•";color:var(--gold);font-size:16px;top:-2px}
+.home__foot{margin:2px 0 0;text-align:center;color:#6d6960;font-size:12px;direction:ltr}
+
+/* ---------- toast ---------- */
+.toast{
+  /* he asked for messages to rise from the bottom, the way the update sheet
+     already does, instead of dropping in at the top */
+  position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:80;
+  transform:translateY(170%);transition:transform .32s cubic-bezier(.2,.85,.25,1);
+  pointer-events:none;
+}
+.toast.is-on{transform:none}
+.toast__inner{
+  display:flex;gap:11px;align-items:flex-start;max-width:520px;margin:0 auto;
+  padding:14px 16px;border-radius:16px;border:1px solid var(--line-strong);
+  background:#17130a;box-shadow:0 22px 50px -24px #000;font-size:14px;line-height:1.75;color:#f7f1e2;
+}
+.toast__icon{
+  flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(216,180,92,.18);color:var(--gold-2);font-weight:800;font-size:14px;
+}
+
+@media (min-width:560px){
+  .auth{padding-top:36px}
+  .home__head{padding-top:26px}
+}
+
+/* ============================================================
+   update card - in-app, quiet, never blocks the screen
+   ============================================================ */
+.update{
+  position:fixed;z-index:65;
+  inset-inline:0;bottom:0;
+  transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.85,.25,1);
+  pointer-events:none;
+}
+.update.is-on{transform:none;pointer-events:auto}
+/* a sheet that rises from the bottom edge of the app: the same approved card,
+   now anchored to the bottom instead of floating above it */
+.update__inner{
+  max-width:520px;max-height:calc(100dvh - 40px);
+  overflow-y:auto;margin:0 auto;
+  padding:8px 16px calc(14px + env(safe-area-inset-bottom));
+  border-radius:22px 22px 0 0;
+  border:1px solid var(--line-strong);border-bottom:0;
+  background:linear-gradient(180deg,#1a1509 0%,#12100b 100%);
+  box-shadow:0 -20px 60px -24px #000, 0 0 0 1px rgba(0,0,0,.4) inset;
+}
+.update__inner::before{
+  content:"";display:block;width:44px;height:4px;border-radius:2px;
+  margin:2px auto 12px;background:rgba(216,180,92,.38);
+}
+.update__head{
+  display:flex;align-items:center;gap:8px;margin:0 0 6px;
+  font-size:13px;font-weight:700;letter-spacing:.2px;color:var(--gold-2);
+}
+.update__dot{
+  width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 4px rgba(216,180,92,.16);
+}
+.update__body{margin:0 0 6px;font-size:14.5px;line-height:1.75;color:var(--text)}
+.update__notes{
+  margin:0 0 9px;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:5px;
+  max-height:min(44vh,300px);overflow-y:auto;
+  font-size:13px;line-height:1.65;color:var(--text);
+}
+.update__notes[hidden]{display:none}
+.update__notes li{position:relative;display:flex;align-items:flex-start;gap:7px;
+  margin:0;padding-inline-start:14px;text-align:start}
+.update__notes li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.62em;
+  width:5px;height:5px;border-radius:50%;background:var(--gold);
+}
+.update__notes li.has-emoji{padding-inline-start:0}
+.update__notes li.has-emoji::before{display:none}
+.update__emoji{flex:none;width:16px;height:16px;margin-top:1px;display:block}
+.update__text{flex:1 1 auto;min-width:0}
+.update__note{margin:0 0 12px;font-size:12px;line-height:1.7;color:var(--muted)}
+.update__actions{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.update__go{width:100%;min-height:48px;font-size:14.5px;line-height:1.3}
+.update__later{
+  width:100%;min-height:38px;padding:6px 10px;font-size:13px;line-height:1.3;
+  color:var(--muted);border:0;background:none;
+}
+.update__later:active{color:var(--text)}
+
+.update__status{margin:0 0 8px;font-size:12.5px;line-height:1.7;color:var(--gold-2)}
+.update__status:empty{display:none}
+.update__go[disabled]{opacity:.75}
+
+/* inline notice: feedback where the tap happened, not at the top of the page */
+.notice{
+  display:flex;align-items:flex-start;gap:10px;
+  margin:12px 0 0;padding:12px 12px 12px 13px;border-radius:14px;
+  border:1px solid var(--line-strong);background:#17130a;color:#f7f1e2;
+  font-size:13.5px;line-height:1.75;
+  animation:noticeIn .22s ease-out;
+}
+@keyframes noticeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.notice__icon{
+  flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(216,180,92,.2);color:var(--gold-2);font-size:12px;font-weight:800;
+}
+.notice__text{flex:1 1 auto;margin:0}
+.notice__x{
+  flex:none;width:28px;height:28px;margin:-4px -4px 0 0;border:0;background:none;
+  color:var(--muted);font-size:15px;line-height:1;cursor:pointer;border-radius:8px;
+}
+.notice__x:active{color:var(--text)}
+
+/* ============================================================
+   verify / profile / legal (0.3.15)
+   ============================================================ */
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar__back{
+  flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;
+}
+[dir="rtl"] .topbar__back svg{transform:scaleX(-1)}
+.topbar__title{margin:0;font-size:19px;font-weight:800}
+
+.who{
+  display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--panel);
+}
+.who__avatar{
+  flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;color:#241a06;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));
+}
+.who__meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.who__name{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who__email{font-size:12.5px;color:var(--muted);direction:ltr;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip--state{border-color:var(--line-strong)}
+.chip--state.is-ok{color:#a8e2b0;border-color:rgba(109,187,119,.45);background:rgba(109,187,119,.12)}
+button.chip{font-family:inherit;font-size:11.5px;line-height:1;-webkit-appearance:none;appearance:none;cursor:pointer}
+button.chip.is-act{color:var(--gold-2);border-color:rgba(216,180,92,.6);background:rgba(216,180,92,.14)}
+button.chip.is-act:active{background:rgba(216,180,92,.24)}
+button.chip:disabled{cursor:default;opacity:1}
+
+.block{
+  display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;
+  border:1px solid var(--line);background:var(--panel);
+}
+.block__title{margin:0;font-size:15px;letter-spacing:.4px;color:var(--gold-2);font-weight:800;text-align:center}
+
+.row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 12px;
+  border:1px solid var(--line);border-radius:12px;background:#0d0d12;color:var(--text);
+  font:inherit;font-size:15px;cursor:pointer;text-align:start;
+}
+.row:active{background:#15151c}
+.row__label{flex:1;min-width:0}
+.row__chev{flex:none;color:var(--muted)}
+[dir="rtl"] .row__chev{transform:scaleX(-1)}
+
+.legal__updated{margin:-4px 0 0;color:var(--muted);font-size:12px}
+.legal{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.legal h2{margin:8px 0 0;font-size:15px;font-weight:800;color:var(--gold-2)}
+.legal h2:first-child{margin-top:0}
+.legal p{margin:0;font-size:13.5px;line-height:1.95;color:#ded8ca}
+.legal ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
+.legal li{font-size:13.5px;line-height:1.9;color:#ded8ca}
+
+.legal-line{margin:2px 0 0;font-size:12px;line-height:1.95;color:var(--muted);text-align:center}
+.legal-line__link{
+  border:0;background:none;padding:0 2px;font:inherit;font-size:12px;color:var(--gold);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+
+.card--verify{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:14px 16px;border-radius:16px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(160deg,rgba(216,180,92,.14),rgba(216,180,92,.02) 60%),var(--panel);
+  color:var(--gold-2);font:inherit;font-size:13.5px;font-weight:600;line-height:1.65;cursor:pointer;
+}
+.card--verify__icon{flex:none}
+.card--verify__text{flex:1;min-width:0}
+.card--verify__chev{flex:none;opacity:.7}
+[dir="rtl"] .card--verify__chev{transform:scaleX(-1)}
+
+
+/* ---------- home: header avatar, hero account card, rows (0.3.15) ---------- */
+.home__avatar{
+  flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  isolation:isolate;font-family:"APEX Initial","APEX Display",var(--font);font-size:27px;font-weight:700;line-height:1.45;
+  letter-spacing:0;padding-bottom:1px;color:#2b1f07;text-shadow:0 1px 0 rgba(255,255,255,.22);
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 12px 28px -14px rgba(216,180,92,.85);
+}
+.home__avatar__ltr{display:block;line-height:1.45}
+/* B: gold-gradient letter on a dark disc with a hairline gold edge */
+.home__avatar--b{color:transparent;text-shadow:none;background:none;box-shadow:none}
+.home__avatar--b::before{
+  content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
+  background:radial-gradient(120% 120% at 30% 16%,#1e1c26,#0a0a0e 72%);
+  border:1px solid rgba(216,180,92,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 26px -16px #000;
+}
+.home__avatar--b .home__avatar__ltr{
+  background:linear-gradient(180deg,#f9ecc2 0%,#dcb85f 52%,#a8842f 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));
+}
+.home__hi{margin:0;font-size:12px;color:var(--muted)}
+.home__name{margin:2px 0 0;font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{
+  flex:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(216,180,92,.08);color:var(--gold-2);font-size:11.5px;font-weight:600;white-space:nowrap;
+}
+.home__body{
+  display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px;margin:0 auto;
+  padding:6px 18px calc(28px + env(safe-area-inset-bottom));
+}
+.card{
+  padding:18px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)) , var(--panel);
+}
+.card--hero{border-color:var(--line-strong);background:linear-gradient(160deg,rgba(216,180,92,.16),rgba(216,180,92,.02) 55%),var(--panel)}
+.card__eyebrow{margin:0 0 6px;font-size:11.5px;letter-spacing:1.4px;color:var(--gold);font-weight:700}
+.card__title{margin:0 0 8px;font-size:20px}
+.card__text{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.card__sub{margin:14px 0 8px;font-size:13.5px;color:var(--gold-2);font-weight:700}
+.card__sub:first-child{margin-top:0}
+.ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ticks li{position:relative;padding-inline-start:22px;font-size:13.5px;line-height:1.7;color:#ded8ca}
+.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--ok);font-weight:700}
+.ticks--muted li{color:var(--muted)}
+.ticks--muted li::before{content:"•";color:var(--gold);font-size:16px;top:-2px}
+.home__foot{margin:2px 0 0;text-align:center;color:#6d6960;font-size:12px;direction:ltr}
+
+/* ---------- toast ---------- */
+.toast{
+  /* he asked for messages to rise from the bottom, the way the update sheet
+     already does, instead of dropping in at the top */
+  position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:80;
+  transform:translateY(170%);transition:transform .32s cubic-bezier(.2,.85,.25,1);
+  pointer-events:none;
+}
+.toast.is-on{transform:none}
+.toast__inner{
+  display:flex;gap:11px;align-items:flex-start;max-width:520px;margin:0 auto;
+  padding:14px 16px;border-radius:16px;border:1px solid var(--line-strong);
+  background:#17130a;box-shadow:0 22px 50px -24px #000;font-size:14px;line-height:1.75;color:#f7f1e2;
+}
+.toast__icon{
+  flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(216,180,92,.18);color:var(--gold-2);font-weight:800;font-size:14px;
+}
+
+@media (min-width:560px){
+  .auth{padding-top:36px}
+  .home__head{padding-top:26px}
+}
+
+/* ============================================================
+   update card - in-app, quiet, never blocks the screen
+   ============================================================ */
+.update{
+  position:fixed;z-index:65;
+  inset-inline:0;bottom:0;
+  transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.85,.25,1);
+  pointer-events:none;
+}
+.update.is-on{transform:none;pointer-events:auto}
+/* a sheet that rises from the bottom edge of the app: the same approved card,
+   now anchored to the bottom instead of floating above it */
+.update__inner{
+  max-width:520px;max-height:calc(100dvh - 40px);
+  overflow-y:auto;margin:0 auto;
+  padding:8px 16px calc(14px + env(safe-area-inset-bottom));
+  border-radius:22px 22px 0 0;
+  border:1px solid var(--line-strong);border-bottom:0;
+  background:linear-gradient(180deg,#1a1509 0%,#12100b 100%);
+  box-shadow:0 -20px 60px -24px #000, 0 0 0 1px rgba(0,0,0,.4) inset;
+}
+.update__inner::before{
+  content:"";display:block;width:44px;height:4px;border-radius:2px;
+  margin:2px auto 12px;background:rgba(216,180,92,.38);
+}
+.update__head{
+  display:flex;align-items:center;gap:8px;margin:0 0 6px;
+  font-size:13px;font-weight:700;letter-spacing:.2px;color:var(--gold-2);
+}
+.update__dot{
+  width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 4px rgba(216,180,92,.16);
+}
+.update__body{margin:0 0 6px;font-size:14.5px;line-height:1.75;color:var(--text)}
+.update__notes{
+  margin:0 0 9px;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:5px;
+  max-height:min(44vh,300px);overflow-y:auto;
+  font-size:13px;line-height:1.65;color:var(--text);
+}
+.update__notes[hidden]{display:none}
+.update__notes li{position:relative;display:flex;align-items:flex-start;gap:7px;
+  margin:0;padding-inline-start:14px;text-align:start}
+.update__notes li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.62em;
+  width:5px;height:5px;border-radius:50%;background:var(--gold);
+}
+.update__notes li.has-emoji{padding-inline-start:0}
+.update__notes li.has-emoji::before{display:none}
+.update__emoji{flex:none;width:16px;height:16px;margin-top:1px;display:block}
+.update__text{flex:1 1 auto;min-width:0}
+.update__note{margin:0 0 12px;font-size:12px;line-height:1.7;color:var(--muted)}
+.update__actions{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.update__go{width:100%;min-height:48px;font-size:14.5px;line-height:1.3}
+.update__later{
+  width:100%;min-height:38px;padding:6px 10px;font-size:13px;line-height:1.3;
+  color:var(--muted);border:0;background:none;
+}
+.update__later:active{color:var(--text)}
+
+.update__status{margin:0 0 8px;font-size:12.5px;line-height:1.7;color:var(--gold-2)}
+.update__status:empty{display:none}
+.update__go[disabled]{opacity:.75}
+
+/* inline notice: feedback where the tap happened, not at the top of the page */
+.notice{
+  display:flex;align-items:flex-start;gap:10px;
+  margin:12px 0 0;padding:12px 12px 12px 13px;border-radius:14px;
+  border:1px solid var(--line-strong);background:#17130a;color:#f7f1e2;
+  font-size:13.5px;line-height:1.75;
+  animation:noticeIn .22s ease-out;
+}
+@keyframes noticeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.notice__icon{
+  flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(216,180,92,.2);color:var(--gold-2);font-size:12px;font-weight:800;
+}
+.notice__text{flex:1 1 auto;margin:0}
+.notice__x{
+  flex:none;width:28px;height:28px;margin:-4px -4px 0 0;border:0;background:none;
+  color:var(--muted);font-size:15px;line-height:1;cursor:pointer;border-radius:8px;
+}
+.notice__x:active{color:var(--text)}
+
+/* ============================================================
+   verify / profile / legal (0.3.15)
+   ============================================================ */
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar__back{
+  flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;
+}
+[dir="rtl"] .topbar__back svg{transform:scaleX(-1)}
+.topbar__title{margin:0;font-size:19px;font-weight:800}
+
+.who{
+  display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--panel);
+}
+.who__avatar{
+  flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;color:#241a06;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));
+}
+.who__meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.who__name{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who__email{font-size:12.5px;color:var(--muted);direction:ltr;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip--state{border-color:var(--line-strong)}
+.chip--state.is-ok{color:#a8e2b0;border-color:rgba(109,187,119,.45);background:rgba(109,187,119,.12)}
+button.chip{font-family:inherit;font-size:11.5px;line-height:1;-webkit-appearance:none;appearance:none;cursor:pointer}
+button.chip.is-act{color:var(--gold-2);border-color:rgba(216,180,92,.6);background:rgba(216,180,92,.14)}
+button.chip.is-act:active{background:rgba(216,180,92,.24)}
+button.chip:disabled{cursor:default;opacity:1}
+
+.block{
+  display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;
+  border:1px solid var(--line);background:var(--panel);
+}
+.block__title{margin:0;font-size:15px;letter-spacing:.4px;color:var(--gold-2);font-weight:800;text-align:center}
+
+.row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 12px;
+  border:1px solid var(--line);border-radius:12px;background:#0d0d12;color:var(--text);
+  font:inherit;font-size:15px;cursor:pointer;text-align:start;
+}
+.row:active{background:#15151c}
+.row__label{flex:1;min-width:0}
+.row__chev{flex:none;color:var(--muted)}
+[dir="rtl"] .row__chev{transform:scaleX(-1)}
+
+.legal__updated{margin:-4px 0 0;color:var(--muted);font-size:12px}
+.legal{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.legal h2{margin:8px 0 0;font-size:15px;font-weight:800;color:var(--gold-2)}
+.legal h2:first-child{margin-top:0}
+.legal p{margin:0;font-size:13.5px;line-height:1.95;color:#ded8ca}
+.legal ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
+.legal li{font-size:13.5px;line-height:1.9;color:#ded8ca}
+
+.legal-line{margin:2px 0 0;font-size:12px;line-height:1.95;color:var(--muted);text-align:center}
+.legal-line__link{
+  border:0;background:none;padding:0 2px;font:inherit;font-size:12px;color:var(--gold);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+
+.card--verify{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:14px 16px;border-radius:16px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(160deg,rgba(216,180,92,.14),rgba(216,180,92,.02) 60%),var(--panel);
+  color:var(--gold-2);font:inherit;font-size:13.5px;font-weight:600;line-height:1.65;cursor:pointer;
+}
+.card--verify__icon{flex:none}
+.card--verify__text{flex:1;min-width:0}
+.card--verify__chev{flex:none;opacity:.7}
+[dir="rtl"] .card--verify__chev{transform:scaleX(-1)}
+
+
+/* ---------- home: header avatar, hero account card, rows (0.3.15) ---------- */
+.home__avatar{
+  flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  isolation:isolate;font-family:"APEX Initial","APEX Display",var(--font);font-size:27px;font-weight:700;line-height:1.45;
+  letter-spacing:0;padding-bottom:1px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 12px 28px -14px rgba(216,180,92,.85);
+}
+/* A: dark ink on the gold disc */
+.home__avatar--a{color:#2b1f07;text-shadow:0 1px 0 rgba(255,255,255,.22)}
+/* B: gold-gradient letter on a dark disc with a hairline gold edge */
+.home__avatar--b{
+  color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(180deg,#f9ecc2 0%,#dcb85f 52%,#a8842f 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));
+}
+.home__avatar--b::before{
+  content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
+  background:radial-gradient(120% 120% at 30% 16%,#1e1c26,#0a0a0e 72%);
+  border:1px solid rgba(216,180,92,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 26px -16px #000;
+}
+.home__hi{font-size:12.5px;letter-spacing:.2px}
+.home__name{font-size:22px;font-weight:800}
+
+.hero{
+  position:relative;display:flex;flex-direction:row;align-items:stretch;width:100%;height:176px;
+  padding:0;overflow:hidden;border:1px solid var(--line-strong);border-radius:20px;
+  background:#0d0d12;font:inherit;color:inherit;cursor:pointer;text-align:start;
+  box-shadow:0 18px 40px -30px #000;
+}
+.hero:active{transform:scale(.996)}
+[dir="rtl"] .hero__photo{order:2}
+/* the picture is always on the left of the card and the copy on its right,
+   in both directions, so the dissolve always runs left to right */
+[dir="rtl"] .hero__text{order:1}
+.hero__blur{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:20px}
+.hero__blur img{
+  position:absolute;top:50%;left:50%;width:100%;height:100%;object-fit:cover;object-position:50% 26%;
+  transform:translate(-50%,-50%) scale(1.5);filter:blur(12px) brightness(.66) saturate(1.05);
+}
+/* the panel behind the copy is a blurred copy of the photo with a flat dark
+   wash on it - not a gradient fade over the picture */
+.hero__scrim{
+  position:absolute;inset:0 0 0 34%;
+  background:linear-gradient(90deg,rgba(9,9,12,.06) 0%,rgba(9,9,12,.62) 42%,rgba(9,9,12,.90) 78%,rgba(9,9,12,.96) 100%);
+  backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);
+}
+.hero__photo{position:relative;z-index:2;flex:1 1 50%;min-width:0;overflow:hidden;
+  /* the picture dissolves into the panel behind the copy instead of stopping at
+     a line: opaque at the outer edge, fully transparent where the words begin */
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 38%,rgba(0,0,0,.78) 58%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.12) 90%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 38%,rgba(0,0,0,.78) 58%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.12) 90%,rgba(0,0,0,0) 100%)}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.hero__photo::after{
+  content:"";position:absolute;inset:0;
+  /* a light fade on the outer edge so the photo blends into the card, and the
+     existing darker one where it meets the copy */
+  background:none;
+}
+.hero__text{
+  position:relative;z-index:3;flex:0 0 50%;display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;gap:8px;padding:16px 16px 16px 10px;min-width:0;
+}
+.hero__eyebrow{margin:0;font-size:10.5px;letter-spacing:1.8px;font-weight:800;display:flex;align-items:center;gap:6px}
+.hero__eyebrow::before{content:"";width:5px;height:5px;border-radius:50%}
+.hero__title{margin:0;font-size:20px;font-weight:800;line-height:1.2;text-shadow:0 2px 16px rgba(0,0,0,.75)}
+.hero__mail{
+  margin:0;font-size:11.5px;direction:ltr;text-align:end;max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 10px rgba(0,0,0,.85);
+}
+.hero__text.st-wait .hero__eyebrow{color:#f0c778}
+.hero__text.st-wait .hero__eyebrow::before{background:#e8c273;box-shadow:0 0 9px rgba(232,194,115,.95)}
+.hero__text.st-wait .hero__title{
+  background:linear-gradient(180deg,#fff6dd,#f0c05a);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero__text.st-wait .hero__mail{color:rgba(240,199,120,.9)}
+.hero__text.st-ok .hero__eyebrow{color:#8fe0a0}
+.hero__text.st-ok .hero__eyebrow::before{background:#6dbb77;box-shadow:0 0 9px rgba(109,187,119,.95)}
+.hero__text.st-ok .hero__title{
+  background:linear-gradient(180deg,#ffffff,#9ee7a9);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero__text.st-ok .hero__mail{color:rgba(178,236,190,.9)}
+
+.hrow{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:0 14px;
+  border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),#0f0f14;
+  color:var(--text);font:inherit;font-size:15.5px;cursor:pointer;text-align:start;
+}
+.hrow:active{background:#15151c}
+.hrow__icon{
+  flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:rgba(216,180,92,.1);color:var(--gold-2);
+}
+.hrow__label{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow__sub{flex:none;max-width:46%;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow__chev{flex:none;color:var(--muted)}
+[dir="rtl"] .hrow__chev{transform:scaleX(-1)}
+
+/* gender picker */
+.seg{display:flex;gap:8px}
+.seg__btn{
+  flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0d0d12;
+  color:var(--muted);font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+}
+.seg__btn.is-on{
+  color:#241a06;border-color:transparent;font-weight:800;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 65%,var(--gold-deep));
+}
+.field__note{margin:0;font-size:11.5px;color:var(--muted);line-height:1.75}
+
+/* ---------- signup acceptance gate (0.3.17) ---------- */
+.accept{display:flex;align-items:flex-start;gap:10px;margin:2px 0 0}
+.accept__input{
+  flex:none;width:22px;height:22px;margin:1px 0 0;appearance:none;-webkit-appearance:none;
+  border:1px solid var(--line-strong);border-radius:7px;background:#0c0c10;position:relative;cursor:pointer;
+}
+.accept__input:checked{
+  border-color:transparent;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));
+}
+.accept__input:checked::after{
+  content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;
+  border:2px solid #241a06;border-top:0;border-left:0;transform:rotate(42deg);
+}
+.accept .legal-line{margin:0;text-align:start;flex:1;min-width:0}
+.btn.is-locked,.social__btn.is-locked{opacity:.42;filter:grayscale(.45);cursor:pointer}
+
+/* the passive line under the Google button: a statement, not a control */
+.legal-line--passive{margin:2px 0 0;text-align:center;font-size:11.5px;opacity:.85}
+
+/* the consent box draws the eye when someone taps a locked button */
+.accept__input.is-attention{
+  border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(216,180,92,.22);
+  animation:acceptPulse .55s ease-in-out 2;
+}
+@keyframes acceptPulse{0%,100%{box-shadow:0 0 0 4px rgba(216,180,92,.22)}50%{box-shadow:0 0 0 9px rgba(216,180,92,.06)}}
+
+/* the last time the app started, shown on the login screen (native builds only) */
+.launchline{margin:6px 0 0;text-align:center;font-size:11px;letter-spacing:.2px;color:var(--muted);opacity:.8}
+
+/* ---------------- delete account (0.3.22) ----------------
+   Full-bleed screens: the gender-matched model fills the phone and fades
+   into black, the words and the two answers sit at the bottom. */
+.screen--bleed{display:none;padding:0;background:#000}
+/* pinned to the window the same way the intro screen is - no viewport-unit
+   arithmetic anywhere, so nothing can collapse to zero height */
+.screen--bleed.is-active{display:block;position:fixed;top:0;right:0;bottom:0;left:0;z-index:40}
+.bleed{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.bleed__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0%;background:#000;
+  -webkit-mask-image:linear-gradient(to bottom,#000 68%,rgba(0,0,0,0) 96%);
+  mask-image:linear-gradient(to bottom,#000 68%,rgba(0,0,0,0) 96%)}
+.bleed__fade{position:absolute;inset:0;
+  background:linear-gradient(to top,#000 20%,rgba(0,0,0,.86) 40%,rgba(0,0,0,.18) 64%,rgba(0,0,0,0) 80%)}
+.bleed__body{position:relative;padding:0 22px calc(26px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:12px}
+.bleed__title{font-size:24px;font-weight:800;color:#fff;text-align:center;margin:0}
+.bleed__sub{font-size:14px;color:#b9b9c4;text-align:center;margin:0 0 6px}
+.btn--danger{background:#3A1414;border:1px solid #7A2B2B;color:#F3B7B7;min-height:50px;border-radius:14px;font-weight:700}
+.btn--outline{background:transparent;border:1px solid rgba(216,180,92,.55);color:#E6CD93;min-height:50px;border-radius:14px;font-weight:700}
+.screen--bleed-flat{background:#07070A}
+.del{padding:calc(16px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:12px;min-height:100dvh;overflow-y:auto;
+  background:radial-gradient(120% 50% at 50% 0%,rgba(216,180,92,.10),rgba(0,0,0,0) 60%),#07070A}
+.del__head{display:flex;align-items:center;gap:10px}
+.del__title{font-size:20px;font-weight:800;margin:0;color:#fff}
+.del__sub{font-size:13px;color:#9B9BA4;margin:0}
+.del__list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.del__row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  min-height:52px;padding:0 14px;border-radius:14px;background:#111116;
+  border:1px solid rgba(255,255,255,.08);color:#E9E9EE;font-size:14px;text-align:start}
+.del__row.is-on{border-color:rgba(216,180,92,.75);background:#17130A}
+.del__dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(216,180,92,.55);flex:none;position:relative}
+.del__row.is-on .del__dot{border-color:#D8B45C}
+.del__row.is-on .del__dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#D8B45C}
+.del__note{font-size:13px;line-height:1.7;color:#CFC7B4;background:#14110A;
+  border:1px solid rgba(216,180,92,.35);border-radius:14px;padding:12px 14px}
+.del__free .field__input{min-height:48px}
+.del__google{font-size:12px;line-height:1.7;color:#9B9BA4;margin:6px 0 0}
+.block--danger{margin-top:18px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+/* reason rows (the suite's markup): a label holding a radio input */
+.reason{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;
+  border-radius:14px;background:#111116;border:1px solid rgba(255,255,255,.08);
+  color:#E9E9EE;font-size:14px;cursor:pointer}
+.reason input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.reason > span:first-of-type{flex:1;min-width:0}
+.reason.is-on{border-color:rgba(216,180,92,.75);background:#17130A}
+.reason.is-on .del__dot{border-color:#D8B45C}
+.reason.is-on .del__dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#D8B45C}
+.reason-note{font-size:13px;line-height:1.7;color:#CFC7B4;background:#14110A;
+  border:1px solid rgba(216,180,92,.35);border-radius:14px;padding:12px 14px;margin:0}
+.reason-google{font-size:12px;line-height:1.7;color:#9B9BA4;margin:10px 0 0}
+
+/* the approved photos already fade into black, so no second overlay on top */
+.bleed__photo--baked{object-position:50% 0}
+
+/* the picture fills the pinned box; no vh/dvh anywhere */
+.bleed__photo{height:100%;min-height:0}
+.bleed__body{position:absolute;left:0;right:0;bottom:0;z-index:3;
+  padding:0 22px calc(26px + env(safe-area-inset-bottom))}
+
+/* ---------- profile: the cover picker (0.3.22) ---------- */
+.coverpick{display:flex;flex-direction:column;gap:10px}
+.coverpick__img{
+  width:100%;height:120px;object-fit:cover;object-position:50% 40%;display:block;
+  border-radius:14px;border:1px solid var(--line-strong);background:#0b0b0f;
+}
+.coverpick__btn{width:100%;min-height:44px}
+
+/* ---------- the farewell overlay (0.3.22) ----------
+   A card over the screen that is already open: no full-bleed height, no
+   viewport units, nothing that can collapse. If the picture never loads the
+   words and the button are still there on the card. */
+.bye{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:#000}
+.bye[hidden]{display:none}
+/* full screen, the same full-bleed treatment as the confirmation screen:
+   the picture edge to edge, fading into the page at the bottom, no card */
+.bye .bleed{position:absolute;top:0;right:0;bottom:0;left:0}
+/* the picture fills the screen so the bottom fade lands on it, never a cut edge */
+.bye .bleed__photo{object-fit:cover;object-position:50% 0}
+.bye__ok{width:100%;min-height:48px}
+
+/* ---------- picture cropping (0.3.22) ---------- */
+.avatarpick{
+  width:96px;height:96px;border-radius:50%;align-self:center;display:flex;align-items:center;justify-content:center;
+  font-family:"APEX Initial","APEX Display",var(--font);font-size:40px;font-weight:700;line-height:1.45;color:#241a06;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 62%,var(--gold-deep));
+  border:1px solid rgba(216,180,92,.55);overflow:hidden;
+}
+.avatarpick img{width:100%;height:100%;object-fit:cover;display:block}
+.crop{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:90;
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(4,4,6,.92);
+}
+.crop[hidden]{display:none}
+.crop__panel{
+  width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;
+  padding:16px;border-radius:20px;border:1px solid var(--line-strong);background:#0d0d12;
+  box-shadow:0 30px 70px -30px #000;
+}
+.crop__title{margin:0;font-size:17px;font-weight:800;color:#fff;text-align:center}
+.crop__frame{
+  position:relative;overflow:hidden;border-radius:14px;background:#000;
+  width:100%;touch-action:none;cursor:grab;
+}
+.crop__frame[data-shape="square"],.crop__frame[data-shape="circle"]{
+  flex:none;width:min(74vw,300px);height:min(74vw,300px);max-width:100%;max-height:44vh;margin:0 auto;
+}
+.crop__frame[data-shape="wide"]{aspect-ratio:1080/420;width:100%}
+.crop__img{position:absolute;top:0;left:0;max-width:none;max-height:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+.crop__hint{margin:0;font-size:12px;color:var(--muted);text-align:center}
+.crop__zoom{width:100%;accent-color:#dcb85f}
+.crop__actions{display:flex;flex-direction:column;gap:8px}
+
+/* ---------- picture actions: choose / edit / view (0.3.22) ---------- */
+.pickrow{display:flex;flex-direction:column;gap:8px}
+.pickrow .coverpick__btn{width:100%}
+.pickrow__clear{color:#d8a0a0;border-color:rgba(180,90,90,.35)}
+.picview{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:95;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:20px;background:rgba(3,3,5,.96);
+}
+.picview[hidden]{display:none}
+.picview__img{max-width:100%;max-height:76vh;border-radius:16px;border:1px solid var(--line-strong);display:block}
+.picview__close{width:100%;max-width:320px;min-height:48px}
+/* the avatar is cropped through a circle, so the frame is one */
+.crop__frame[data-shape="circle"]{
+  border-radius:50%;clip-path:circle(50% at 50% 50%);
+  box-shadow:0 0 0 2px rgba(216,180,92,.55),0 0 0 8px rgba(216,180,92,.10);
+}
+
+/* ---------- language row (0.3.22 block retired in 0.3.25) ---------- */
+
+/* ---------- page transitions (candidates, 0.3.22) ----------
+   Four physical moves. No light, no glow, no sparkle: weight and speed only.
+   The incoming screen is always fully opaque so the two never leave a gap. */
+body.tr-run{overflow:hidden}
+body.tr-run .screen.tr-from{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;display:flex;pointer-events:none;overflow:hidden}
+body.tr-run .screen.tr-to{position:relative;z-index:2;will-change:transform}
+/* The painted backdrop. An opaque copy of the app's own background, fixed to
+   the viewport, sitting above the outgoing screen and below the incoming one.
+   The screens themselves have no background, so without this the old page is
+   visible through every pixel of the new one while it travels. With it, the
+   new page is fully opaque from its first frame to its last. */
+.tr-veil{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(120,86,26,.45) 0%, rgba(8,8,10,0) 60%),
+    radial-gradient(80% 50% at 100% 100%, rgba(96,66,18,.28) 0%, rgba(8,8,10,0) 65%),
+    var(--bg);
+}
+
+/* 1. دفع — a solid slab rising from the bottom edge until it owns the screen,
+   arriving at speed and stopping with one short recoil. The old page does not
+   move and is never seen: it sits behind the painted backdrop. */
+@keyframes trPushIn{
+  0%{transform:translateY(100%);animation-timing-function:cubic-bezier(.2,.86,.24,1)}
+  70%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,.9,.4,1)}
+  86%{transform:translateY(6px);animation-timing-function:ease-out}
+  100%{transform:translateY(0)}
+}
+body.tr-push .screen.tr-to{animation:trPushIn .36s linear both}
+body.tr-push .screen.tr-from{animation:none}
+
+/* 2. رفعة — two beats instead of one: the slab rises and lands, and as it lands
+   its contents settle up into place, the way a bar is racked after a rep. */
+@keyframes trLiftIn{
+  0%{transform:translateY(100%);animation-timing-function:cubic-bezier(.18,.9,.2,1)}
+  66%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,.9,.4,1)}
+  82%{transform:translateY(8px);animation-timing-function:cubic-bezier(.3,.9,.4,1)}
+  100%{transform:translateY(0)}
+}
+@keyframes trLiftBody{
+  0%{transform:translateY(30px);animation-timing-function:cubic-bezier(.2,.85,.3,1)}
+  74%{transform:translateY(3px);animation-timing-function:cubic-bezier(.3,.9,.4,1)}
+  100%{transform:translateY(0)}
+}
+body.tr-lift .screen.tr-to{animation:trLiftIn .42s linear both}
+body.tr-lift .screen.tr-to > *{animation:trLiftBody .42s linear both}
+body.tr-lift .screen.tr-from{animation:none}
+
+/* 3. سحب — the shared axis move the platforms themselves use: the old page is
+   pushed up and away and the new one follows it in from below, one continuous
+   direction. This is the only candidate where the old page stays visible, and
+   only above the new page's top edge, never through it. */
+@keyframes trCarryIn{
+  0%{transform:translateY(100%);animation-timing-function:cubic-bezier(.2,.86,.24,1)}
+  76%{transform:translateY(0)}
+  100%{transform:translateY(0)}
+}
+@keyframes trCarryOut{
+  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.86,.24,1)}
+  100%{transform:translateY(-100%)}
+}
+body.tr-carry .screen.tr-to{animation:trCarryIn .40s linear both}
+body.tr-carry .screen.tr-from{animation:trCarryOut .40s linear both}
+
+/* 4. خطوة — the page rises and grows at the same time, so it arrives with
+   depth: it comes up from below and steps forward into place, landing with the
+   same short settle. Uniform scale only, so nothing is distorted. */
+@keyframes trStepIn{
+  0%{transform:translateY(100%) scale(.955);animation-timing-function:cubic-bezier(.2,.86,.24,1)}
+  68%{transform:translateY(0) scale(1.004);animation-timing-function:cubic-bezier(.3,.9,.4,1)}
+  84%{transform:translateY(5px) scale(1);animation-timing-function:cubic-bezier(.3,.9,.4,1)}
+  100%{transform:translateY(0) scale(1)}
+}
+body.tr-step .screen.tr-to{transform-origin:50% 100%;animation:trStepIn .40s linear both}
+body.tr-step .screen.tr-from{animation:none}
+
+/* 0. المقترح المحدَّث — what the app does today is a cut: the old screen is
+   switched off and the new one switched on in the same frame. Same structure,
+   same replace (the old page is never pushed, never travels), modern execution:
+   a fade-through. The old screen leaves completely before the new one arrives,
+   and the new one settles from 94% to full size, so it reads as one change
+   instead of a blink. No overlap between the two, no light effect. */
+@keyframes trFadeOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.97)}}
+@keyframes trFadeIn{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+body.tr-fade .screen.tr-from{animation:trFadeOut .09s cubic-bezier(.3,0,.8,.15) both}
+body.tr-fade .screen.tr-to{animation:trFadeIn .21s cubic-bezier(.2,0,0,1) both .09s}
+
+/* 5. استقرار — his pick (0.3.38): the mark pushes in a little while the app
+   comes up from just behind it and settles. A camera move, not a slide: the two
+   layers cross through each other, so there is never a gap or a black band.
+   This one is the handoff out of the intro only; every other screen change keeps
+   the fade he locked. */
+@keyframes trSettleOut{0%{transform:scale(1);opacity:1}100%{transform:scale(1.10);opacity:0}}
+@keyframes trSettleIn{0%{transform:scale(.93);opacity:0}100%{transform:scale(1);opacity:1}}
+body.tr-settle .screen.tr-from{transform-origin:50% 50%;animation:trSettleOut .48s cubic-bezier(.22,.61,.36,1) both}
+body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s cubic-bezier(.22,.61,.36,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  body.tr-run .screen.tr-to,body.tr-run .screen.tr-from{animation:none !important}
+}
+
+/* ---------- settings inside the profile (0.3.22) ---------- */
+.row--switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;
+  border-radius:14px;background:#111116;border:1px solid rgba(255,255,255,.08)}
+.row--switch .row__text{display:flex;flex-direction:column;gap:2px;text-align:start}
+.row--switch .row__label{font-size:14px;font-weight:700;color:#E9E9EE}
+.row--switch .row__sub{font-size:11.5px;color:#8f8f9a}
+.row__value{font-size:13px;color:#a9a9b4;margin-inline-start:auto;margin-inline-end:6px}
+/* the dumbbell switch: the knob is the plate stack, the light comes on when it is pushed */
+.db{flex:none;width:58px;height:34px;padding:0;border:0;background:transparent;cursor:pointer}
+.db__track{position:relative;display:block;width:58px;height:34px;border-radius:999px;
+  background:#15151b;border:1px solid rgba(255,255,255,.10);
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.db__light{position:absolute;top:50%;left:12px;width:8px;height:8px;margin-top:-4px;border-radius:50%;
+  background:#3a3a44;transition:background .18s ease,box-shadow .18s ease}
+.db__knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:999px;
+  background:linear-gradient(180deg,#2a2a33,#1b1b22);border:1px solid rgba(255,255,255,.12);
+  display:block;
+  transition:transform .2s cubic-bezier(.3,.8,.3,1),background .18s ease,border-color .18s ease}
+/* the knob reads as a dumbbell (0.3.38, his pick): a short bar with one plate at
+   each end, centred and symmetric, in the switch's own gold. The knob's box, its
+   travel and both states are untouched; only the drawing inside it changed. The
+   two bars it used to carry sat at different heights and read as a pause icon. */
+.db__knob::before{content:'';position:absolute;left:50%;top:50%;width:13px;height:3.5px;
+  margin:-1.75px 0 0 -6.5px;border-radius:2px;background:#D8B45C;
+  transition:background .18s ease}
+.db__knob i{position:absolute;top:50%;width:4px;height:12.5px;margin-top:-6.25px;border-radius:2px;
+  background:#D8B45C;transition:background .18s ease}
+.db__knob i:first-child{left:4px;height:12.5px}
+.db__knob i:last-child{right:4px}
+.db[aria-checked="true"] .db__track{background:linear-gradient(180deg,#3a2f14,#241c09);border-color:rgba(216,180,92,.75);
+  box-shadow:0 0 0 1px rgba(216,180,92,.18),0 6px 16px -10px rgba(216,180,92,.6)}
+.db[aria-checked="true"] .db__knob{transform:translateX(24px);
+  background:linear-gradient(180deg,#F0D48A,#DCB85F);border-color:rgba(240,212,138,.9)}
+.db[aria-checked="true"] .db__knob i,
+.db[aria-checked="true"] .db__knob::before{background:#3a2c07}
+.db[aria-checked="true"] .db__light{background:#F0D48A;box-shadow:0 0 8px 2px rgba(240,212,138,.7)}
+.db:active .db__knob{transform:scale(.96)}
+.db[aria-checked="true"]:active .db__knob{transform:translateX(24px) scale(.96)}
+
+/* ---------- the cover reaches the top edge (0.3.22) ----------
+   The header used to hold a safe-area pad above the cover, which left a strip of
+   page background between the status bar and the artwork. The cover now starts
+   at the very top of the screen and takes that pad into its own height, so the
+   band's bottom edge, and everything below it, stays exactly where it was. */
+.home__head{padding-top:0}
+.home__cover{
+  height:calc(160px + env(safe-area-inset-top));
+  min-height:calc(160px + env(safe-area-inset-top));
+  max-height:none;
+}
+.home__cover-img{max-height:none}
+/* the default artwork keeps its own scale: it sits at the bottom of the band at
+   the height it was drawn for, and the few pixels the safe area adds above it
+   are the artwork's own black, not a lighter strip */
+.home__cover.is-default{background:#000}
+.home__cover.is-default .home__cover-img{top:auto;bottom:0;height:150px}
+
+/* ---------- the initial is painted into the disc (0.3.22) ----------
+   It is a canvas, not a text node: a text box is the glyph's advance width and
+   clips the gold to it, which cuts the tail of ع ج ح ي, and a line box centres
+   the wrong thing. The canvas is the disc, and the glyph is placed by its ink. */
+.home__avatar__ltr,
+.home__avatar--b .home__avatar__ltr{
+  display:block;width:100%;height:100%;margin:0;padding:0;line-height:0;
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));
+}
+.home__avatar--b{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;filter:none;
+}
+/* the canvas fills the disc exactly: the old 1px bottom pad would make it 91 */
+.home__avatar{padding-bottom:0}
+/* the fade is anchored to the bottom of the band at the height it was drawn for,
+   so a taller band adds picture above it and never changes the fade over his own
+   picture (72% of the original 150px band, and 46% for the default artwork) */
+.home__cover-shade{height:108px}
+.home__cover.is-default .home__cover-shade{height:69px}
+
+/* ---------- the whole card is the flag (0.3.26) ----------
+   "شايف حجم المستطيل اللي فيه اللغه بالعلم عايزه كله يبقى بالعلم وبنفس الرصه
+   بالشكل بكله" and "بس عايزه كأنه بيرفرف": every card is the country's cloth
+   edge to edge, waving. The cloth image is baked per country (folds, light and
+   shade, a soft top and bottom edge) so the phone paints one image per card
+   instead of running a filter. A dark falloff on the text side keeps the
+   language name readable over any flag; the flag's own features stay at full
+   strength on the other side. */
+.lang__item .lang__native{padding-right:0}
+.lang__item .lang__check{position:absolute;inset-inline-end:auto;left:15px;right:auto;top:50%;transform:translateY(-50%)}
+
+/* ============================================================
+   update page (0.3.42) - a full page, not a card
+   ------------------------------------------------------------
+   Shown after the intro when a newer release is out. The picture
+   keeps its own shape (never cropped) and its bottom edge dissolves
+   into the page's black with the same soft mask the account screens
+   use - a mask on the picture itself, not a black strip over it, so
+   nothing sits on top of the picture and the words begin on clean
+   black. Approved as P1.
+   ============================================================ */
+.upd{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:65;
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  opacity:0;transition:opacity .32s ease;
+  pointer-events:none;
+}
+.upd.is-on{opacity:1;pointer-events:auto}
+.upd[hidden]{display:none}
+
+.upd__hero{position:relative;flex:0 0 auto;width:100%;background:#000;overflow:hidden}
+.upd__pic{
+  display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 64%,rgba(0,0,0,.55) 87%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 64%,rgba(0,0,0,.55) 87%,rgba(0,0,0,0) 100%);
+}
+
+.upd__sheet{
+  position:relative;flex:1 1 auto;display:flex;flex-direction:column;gap:14px;
+  margin-top:-16px;padding:10px 20px calc(34px + env(safe-area-inset-bottom));
+}
+.upd__kicker{display:flex;align-items:center;gap:8px;margin:0;
+  font-size:12.5px;font-weight:700;color:var(--gold-2)}
+.upd__dot{
+  flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 4px rgba(216,180,92,.16);
+}
+.upd__title{margin:0;font-size:23px;line-height:1.35;font-weight:800;color:var(--text)}
+.upd__ver{margin:0;font-size:13px;color:var(--muted)}
+
+.upd__notes{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.upd__notes[hidden]{display:none}
+.upd__notes li{display:flex;align-items:center;gap:9px;margin:0;
+  font-size:14.5px;line-height:1.5;color:var(--text);text-align:start}
+.upd__emoji{flex:none;width:17px;height:17px;display:block}
+.upd__text{flex:1 1 auto;min-width:0}
+
+.upd__spacer{flex:1 1 auto;min-height:8px}
+.upd__status{margin:0;font-size:12.5px;line-height:1.7;color:var(--gold-2);text-align:center}
+.upd__status:empty{display:none}
+.upd__go{width:100%;min-height:50px;border-radius:16px;font-size:15.5px;font-weight:800}
+.upd__go[disabled]{opacity:.75}
+.upd__later{
+  width:100%;min-height:40px;padding:10px 0 2px;border:0;background:none;
+  color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer;
+}
+.upd__later:active{color:var(--text)}
+
+/* a short phone: the picture gives way first, never the words */
+@media (max-height:640px){
+  .upd__hero{max-height:42dvh}
+  .upd__pic{height:100%;object-fit:contain;object-position:50% 0}
+}
