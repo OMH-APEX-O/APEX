@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  var APP_VERSION = '0.3.48';
+  var APP_VERSION = '0.3.49';
   var REPORT_EMAIL = 'omh.apex@gmail.com';
   var INTRO_MAX_MS = 12000;
   var I18N = global.OMHI18N;
@@ -49,6 +49,17 @@
     var table = I18N.T[state.lang] || {};
     if (state.gender === 'f' && table[key + '_f'] !== undefined) return T(key + '_f', vars);
     return T(key, vars);
+  }
+
+  /* the weekly reminder is drawn by the shell, so the words and the gender have
+     to be handed over while the page is open: the shell only stores them */
+  function pushReminder() {
+    try {
+      var bridge = global.AndroidBridge;
+      if (!bridge || typeof bridge.setReminder !== 'function') return;
+      bridge.setReminder(state.gender === 'f' ? 'f' : 'm',
+        TG('rem_title'), TG('rem_body'), TG('rem_open'), T('rem_clear'));
+    } catch (e) {}
   }
 
   function dirOf(code) {
@@ -190,6 +201,7 @@
     state.lang = code;
     state.langChosen = true;
     applyStrings();
+    pushReminder();
     try { await OMHData.setLang(code); } catch (e) {}
     if (state.user) {
       try { await OMHData.setUserLang(state.user.id, code); } catch (e) {}
@@ -1064,6 +1076,7 @@
     state.verified = !!user.emailVerified;
     state.gender = user.gender === 'f' ? 'f' : 'm';
     applyStrings();
+    pushReminder();
     if (user.lang && user.lang !== state.lang && I18N.has(user.lang)) {
       await setLang(user.lang, { silent: true });
     } else if (!user.lang) {
@@ -1416,6 +1429,7 @@
           if (u) state.user = u;
           state.gender = g;
           applyStrings();
+          pushReminder();
           renderHome();
           renderProfile();
           toast(T('profile_gender_saved'), 'ok');
@@ -2044,6 +2058,7 @@
     wireTypingLayout();
     setTab('login');
     applyStrings();
+    pushReminder();
 
     try {
       var session = await OMHData.getSession();

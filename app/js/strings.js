@@ -2894,6 +2894,86 @@
       notif_action: "Открыть приложение"
     }
   };
+  /* ============================================================
+     0.3.49: the weekly measurement reminder in the drawer
+     ------------------------------------------------------------
+     The Arabic wording is the approved wording. The other languages
+     were written by the agent and are waiting for his review.
+     ============================================================ */
+  var REM = {
+    ar: {
+      rem_title: "قياس الأسبوع",
+      rem_body: "الوزن و InBody والمقاسات — أنجز المهمة.",
+      rem_body_f: "الوزن و InBody والمقاسات — أنجزي المهمة.",
+      rem_open: "افتح المهمة", rem_open_f: "افتحي المهمة",
+      rem_clear: "مسح"
+    },
+    en: {
+      rem_title: "Weekly measurement",
+      rem_body: "Weight, InBody and measurements — finish the task.",
+      rem_open: "Open task", rem_clear: "Clear"
+    },
+    de: {
+      rem_title: "Wöchentliche Messung",
+      rem_body: "Gewicht, InBody und Maße — erledige die Aufgabe.",
+      rem_open: "Aufgabe öffnen", rem_clear: "Löschen"
+    },
+    fr: {
+      rem_title: "Mesure hebdomadaire",
+      rem_body: "Poids, InBody et mensurations — termine la tâche.",
+      rem_open: "Ouvrir la tâche", rem_clear: "Effacer"
+    },
+    it: {
+      rem_title: "Misurazione settimanale",
+      rem_body: "Peso, InBody e misure — completa l'attività.",
+      rem_open: "Apri attività", rem_clear: "Cancella"
+    },
+    es: {
+      rem_title: "Medición semanal",
+      rem_body: "Peso, InBody y medidas — completa la tarea.",
+      rem_open: "Abrir tarea", rem_clear: "Borrar"
+    },
+    nl: {
+      rem_title: "Wekelijkse meting",
+      rem_body: "Gewicht, InBody en maten — rond de taak af.",
+      rem_open: "Taak openen", rem_clear: "Wissen"
+    },
+    tr: {
+      rem_title: "Haftalık ölçüm",
+      rem_body: "Kilo, InBody ve ölçüler — görevi tamamla.",
+      rem_open: "Görevi aç", rem_clear: "Temizle"
+    },
+    zh: {
+      rem_title: "每周测量",
+      rem_body: "体重、InBody 和围度 — 完成任务。",
+      rem_open: "打开任务", rem_clear: "清除"
+    },
+    ja: {
+      rem_title: "毎週の測定",
+      rem_body: "体重・InBody・サイズ — タスクを完了しましょう。",
+      rem_open: "タスクを開く", rem_clear: "消去"
+    },
+    ko: {
+      rem_title: "주간 측정",
+      rem_body: "체중, InBody, 둘레 — 과제를 완료하세요.",
+      rem_open: "과제 열기", rem_clear: "지우기"
+    },
+    fa: {
+      rem_title: "اندازه‌گیری هفتگی",
+      rem_body: "وزن، InBody و اندازه‌ها — کار را انجام بده.",
+      rem_open: "باز کردن کار", rem_clear: "پاک کردن"
+    },
+    ru: {
+      rem_title: "Еженедельный замер",
+      rem_body: "Вес, InBody и объёмы — выполни задачу.",
+      rem_open: "Открыть задачу", rem_clear: "Очистить"
+    }
+  };
+  Object.keys(REM).forEach(function (code) {
+    if (!T[code]) return;
+    Object.keys(REM[code]).forEach(function (key) { T[code][key] = REM[code][key]; });
+  });
+
   Object.keys(ADD).forEach(function (code) {
     if (!T[code]) return;
     Object.keys(ADD[code]).forEach(function (key) { T[code][key] = ADD[code][key]; });

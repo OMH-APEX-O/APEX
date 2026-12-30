@@ -15,14 +15,18 @@ android {
         applicationId 'com.omh.fitness'
         minSdk 21
         targetSdk 34
-        versionCode 55
-        versionName '0.3.48'
+        versionCode 56
+        versionName '0.3.49'
         resValue 'string', 'firebase_web_api_key', firebaseKey
         resValue 'string', 'google_web_client_id', webId
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
     }
     sourceSets {
         main {

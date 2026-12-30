@@ -28,6 +28,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.RemoteViews;
 import android.widget.Toast;
 import androidx.core.net.MailTo;
 import androidx.core.os.EnvironmentCompat;
@@ -86,6 +87,13 @@ public class MainActivity extends Activity {
        dropped instead of shown against this one */
     private static final String NOTE_VERSION = "diag.noteVersion";
     private static final int NOTIF_ID = 4101;
+    private static final String REMINDER_CHANNEL = "apex-reminder";
+    private static final int REMINDER_NOTIF_ID = 4102;
+    static final String REM_GENDER = "rem.gender";
+    static final String REM_TITLE = "rem.title";
+    static final String REM_BODY = "rem.body";
+    static final String REM_OPEN = "rem.open";
+    static final String REM_CLEAR = "rem.clear";
     private static final String POSTED_KEY = "notif.posted";
     static final String PREFS = "apex";
     private static boolean RENDERER_DIED = false;
@@ -266,12 +274,137 @@ public class MainActivity extends Activity {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public static void postUpdateNotification(android.content.Context r11, java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15) {
-        /*
-            Method dump skipped, instructions count: 319
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.omh.fitness.MainActivity.postUpdateNotification(android.content.Context, java.lang.String, java.lang.String, java.lang.String, java.lang.String):void");
+    public static void postUpdateNotification(Context context, String version, String title, String body, String action) {
+        try {
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
+            if (notificationManager == null) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 26) {
+                notificationManager.createNotificationChannel(apexChannel());
+            }
+            Intent intent = new Intent(context, (Class<?>) MainActivity.class);
+            intent.setAction("android.intent.action.MAIN");
+            intent.addCategory("android.intent.category.LAUNCHER");
+            intent.setFlags(335544320);
+            PendingIntent activity = PendingIntent.getActivity(context, 0, intent, Build.VERSION.SDK_INT >= 23 ? 201326592 : 134217728);
+
+            RemoteViews small = new RemoteViews(context.getPackageName(), R.layout.notification_update_collapsed);
+            small.setTextViewText(R.id.notifTitleSmall, title);
+            small.setTextViewText(R.id.notifBodySmall, body);
+            small.setImageViewResource(R.id.notifIconSmall, R.drawable.notif_icon);
+
+            RemoteViews big = new RemoteViews(context.getPackageName(), R.layout.notification_update);
+            big.setTextViewText(R.id.notifTitle, title);
+            big.setTextViewText(R.id.notifBody, body);
+            big.setTextViewText(R.id.notifVersion, version);
+            big.setTextViewText(R.id.notifAction, action);
+            big.setImageViewResource(R.id.notifIcon, R.drawable.notif_icon);
+            big.setImageViewResource(R.id.notifWordmark, R.drawable.apex_wordmark);
+
+            Notification.Builder builder;
+            if (Build.VERSION.SDK_INT >= 26) {
+                MainActivity$$ExternalSyntheticApiModelOutline0.m$1();
+                builder = MainActivity$$ExternalSyntheticApiModelOutline0.m(context, channelId());
+            } else {
+                builder = new Notification.Builder(context);
+            }
+            builder.setSmallIcon(R.drawable.notif_small).setContentTitle(title).setContentText(body)
+                    .setStyle(MainActivity$$ExternalSyntheticApiModelOutline0.m())
+                    .setCustomContentView(small)
+                    .setCustomBigContentView(big)
+                    .setAutoCancel(true)
+                    .setContentIntent(activity);
+            notificationManager.notify(NOTIF_ID, builder.build());
+        } catch (RuntimeException | LinkageError unused) {
+        }
+    }
+
+    private static NotificationChannel reminderChannel() {
+        MainActivity$$ExternalSyntheticApiModelOutline0.m$2();
+        NotificationChannel m = MainActivity$$ExternalSyntheticApiModelOutline0.m(REMINDER_CHANNEL, "APEX", 3);
+        m.setShowBadge(true);
+        return m;
+    }
+
+    static void clearReminder(Context context) {
+        try {
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
+            if (notificationManager != null) {
+                notificationManager.cancel(REMINDER_NOTIF_ID);
+            }
+        } catch (RuntimeException unused) {
+        }
+    }
+
+    /* the weekly measurement reminder: the shell draws it, so it shows even when
+       the app has not been opened; the words and the photo come from what the page
+       stored when it last knew the account's language and gender */
+    public static void postReminderNotification(Context context) {
+        try {
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
+            if (notificationManager == null) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 26) {
+                notificationManager.createNotificationChannel(reminderChannel());
+            }
+            SharedPreferences prefs = context.getSharedPreferences(PREFS, 0);
+            String title = prefs.getString(REM_TITLE, "");
+            String body = prefs.getString(REM_BODY, "");
+            String open = prefs.getString(REM_OPEN, "");
+            String clear = prefs.getString(REM_CLEAR, "");
+            if (title == null || title.length() == 0) {
+                title = "قياس الأسبوع";
+            }
+            if (body == null || body.length() == 0) {
+                body = "الوزن و InBody والمقاسات — أنجز المهمة.";
+            }
+            if (open == null || open.length() == 0) {
+                open = "افتح المهمة";
+            }
+            if (clear == null || clear.length() == 0) {
+                clear = "مسح";
+            }
+            int photo = "f".equals(prefs.getString(REM_GENDER, "m")) ? R.drawable.notif_bebo : R.drawable.notif_maro;
+
+            Intent launch = new Intent(context, (Class<?>) MainActivity.class);
+            launch.setAction("android.intent.action.MAIN");
+            launch.addCategory("android.intent.category.LAUNCHER");
+            launch.setFlags(335544320);
+            int pendingFlags = Build.VERSION.SDK_INT >= 23 ? 201326592 : 134217728;
+            PendingIntent openIntent = PendingIntent.getActivity(context, 11, launch, pendingFlags);
+            PendingIntent clearIntent = PendingIntent.getBroadcast(context, 12, new Intent(context, (Class<?>) ReminderClearReceiver.class), pendingFlags);
+
+            RemoteViews small = new RemoteViews(context.getPackageName(), R.layout.notification_reminder_collapsed);
+            small.setTextViewText(R.id.remTitleSmall, title);
+            small.setTextViewText(R.id.remBodySmall, body);
+
+            RemoteViews big = new RemoteViews(context.getPackageName(), R.layout.notification_reminder);
+            big.setTextViewText(R.id.remTitle, title);
+            big.setTextViewText(R.id.remBody, body);
+            big.setTextViewText(R.id.remOpen, open);
+            big.setTextViewText(R.id.remClear, clear);
+            big.setImageViewResource(R.id.remPhoto, photo);
+            big.setOnClickPendingIntent(R.id.remOpen, openIntent);
+            big.setOnClickPendingIntent(R.id.remClear, clearIntent);
+
+            Notification.Builder builder;
+            if (Build.VERSION.SDK_INT >= 26) {
+                MainActivity$$ExternalSyntheticApiModelOutline0.m$1();
+                builder = MainActivity$$ExternalSyntheticApiModelOutline0.m(context, REMINDER_CHANNEL);
+            } else {
+                builder = new Notification.Builder(context);
+            }
+            builder.setSmallIcon(R.drawable.notif_small).setContentTitle(title).setContentText(body)
+                    .setStyle(MainActivity$$ExternalSyntheticApiModelOutline0.m())
+                    .setCustomContentView(small)
+                    .setCustomBigContentView(big)
+                    .setAutoCancel(true)
+                    .setContentIntent(openIntent);
+            notificationManager.notify(REMINDER_NOTIF_ID, builder.build());
+        } catch (RuntimeException | LinkageError unused) {
+        }
     }
 
     public void askNotificationsOnce() {
@@ -315,6 +448,10 @@ public class MainActivity extends Activity {
         try {
             UpdateCheckJob.schedule(this);
         } catch (Throwable unused5) {
+        }
+        try {
+            ReminderJob.schedule(this);
+        } catch (Throwable unused6b) {
         }
         try {
             if (!DOWNLOADING.get()) {
@@ -694,6 +831,30 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void setReminder(final String gender, final String title, final String body, final String open, final String clear) {
+            try {
+                SharedPreferences.Editor edit = MainActivity.this.getSharedPreferences(MainActivity.PREFS, 0).edit();
+                if (gender != null && gender.length() > 0) {
+                    edit.putString(MainActivity.REM_GENDER, gender);
+                }
+                if (title != null && title.length() > 0) {
+                    edit.putString(MainActivity.REM_TITLE, title);
+                }
+                if (body != null && body.length() > 0) {
+                    edit.putString(MainActivity.REM_BODY, body);
+                }
+                if (open != null && open.length() > 0) {
+                    edit.putString(MainActivity.REM_OPEN, open);
+                }
+                if (clear != null && clear.length() > 0) {
+                    edit.putString(MainActivity.REM_CLEAR, clear);
+                }
+                edit.apply();
+                ReminderJob.schedule(MainActivity.this);
+            } catch (RuntimeException unused) {
+            }
+        }
+
         public void notifyUpdate(final String str, final String str2, final String str3, final String str4) {
             MainActivity.this.ui.execute(new Runnable() { // from class: com.omh.fitness.MainActivity.Bridge.1
                 @Override // java.lang.Runnable
