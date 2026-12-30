@@ -314,6 +314,7 @@ public class MainActivity extends Activity {
                     .setCustomContentView(small)
                     .setCustomBigContentView(big)
                     .setAutoCancel(true)
+                    .setOnlyAlertOnce(true)
                     .setContentIntent(activity);
             notificationManager.notify(NOTIF_ID, builder.build());
         } catch (RuntimeException | LinkageError unused) {
@@ -446,7 +447,8 @@ public class MainActivity extends Activity {
         } catch (Throwable unused4) {
         }
         try {
-            UpdateCheckJob.schedule(this);
+            UpdateCheckJob.cancel(this);
+            UpdateAlarm.schedule(this);
         } catch (Throwable unused5) {
         }
         try {

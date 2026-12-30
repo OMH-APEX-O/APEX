@@ -6,10 +6,16 @@ import android.app.job.JobScheduler;
 import android.app.job.JobService;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.os.Build;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Iterator;
 import java.util.List;
+import org.json.JSONObject;
 
 /* loaded from: classes.dex */
 public class UpdateCheckJob extends JobService {
@@ -85,12 +91,76 @@ public class UpdateCheckJob extends JobService {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    static boolean checkAndNotify(android.content.Context r9) {
-        /*
-            Method dump skipped, instructions count: 259
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.omh.fitness.UpdateCheckJob.checkAndNotify(android.content.Context):boolean");
+    /* one release check: read the latest release, compare it with the installed
+       build and post the drawer notice when it is newer */
+    static boolean checkAndNotify(Context context) {
+        HttpURLConnection conn = null;
+        try {
+            SharedPreferences prefs = context.getSharedPreferences(MainActivity.PREFS, 0);
+            String title = prefs.getString("notif.title", "");
+            String body = prefs.getString("notif.body", "");
+            String action = prefs.getString("notif.action", "");
+            conn = (HttpURLConnection) new URL(API).openConnection();
+            conn.setConnectTimeout(7000);
+            conn.setReadTimeout(7000);
+            conn.setInstanceFollowRedirects(true);
+            conn.setRequestProperty("Accept", "application/vnd.github+json");
+            conn.setRequestProperty("User-Agent", "APEX-Android");
+            int code = conn.getResponseCode();
+            if (code < 200 || code >= 300) {
+                return false;
+            }
+            InputStream in = conn.getInputStream();
+            ByteArrayOutputStream buf = new ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            while (true) {
+                int n = in.read(chunk);
+                if (n <= 0) {
+                    break;
+                }
+                buf.write(chunk, 0, n);
+                if (buf.size() > 262144) {
+                    break;
+                }
+            }
+            in.close();
+            JSONObject json = new JSONObject(new String(buf.toByteArray(), "UTF-8"));
+            String tag = json.optString("tag_name", "");
+            if (tag == null || tag.length() == 0 || !newer(tag, installedVersion(context))) {
+                return false;
+            }
+            String version = (tag.startsWith("v") || tag.startsWith("V")) ? tag.substring(1) : tag;
+            if (title == null || title.length() == 0) {
+                title = "التحديث جاهز";
+            }
+            if (body == null || body.length() == 0) {
+                body = "نزّل التحديث الجديد وافتح التطبيق تشوف اللي اتغير.";
+            }
+            if (action == null || action.length() == 0) {
+                action = "افتح التطبيق";
+            }
+            MainActivity.postUpdateNotification(context, version, title, body, action);
+            return false;
+        } catch (Throwable unused) {
+            return false;
+        } finally {
+            if (conn != null) {
+                try {
+                    conn.disconnect();
+                } catch (RuntimeException ignored) {
+                }
+            }
+        }
+    }
+
+    static void cancel(Context context) {
+        try {
+            JobScheduler jobScheduler = (JobScheduler) context.getSystemService("jobscheduler");
+            if (jobScheduler != null) {
+                jobScheduler.cancel(JOB_ID);
+            }
+        } catch (Throwable unused) {
+        }
     }
 
     static String installedVersion(Context context) {

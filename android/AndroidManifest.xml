@@ -48,7 +48,12 @@
                   android:authorities="${applicationId}.apex-update"
                   android:exported="false" android:grantUriPermissions="true" />
         <receiver android:name=".UpdateCleanupReceiver" android:exported="false">
-            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
         </receiver>
+        <!-- the twice-daily release check, 09:00 and 21:00 local time -->
+        <receiver android:name=".UpdateAlarmReceiver" android:exported="false" />
     </application>
 </manifest>
