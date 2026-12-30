@@ -1590,3 +1590,176 @@ body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s 
   .upd__hero{max-height:42dvh}
   .upd__pic{height:100%;object-fit:contain;object-position:50% 0}
 }
+
+/* ============================================================
+   the body screen: InBody numbers and the tape measurements
+   ============================================================ */
+.topbar__info{
+  margin-inline-start:auto;flex:none;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line-strong);background:rgba(216,180,92,.06);
+  color:var(--gold-2);font:600 15px/1 var(--font);cursor:pointer;
+}
+.body-open{width:100%}
+.body-hero{
+  position:relative;display:flex;align-items:stretch;gap:0;
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:#0f0f13;margin:10px 0 14px;min-height:118px;
+}
+.body-hero__photo{width:44%;max-width:190px;object-fit:cover;object-position:50% 22%;display:block}
+.body-hero__side{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:10px 14px;text-align:start;
+}
+.body-hero__date{margin:0;font-size:11.5px;color:var(--muted)}
+.body-hero__weight{margin:2px 0 0;font-size:30px;font-weight:800;color:var(--gold-2);line-height:1.1}
+.body-hero__unit{font-size:14px;font-weight:600;color:var(--text)}
+.body-hero__delta{margin:4px 0 0;font-size:11.5px;font-weight:600}
+.body-hero__delta.is-down{color:var(--ok)}
+.body-hero__delta.is-up{color:var(--danger)}
+.body-section{
+  margin:16px 0 8px;text-align:center;font-size:13px;font-weight:700;color:var(--gold);
+  position:relative;
+}
+.body-section:before,.body-section:after{
+  content:"";position:absolute;top:50%;width:34%;height:1px;background:var(--line);
+}
+.body-section:before{inset-inline-start:0}
+.body-section:after{inset-inline-end:0}
+.body-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.body-card{
+  border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  padding:10px 12px;display:flex;flex-direction:column;gap:4px;
+}
+.body-card--wide{grid-column:1 / -1;margin-top:8px;flex-direction:row;align-items:center;justify-content:space-between}
+.body-card__label{font-size:11.5px;color:var(--muted)}
+.body-card__value{font-size:17px;font-weight:700;color:var(--text)}
+.body-note{
+  margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(216,180,92,.05);color:var(--text);font-size:12px;line-height:1.5;
+}
+.body-unit{margin:0 0 6px;text-align:center;font-size:11px;color:var(--muted)}
+.body-rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.body-row{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:13px;
+  border-bottom:1px solid rgba(216,180,92,.12);
+}
+.body-row:last-child{border-bottom:0}
+.body-row__name{flex:1;color:var(--text)}
+.body-row__value{font-weight:700;color:var(--text);min-width:38px;text-align:end}
+.body-row__delta{font-size:11px;color:var(--muted);min-width:44px;text-align:center}
+.body-row__delta.is-down{color:var(--ok)}
+.body-row__delta.is-up{color:var(--danger)}
+.body-add{width:100%;margin:16px 0 6px}
+
+/* the guidance sheet */
+.sheet{
+  position:fixed;inset:0;z-index:60;background:rgba(4,4,6,.72);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet__panel{
+  width:100%;max-width:520px;max-height:92vh;overflow:auto;
+  background:var(--bg);border:1px solid var(--line);border-radius:20px 20px 0 0;
+  padding:14px 14px 22px;
+}
+.sheet__close{margin-inline-start:auto}
+.sheet__sub{margin:0 0 12px;text-align:center;font-size:12.5px;color:var(--muted)}
+.guide-card{
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);
+  padding:12px 14px;margin-bottom:10px;
+}
+.guide-card--hero{display:flex;gap:12px;align-items:center}
+.guide-card__text{flex:1}
+.guide-card__img{width:38%;max-width:130px;border-radius:12px;display:block;background:#fff}
+.guide-card__title{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--text)}
+.guide-card__title--center{text-align:center;color:var(--gold)}
+.guide-card__body{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+.guide-card__body--center{text-align:center;margin-top:6px}
+.guide-devices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.guide-device{margin:0;text-align:center}
+.guide-device img{width:100%;border-radius:10px;display:block;background:#fff}
+.guide-device figcaption{margin-top:4px;font-size:10.5px;color:var(--muted);line-height:1.35}
+.guide-device b{display:block;color:var(--text);font-size:12px}
+.guide-credit{margin:8px 0 0;text-align:center;font-size:10px;color:#6d6a62}
+.guide-card--ok{border-color:rgba(109,187,119,.45)}
+.guide-card--ok .guide-card__title{color:var(--ok)}
+.guide-card--bad{border-color:rgba(226,112,95,.45)}
+.guide-card--bad .guide-card__title{color:var(--danger)}
+.guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.guide-steps li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text)}
+.guide-step__n{
+  flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold-2);color:#17130a;font-size:11px;font-weight:700;
+}
+
+/* ---- corrections measured off the approved mockups (screens 1, 2 and 6) ---- */
+.topbar__title--center{flex:1;text-align:center}
+.body-grid--gap{margin-top:8px}
+.body-hero__photo{order:0}
+.body-hero__weight b{font-weight:800}
+.body-hero__unit{font-size:14px;font-weight:600;color:var(--text);margin-inline-start:4px}
+.body-card__value{text-align:start;line-height:1.25}
+.body-card__value b{font-size:19px;font-weight:800;color:var(--text)}
+.body-card__value .u{font-size:11.5px;font-weight:500;color:var(--muted);margin-inline-start:4px}
+.body-card__value--date{font-size:15px;font-weight:700}
+.body-card--wide .body-card__value{text-align:end}
+.body-row__value{order:2}
+.body-row__delta{order:3;min-width:38px}
+.body-rows--input .body-row__name{flex:1;color:var(--text)}
+.body-row__input{width:76px;text-align:end;font-size:15px}
+.body-hint{
+  border:1px solid var(--line-strong);border-radius:16px;padding:12px 14px;
+  background:rgba(216,180,92,.05);margin:10px 0 12px;text-align:center;
+}
+.body-hint__title{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--gold-2)}
+.body-hint__body{margin:0;font-size:12px;line-height:1.6;color:var(--text)}
+.body-card--input{cursor:text}
+.body-field{display:flex;align-items:baseline;gap:4px;min-width:0}
+.body-field__input{
+  background:transparent;border:0;outline:none;padding:0;min-width:0;width:100%;
+  color:var(--text);font-family:var(--font);font-size:19px;font-weight:800;text-align:start;
+  -moz-appearance:textfield;
+}
+.body-field__input::-webkit-outer-spin-button,
+.body-field__input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.body-field__unit{flex:none;font-size:11.5px;font-weight:500;color:var(--muted)}
+.body-add{display:flex;align-items:center;justify-content:center;gap:10px}
+.body-add__plus{font-size:21px;line-height:1;font-weight:700}
+.guide-card--ok .guide-card__title,
+.guide-card--bad .guide-card__title{display:flex;align-items:center;justify-content:center;gap:7px}
+.guide-card__mark{font-size:14px}
+
+/* ---- measured against mockup 1 (the body screen) ---- */
+.body-hero{height:128px;min-height:128px}
+.body-hero__photo{height:100%;object-fit:cover;object-position:50% 18%}
+.body-section:before,.body-section:after{width:calc(50% - 46px)}
+.body-section:before{inset-inline-start:0}
+.body-section:after{inset-inline-end:0}
+.body-note{text-align:center}
+.body-hero__weight{font-size:32px}
+.body-row__delta{direction:ltr;text-align:center}
+.body-card--input .body-field{justify-content:flex-start}
+.body-field__input{flex:0 1 auto;width:auto;min-width:2ch;max-width:90px}
+.body-card--wide.body-card--input{align-items:center}
+.body-card--wide .body-card__label{white-space:nowrap}
+.body-card--wide .body-field{flex:1 1 auto;justify-content:flex-end}
+.body-card--wide .body-field__input{text-align:end;max-width:120px}
+.body-row__input{flex:0 0 76px;width:76px}
+/* the number and its unit sit together: the box is as wide as the digits */
+.body-field__input{field-sizing:content;width:5.5ch;min-width:2ch;max-width:90px}
+.body-card--wide .body-field__input{width:6ch}
+/* one width per field, so the digits and their unit stay together on every engine */
+#bodyInFat,#bodyInWater,#bodyInMuscle{width:4.6ch}
+#bodyInVisceral{width:2.6ch}
+#bodyInBmr{width:6ch}
+#bodyInWeight{width:5.6ch}
+#bodyInHeight{width:4.2ch}
+#bodyInAge{width:3.2ch}
+.body-row__input{width:4.6ch;flex:0 0 auto}
+/* the box hugs its digits (field-sizing); engines without it fall back to max-width */
+#bodyInFat,#bodyInWater,#bodyInMuscle,#bodyInVisceral,#bodyInBmr,#bodyInWeight,#bodyInHeight,#bodyInAge{width:auto;min-width:2.2ch}
+.body-row__input{width:auto;min-width:2.6ch;max-width:90px;field-sizing:content}
+
+/* the device row: three equal cards, the whole device inside each one */
+.guide-device{min-width:0}
+.guide-device img{width:100%;height:auto;aspect-ratio:293 / 195;object-fit:contain;background:#f4efe4;border-radius:10px}
+.guide-card__img{object-fit:contain;background:#f4efe4}

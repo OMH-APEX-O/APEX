@@ -251,6 +251,13 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
         </span>
       </button>
 
+      <button class="hrow" id="homeBody" type="button">
+        <span class="hrow__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 10.5l-1.2 4.2M12 10.5l1.2 4.2M10 10v4.4l-1.4 6.1M11 10v4.4l1.4 6.1M8.6 14.4h3.8"/></svg></span>
+        <span class="hrow__label" data-i18n="home_body">جسمك</span>
+        <span class="hrow__sub" data-i18n="home_body_sub">القياسات وتحليل InBody</span>
+        <svg class="hrow__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
       <button class="hrow" id="btnProfile" type="button">
         <span class="hrow__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></span>
         <span class="hrow__label" data-i18n="profile_title">البروفايل</span>
@@ -315,6 +322,11 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
         </span>
         <button class="chip chip--state" id="profileVerified" type="button" hidden>—</button>
       </div>
+
+      <section class="block">
+        <h2 class="block__title" data-i18n="body_title">جسمك</h2>
+        <button class="btn btn--ghost body-open" id="profileBody" type="button" data-i18n-g="body_open">افتح جسمك وقياساتك</button>
+      </section>
 
       <section class="block">
         <h2 class="block__title" data-i18n="profile_name_section">الاسم</h2>
@@ -433,6 +445,145 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
     </div>
   </section>
 
+<section class="screen screen--auth" id="screen-body">
+    <div class="auth">
+      <div class="topbar">
+        <button class="topbar__back" id="bodyBack" type="button" data-i18n-aria="back" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 class="topbar__title topbar__title--center" data-i18n="body_title">جسمك</h1>
+        <button class="topbar__info" id="bodyInfo" type="button" data-i18n-aria="body_info" aria-label="إرشادات">i</button>
+      </div>
+
+      <div class="body-hero">
+        <div class="body-hero__side">
+          <p class="body-hero__date" id="bodyDate">—</p>
+          <p class="body-hero__weight" id="bodyWeight">—</p>
+          <p class="body-hero__delta" id="bodyDelta" hidden></p>
+        </div>
+        <img class="body-hero__photo" id="bodyHeroPhoto" src="assets/models/male-verified.png" alt="" />
+      </div>
+
+      <h2 class="body-section">InBody</h2>
+      <div class="body-grid">
+        <div class="body-card"><span class="body-card__label" data-i18n="body_fat">دهون الجسم</span><span class="body-card__value" id="bodyFat">—</span></div>
+        <div class="body-card"><span class="body-card__label" data-i18n="body_muscle">الكتلة العضلية</span><span class="body-card__value" id="bodyMuscle">—</span></div>
+        <div class="body-card"><span class="body-card__label" data-i18n="body_water">المياه في الجسم</span><span class="body-card__value" id="bodyWater">—</span></div>
+        <div class="body-card"><span class="body-card__label" data-i18n="body_visceral">الدهون الحشوية</span><span class="body-card__value" id="bodyVisceral">—</span></div>
+      </div>
+      <div class="body-card body-card--wide"><span class="body-card__label" data-i18n="body_bmr">معدل الحرق</span><span class="body-card__value" id="bodyBmr">—</span></div>
+
+      <p class="body-note" id="bodyNoSheet" data-i18n-g="body_no_sheet">مفيش تحليل InBody؟ دخل الطول والوزن والسن والتطبيق يحسب الباقي.</p>
+
+      <h2 class="body-section" data-i18n="body_measures">المقاسات</h2>
+      <p class="body-unit" data-i18n="body_cm">سم</p>
+      <ul class="body-rows" id="bodyMeasures"></ul>
+
+      <button class="btn btn--gold body-add" id="bodyAdd" type="button">
+        <span data-i18n="body_add">قراءة جديدة</span><span class="body-add__plus" aria-hidden="true">+</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- a new reading: the numbers he reads off the InBody sheet, or the ones he types -->
+  <section class="screen screen--auth" id="screen-bodyNew">
+    <div class="auth">
+      <div class="topbar">
+        <button class="topbar__back" id="bodyNewBack" type="button" data-i18n-aria="back" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 class="topbar__title topbar__title--center" data-i18n="body_new_title">قراءة جديدة</h1>
+        <button class="topbar__info" id="bodyNewInfo" type="button" data-i18n-aria="body_info" aria-label="إرشادات">i</button>
+      </div>
+
+      <div class="body-hint">
+        <p class="body-hint__title" data-i18n="body_new_hint_title">مفيش ورقة InBody؟ مش مشكلة</p>
+        <p class="body-hint__body" data-i18n-g="body_new_hint_body">هتدخل طولك ووزنك وعمرك ومقاساتك والتطبيق يحسب الباقي. ولو عملت قياس على جهاز InBody، دخل أرقام الورقة في خاناتها.</p>
+      </div>
+
+      <div class="body-grid">
+        <div class="body-card"><span class="body-card__label" data-i18n="body_date">التاريخ</span><span class="body-card__value body-card__value--date" id="bodyNewDate">—</span></div>
+        <label class="body-card body-card--input"><span class="body-card__label" data-i18n="body_weight">الوزن</span><span class="body-field"><input class="body-field__input" id="bodyInWeight" type="number" inputmode="decimal" step="0.1" min="20" max="400" /><span class="body-field__unit" data-i18n="body_kg">كجم</span></span></label>
+      </div>
+      <div class="body-grid body-grid--gap">
+        <label class="body-card body-card--input"><span class="body-card__label" data-i18n="body_height">الطول</span><span class="body-field"><input class="body-field__input" id="bodyInHeight" type="number" inputmode="numeric" step="1" min="100" max="230" /><span class="body-field__unit" data-i18n="body_cm">سم</span></span></label>
+        <label class="body-card body-card--input"><span class="body-card__label" data-i18n="body_age">السن</span><span class="body-field"><input class="body-field__input" id="bodyInAge" type="number" inputmode="numeric" step="1" min="10" max="100" /><span class="body-field__unit" data-i18n="body_year">سنة</span></span></label>
+      </div>
+
+      <h2 class="body-section">InBody</h2>
+      <div class="body-grid">
+        <label class="body-card body-card--input"><span class="body-card__label" data-i18n="body_muscle">الكتلة العضلية</span><span class="body-field"><input class="body-field__input" id="bodyInMuscle" type="number" inputmode="decimal" step="0.1" /><span class="body-field__unit" data-i18n="body_kg">كجم</span></span></label>
+        <label class="body-card body-card--input"><span class="body-card__label" data-i18n="body_fat">دهون الجسم</span><span class="body-field"><input class="body-field__input" id="bodyInFat" type="number" inputmode="decimal" step="0.1" /><span class="body-field__unit">%</span></span></label>
+        <label class="body-card body-card--input"><span class="body-card__label" data-i18n="body_water">المياه في الجسم</span><span class="body-field"><input class="body-field__input" id="bodyInWater" type="number" inputmode="decimal" step="0.1" /><span class="body-field__unit">%</span></span></label>
+        <label class="body-card body-card--input"><span class="body-card__label" data-i18n="body_visceral">الدهون الحشوية</span><span class="body-field"><input class="body-field__input" id="bodyInVisceral" type="number" inputmode="numeric" step="1" /><span class="body-field__unit" data-i18n="body_level">مستوى</span></span></label>
+      </div>
+      <label class="body-card body-card--wide body-card--input"><span class="body-card__label" data-i18n="body_bmr">معدل الحرق</span><span class="body-field"><input class="body-field__input" id="bodyInBmr" type="number" inputmode="numeric" step="1" /><span class="body-field__unit" data-i18n="body_kcal_day">سعرة / يوم</span></span></label>
+
+      <h2 class="body-section" data-i18n="body_measures">المقاسات</h2>
+      <p class="body-unit" data-i18n="body_cm">سم</p>
+      <ul class="body-rows body-rows--input">
+        <li class="body-row"><span class="body-row__name" data-i18n="body_chest">الصدر</span><input class="body-field__input body-row__input" id="bodyInChest" type="number" inputmode="decimal" step="0.5" /></li>
+        <li class="body-row"><span class="body-row__name" data-i18n="body_waist">الوسط</span><input class="body-field__input body-row__input" id="bodyInWaist" type="number" inputmode="decimal" step="0.5" /></li>
+        <li class="body-row"><span class="body-row__name" data-i18n="body_hips">الأرداف</span><input class="body-field__input body-row__input" id="bodyInHips" type="number" inputmode="decimal" step="0.5" /></li>
+        <li class="body-row"><span class="body-row__name" data-i18n="body_arm">الذراع</span><input class="body-field__input body-row__input" id="bodyInArm" type="number" inputmode="decimal" step="0.5" /></li>
+        <li class="body-row"><span class="body-row__name" data-i18n="body_thigh">الفخذ</span><input class="body-field__input body-row__input" id="bodyInThigh" type="number" inputmode="decimal" step="0.5" /></li>
+      </ul>
+
+      <p class="form__error" id="bodyNewError" role="alert" hidden></p>
+      <button class="btn btn--gold body-add" id="bodySave" type="button" data-i18n="body_save">حفظ القراءة</button>
+    </div>
+  </section>
+
+  <!-- the guidance sheet the (i) opens -->
+  <section class="screen screen--auth" id="screen-bodyInfo">
+    <div class="auth">
+      <div class="topbar">
+        <button class="topbar__back" id="bodyInfoClose" type="button" data-i18n-aria="close" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h1 class="topbar__title topbar__title--center" data-i18n="body_guide_title">إرشادات</h1>
+      </div>
+      <p class="sheet__sub" data-i18n="body_guide_sub">كل اللي محتاجه عشان تدخل أرقامك صح.</p>
+
+      <div class="guide-card guide-card--hero">
+        <img class="guide-card__img" src="assets/body/dev-770s.jpg" alt="InBody 770S" />
+        <div class="guide-card__text">
+          <h3 class="guide-card__title">InBody 770S</h3>
+          <p class="guide-card__body" data-i18n="body_guide_770s">شاشة فوق، وحوامل إيدين، ومنصة فيها بلاستيكتين للرجالين. ده اللي بيطلع الورقة الكاملة.</p>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3 class="guide-card__title guide-card__title--center" data-i18n="body_guide_same">ونفس التحليل بيطلع من</h3>
+        <div class="guide-devices">
+          <figure class="guide-device"><img src="assets/body/dev-970s.jpg" alt="InBody 970S" /><figcaption><b>970S</b><span data-i18n="body_guide_970s">التحليل الأشمل</span></figcaption></figure>
+          <figure class="guide-device"><img src="assets/body/dev-570.jpg" alt="InBody 570" /><figcaption><b>570</b><span data-i18n="body_guide_570">الأشهر في الجيمات</span></figcaption></figure>
+          <figure class="guide-device"><img src="assets/body/dev-270s.jpg" alt="InBody 270S" /><figcaption><b>270S</b><span data-i18n="body_guide_270s">بيطبق</span></figcaption></figure>
+        </div>
+        <p class="guide-card__body guide-card__body--center" data-i18n="body_guide_points">كلم 8 نقط (كفين وقدمين) وبيطلعوا تحليل كامل</p>
+        <p class="guide-credit" data-i18n="body_guide_credit">صور الأجهزة من موقع InBody</p>
+      </div>
+
+      <div class="guide-card guide-card--ok">
+        <h3 class="guide-card__title"><span class="guide-card__mark">✓</span><span data-i18n="body_guide_good">الجهاز اللي تحسب عليه</span></h3>
+        <p class="guide-card__body" data-i18n="body_guide_good_body">970S / 770S / 570 / 270S — موجودين في الجيمات ومراكز التحليل، وكلهم بيقيسوا الجسم بترددات متعددة وبيطلعوا ورقة تحليل كاملة.</p>
+      </div>
+
+      <div class="guide-card guide-card--bad">
+        <h3 class="guide-card__title"><span class="guide-card__mark">✗</span><span data-i18n="body_guide_bad">اللي مش دقيق</span></h3>
+        <p class="guide-card__body" data-i18n="body_guide_bad_body">الأجهزة اللي في الصيدليات: بتقف عليها بس. قياس قدم في قدم بيردد واحد، بيديك وزن ونسبة تقريبية مش تحليل، والتغيير الصغير مش بيان فيها.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3 class="guide-card__title" data-i18n="body_guide_how">إزاي تستخدمها</h3>
+        <ol class="guide-steps">
+          <li><span class="guide-step__n">1</span><span data-i18n-g="body_guide_step1">اعمل القياس على جهاز InBody</span></li>
+          <li><span class="guide-step__n">2</span><span data-i18n-g="body_guide_step2">دخل الأرقام اللي في الورقة في خاناتها</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
 </div><!-- /app -->
 
 <!-- toast -->
@@ -517,6 +668,7 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
 <script src="js/crop.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/firebase-auth.js"></script>
+<script src="js/body.js"></script>
 <script src="js/app.js"></script>
 <!-- viewing the picture he already set -->
 <div class="picview" id="picView" role="dialog" aria-modal="true" hidden>
