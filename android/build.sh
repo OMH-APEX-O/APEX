@@ -15,6 +15,12 @@ BT="$SDK/build-tools/35.0.0"
 export ANDROID_HOME="$SDK"
 cd "$HERE"
 "$GRADLE" --console=plain --max-workers=3 assembleRelease
+VN=$(grep -oE "versionName '[^']+'" "$HERE/build.gradle" | head -1 | sed "s/versionName '//; s/'//")
+FB=$(grep -oE "FALLBACK_VERSION = '[^']+'" "$HERE/../app/js/app.js" | head -1 | sed "s/.*= '//; s/'//")
+if [[ "$VN" != "$FB" ]]; then
+  echo "Version drift: build.gradle versionName=$VN but app/js/app.js FALLBACK_VERSION=$FB" >&2
+  exit 1
+fi
 unsigned=$(find "$HERE/build/outputs/apk/release" -maxdepth 1 -name '*-release-unsigned.apk' -type f -print)
 [[ -f "$unsigned" ]] || { echo 'Exactly one unsigned release APK required' >&2; exit 1; }
 work=$(mktemp -d)

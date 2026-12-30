@@ -13,6 +13,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.security.MessageDigest;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
@@ -323,48 +324,26 @@ final class FirebaseAuthClient {
         	at jadx.core.dex.visitors.regions.RegionMaker.makeRegion(RegionMaker.java:91)
         	at jadx.core.dex.visitors.regions.RegionMakerVisitor.visit(RegionMakerVisitor.java:52)
         */
-    static boolean lookupVerified(java.lang.String r3, java.lang.String r4) {
-        /*
-            r0 = 0
-            if (r3 == 0) goto L4e
-            boolean r1 = r3.isEmpty()
-            if (r1 != 0) goto L4e
-            if (r4 == 0) goto L4e
-            boolean r1 = r4.isEmpty()
-            if (r1 == 0) goto L12
-            goto L4e
-        L12:
-            org.json.JSONObject r1 = new org.json.JSONObject     // Catch: java.lang.Exception -> L4e
-            r1.<init>()     // Catch: java.lang.Exception -> L4e
-            java.lang.String r2 = "idToken"
-            r1.put(r2, r4)     // Catch: java.lang.Exception -> L4e
-            java.lang.String r4 = "lookup"
-            r2 = 0
-            com.omh.fitness.FirebaseAuthClient$Reply r3 = post(r3, r4, r1, r2)     // Catch: java.lang.Exception -> L4e
-            boolean r4 = r3.ok()     // Catch: java.lang.Exception -> L4e
-            if (r4 == 0) goto L4e
-            org.json.JSONObject r4 = r3.body     // Catch: java.lang.Exception -> L4e
-            if (r4 != 0) goto L2e
-            goto L4e
-        L2e:
-            org.json.JSONObject r3 = r3.body     // Catch: java.lang.Exception -> L4e
-            java.lang.String r4 = "users"
-            org.json.JSONArray r3 = r3.optJSONArray(r4)     // Catch: java.lang.Exception -> L4e
-            if (r3 == 0) goto L4e
-            int r4 = r3.length()     // Catch: java.lang.Exception -> L4e
-            if (r4 != 0) goto L3f
-            goto L4e
-        L3f:
-            org.json.JSONObject r3 = r3.optJSONObject(r0)     // Catch: java.lang.Exception -> L4e
-            if (r3 == 0) goto L4e
-            java.lang.String r4 = "emailVerified"
-            boolean r3 = r3.optBoolean(r4, r0)     // Catch: java.lang.Exception -> L4e
-            if (r3 == 0) goto L4e
-            r0 = 1
-        L4e:
-            return r0
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.omh.fitness.FirebaseAuthClient.lookupVerified(java.lang.String, java.lang.String):boolean");
+    static boolean lookupVerified(String str, String str2) {
+        if (str == null || str.isEmpty() || str2 == null || str2.isEmpty()) {
+            return false;
+        }
+        try {
+            JSONObject payload = new JSONObject();
+            payload.put("idToken", str2);
+            Reply reply = post(str, "lookup", payload, null);
+            if (!reply.ok() || reply.body == null) {
+                return false;
+            }
+            JSONArray users = reply.body.optJSONArray("users");
+            if (users == null || users.length() == 0) {
+                return false;
+            }
+            JSONObject user = users.optJSONObject(0);
+            return user != null && user.optBoolean("emailVerified", false);
+        } catch (Exception unused) {
+            return false;
+        }
     }
 
     public static Result resendVerify(String str, String str2) {

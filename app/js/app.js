@@ -6,7 +6,20 @@
 (function (global) {
   'use strict';
 
-  var APP_VERSION = '0.3.49';
+  /* The version the app reports comes from the package itself, through the
+     shell, so a stale copy of this file can never make the app lie about which
+     build is running. The constant below is only the fallback for a browser. */
+  var FALLBACK_VERSION = '0.3.51';
+  var APP_VERSION = (function () {
+    try {
+      var b = global.AndroidBridge;
+      if (b && typeof b.appVersion === 'function') {
+        var v = b.appVersion();
+        if (v && String(v).length) return String(v).replace(/^v/i, '').trim();
+      }
+    } catch (e) {}
+    return FALLBACK_VERSION;
+  })();
   var REPORT_EMAIL = 'omh.apex@gmail.com';
   var INTRO_MAX_MS = 12000;
   var I18N = global.OMHI18N;
@@ -59,6 +72,15 @@
       if (!bridge || typeof bridge.setReminder !== 'function') return;
       bridge.setReminder(state.gender === 'f' ? 'f' : 'm',
         TG('rem_title'), TG('rem_body'), TG('rem_open'), T('rem_clear'));
+    } catch (e) {}
+  }
+
+  /* the version line under the update card starts as this build's own version
+     and is replaced by the offered one when the card opens */
+  function paintVersionLine() {
+    try {
+      var el = document.getElementById('updateVer');
+      if (el) el.textContent = T('version_chip', { v: APP_VERSION });
     } catch (e) {}
   }
 
@@ -2058,6 +2080,7 @@
     wireTypingLayout();
     setTab('login');
     applyStrings();
+    paintVersionLine();
     pushReminder();
 
     try {

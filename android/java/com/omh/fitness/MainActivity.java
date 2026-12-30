@@ -1289,6 +1289,15 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String appVersion() {
+            try {
+                return MainActivity.this.versionName();
+            } catch (Throwable unused) {
+                return "";
+            }
+        }
+
+        @JavascriptInterface
         public String deviceInfo() {
             try {
                 JSONObject jSONObject = new JSONObject();
