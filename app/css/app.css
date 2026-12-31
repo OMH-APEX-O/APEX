@@ -1780,3 +1780,51 @@ body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s 
 .body-legend{
   margin:8px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted);text-align:center;
 }
+
+/* ---- the measuring guide: mockups 4 and 5 ----
+   The photo carries the five numbered points; the chip flips it between the
+   two and the one instruction that differs, the waist. */
+.topbar__chip{
+  flex:none;padding:4px 12px;border-radius:999px;border:1px solid rgba(216,180,92,.55);
+  background:transparent;color:var(--gold-2);font:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;
+}
+.measure-photo{position:relative;margin:2px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#1c1b1a}
+.measure-photo img{display:block;width:100%;height:auto}
+.measure-tag{
+  position:absolute;transform:translateY(-50%);white-space:nowrap;
+  background:#231d12;border:1px solid rgba(216,180,92,.5);color:var(--gold-2);
+  font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;
+}
+#measureTagWaist{left:54%;top:40.7%}
+#measureTagHips{left:56.2%;top:54.7%}
+.measure-list{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.measure-list li{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid rgba(216,180,92,.12)}
+.measure-list li:last-child{border-bottom:0}
+.measure-n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold-2);color:#17130a;font-size:11px;font-weight:800;display:grid;place-items:center}
+.measure-name{flex:none;font-size:12px;font-weight:600;color:var(--muted)}
+.measure-how{flex:1;font-size:12px;font-weight:600;line-height:1.45;color:var(--text)}
+.measure-how:before{content:"\2190";margin-inline-end:6px;color:var(--muted);font-weight:400}
+[dir="ltr"] .measure-how:before{content:"\2192"}
+.guide-card--tape{display:flex;align-items:center;gap:12px;margin-top:12px}
+.guide-card--tape .guide-card__body{flex:1}
+.guide-card__thumb{flex:none;width:54px;height:54px;border-radius:12px;object-fit:cover;display:block;background:#f2efe9}
+.guide-card--how{display:flex;align-items:flex-start;gap:12px}
+.guide-card__thumb--how{width:66px;height:66px;margin-top:2px}
+.measure-lead{color:var(--gold-2);font-weight:800}
+.measure-bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.measure-bullets li{position:relative;padding-inline-start:10px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.measure-bullets li:before{content:"\00b7";position:absolute;inset-inline-start:0;color:var(--muted)}
+.measure-foot{margin:12px 0 6px;text-align:center;font-size:11px;color:var(--muted)}
+/* the way in from the guidance hub */
+.guide-link{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:start;font:inherit;
+  border:1px solid rgba(216,180,92,.4);border-radius:16px;background:var(--panel);
+  padding:10px 12px;margin-bottom:10px;color:var(--text);cursor:pointer;
+}
+.guide-link__thumb{flex:none;width:52px;height:52px;border-radius:12px;object-fit:cover;display:block;background:#f2efe9}
+.guide-link__text{flex:1;display:flex;flex-direction:column;gap:3px}
+.guide-link__title{font-size:13.5px;font-weight:700;color:var(--gold-2)}
+.guide-link__body{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.guide-link__chev{flex:none;color:var(--gold);font-size:18px;line-height:1}
+[dir="ltr"] .guide-link__chev{transform:scaleX(-1)}

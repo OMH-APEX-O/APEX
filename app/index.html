@@ -541,6 +541,15 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
       </div>
       <p class="sheet__sub" data-i18n="body_guide_sub">كل اللي محتاجه عشان تدخل أرقامك صح.</p>
 
+      <button class="guide-link" id="bodyMeasureOpen" type="button">
+        <img class="guide-link__thumb" src="assets/body/tape.jpg" alt="" />
+        <span class="guide-link__text">
+          <span class="guide-link__title" data-i18n="measure_open_title">إزاي تقيس بالمازورة</span>
+          <span class="guide-link__body" data-i18n="measure_open_body">النقط الخمسة على الصورة، والمازورة تلف إزاي.</span>
+        </span>
+        <span class="guide-link__chev" aria-hidden="true">‹</span>
+      </button>
+
       <div class="guide-card guide-card--hero">
         <img class="guide-card__img" src="assets/body/dev-770s.jpg" alt="InBody 770S" />
         <div class="guide-card__text">
@@ -577,6 +586,55 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
           <li><span class="guide-step__n">2</span><span data-i18n-g="body_guide_step2">دخل الأرقام اللي في الورقة في خاناتها</span></li>
         </ol>
       </div>
+    </div>
+  </section>
+
+
+  <!-- the measuring guide: the five points on the photo, and how the tape goes round -->
+  <section class="screen screen--auth" id="screen-measure">
+    <div class="auth">
+      <div class="topbar">
+        <button class="topbar__back" id="measureClose" type="button" data-i18n-aria="close" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h1 class="topbar__title topbar__title--center" data-i18n="body_measures">المقاسات</h1>
+        <button class="topbar__chip" id="measureGender" type="button">
+          <span id="measureGenderLabel" data-i18n="gender_male">ذكر</span>
+        </button>
+      </div>
+
+      <div class="measure-photo">
+        <img id="measurePhoto" src="assets/body/measure-male.jpg" alt="" />
+        <span class="measure-tag" id="measureTagWaist" hidden data-i18n="measure_tag_waist">أدنى نقطة</span>
+        <span class="measure-tag" id="measureTagHips" hidden data-i18n="measure_tag_hips">أعرض نقطة</span>
+      </div>
+
+      <ul class="measure-list">
+        <li><span class="measure-n">1</span><span class="measure-name" data-i18n="body_chest">الصدر</span><span class="measure-how" data-i18n="measure_p1">أعرض نقطة عند خط الحلمة</span></li>
+        <li><span class="measure-n">2</span><span class="measure-name" data-i18n="body_waist">الوسط</span><span class="measure-how" id="measureP2">عند السرة بعد الزفير العادي</span></li>
+        <li><span class="measure-n">3</span><span class="measure-name" data-i18n="body_hips">الأرداف</span><span class="measure-how" data-i18n="measure_p3">أعرض نقطة، والرجلين مع بعض</span></li>
+        <li><span class="measure-n">4</span><span class="measure-name" data-i18n="body_arm">الذراع</span><span class="measure-how" data-i18n="measure_p4">نص المسافة بين الكتف والكوع، والذراع مرتخي</span></li>
+        <li><span class="measure-n">5</span><span class="measure-name" data-i18n="body_thigh">الفخذ</span><span class="measure-how" data-i18n="measure_p5">نص المسافة بين الأرداف والركبة</span></li>
+      </ul>
+
+      <div class="guide-card guide-card--tape">
+        <p class="guide-card__body"><b class="measure-lead" data-i18n="measure_tape_title">المازورة</b> <span data-i18n="measure_tape_body">شريط قياس مرن بيلف جوانب المنطقة — مش مسطرة على الوش ولا الضهر.</span></p>
+        <img class="guide-card__thumb" src="assets/body/tape.jpg" alt="" />
+      </div>
+
+      <div class="guide-card guide-card--how">
+        <div class="guide-card__text">
+          <h3 class="guide-card__title" data-i18n="measure_how_title">القياس إزاي</h3>
+          <ul class="measure-bullets">
+            <li data-i18n="measure_how_1">الشريط بيلف لفة كاملة حوالين المنطقة ويقيس محيطها.</li>
+            <li data-i18n="measure_how_2">مفروض مش مشدود: لازق على الجلد من غير شد، عشان ما يضغطش على اللحم ويطلع الرقم أصغر من الحقيقة.</li>
+            <li data-i18n="measure_how_3">اللفة معدولة: نفس الارتفاع قدام وورا، مش مايلة.</li>
+          </ul>
+        </div>
+        <img class="guide-card__thumb guide-card__thumb--how" src="assets/body/measure-how.jpg" alt="" />
+      </div>
+
+      <p class="measure-foot" data-i18n="measure_foot">قيس مرتين وخد المتوسط · نفس الناحية كل مرة · الصبح على الريق.</p>
     </div>
   </section>
 

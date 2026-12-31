@@ -238,6 +238,33 @@
     if (global.OMH && global.OMH.state) global.OMH.state.bodyInfoReturn = from === 'bodyNew' ? 'bodyNew' : '';
     if (global.OMH && global.OMH.show) global.OMH.show('bodyInfo');
   }
+  /* ---------------- the measuring guide ----------------
+     Mockups 4 and 5: the same five points drawn on the photo, and how the
+     tape wraps. The chip at the top flips the photo, and with it the one
+     instruction that really differs between the two, the waist. */
+  var measureGender = '';
+
+  function paintMeasure() {
+    var g = measureGender || ((global.OMH && global.OMH.state && global.OMH.state.gender) === 'f' ? 'f' : 'm');
+    var img = el('measurePhoto');
+    if (img) img.setAttribute('src', 'assets/body/measure-' + (g === 'f' ? 'female' : 'male') + '.jpg');
+    setText('measureGenderLabel', T(g === 'f' ? 'gender_female' : 'gender_male'));
+    var chip = el('measureGender');
+    if (chip) chip.setAttribute('aria-label', T('measure_flip'));
+    var waist = el('measureP2');
+    if (waist) waist.textContent = T(g === 'f' ? 'measure_p2_f' : 'measure_p2_m');
+    var tagW = el('measureTagWaist');
+    var tagH = el('measureTagHips');
+    if (tagW) tagW.hidden = g !== 'f';
+    if (tagH) tagH.hidden = g !== 'f';
+  }
+
+  function openMeasure() {
+    measureGender = (global.OMH && global.OMH.state && global.OMH.state.gender) === 'f' ? 'f' : 'm';
+    paintMeasure();
+    if (global.OMH && global.OMH.show) global.OMH.show('measure');
+  }
+
   function openNew() {
     clearForm();
     var parts = dateParts(null);
@@ -325,6 +352,15 @@
     if (newInfo) newInfo.addEventListener('click', function () { openInfo('bodyNew'); });
     var saveBtn = el('bodySave');
     if (saveBtn) saveBtn.addEventListener('click', saveNew);
+    var guide = el('bodyMeasureOpen');
+    if (guide) guide.addEventListener('click', openMeasure);
+    var mClose = el('measureClose');
+    if (mClose) mClose.addEventListener('click', function () { global.OMH.show('bodyInfo'); });
+    var mChip = el('measureGender');
+    if (mChip) mChip.addEventListener('click', function () {
+      measureGender = measureGender === 'f' ? 'm' : 'f';
+      paintMeasure();
+    });
   }
 
   global.OMHBody = {
@@ -332,6 +368,8 @@
     paint: paint,
     load: load,
     openNew: openNew,
+    openMeasure: openMeasure,
+    paintMeasure: paintMeasure,
     save: saveNew,
     readings: function () { return state.readings; },
     addReading: addReading,
