@@ -13,6 +13,7 @@
 
   /* ---------------- Arabic ---------------- */
   T.ar = {
+    del_password_why: "اكتب كلمة السر الأول عشان نتأكد إنه حسابك، وبعدين الحذف بيكمل.",
     google_signin_error: "الدخول بجوجل ماكملش. جرّب تاني أو ادخل بالإيميل وكلمة السر.",
     cloud_reset_failed: "مش قادرين نطلب اللينك دلوقتي. جرّب تاني.",
     cloud_login_invalid: "الإيميل أو كلمة السر مش صح. جرّب تاني أو استخدم «نسيت كلمة السر؟».",
@@ -225,6 +226,7 @@
 
   /* ---------------- English ---------------- */
   T.en = {
+    del_password_why: "Enter your password first so we know it is your account, then the deletion goes through.",
     google_signin_error: "Google sign-in didn’t finish. Try again or sign in with email and password.",
     cloud_reset_failed: "Could not request a reset link right now. Try again.",
     cloud_login_invalid: "The email or password is incorrect. Try again or use Forgot password.",
@@ -423,6 +425,7 @@
 
   /* ---------------- German ---------------- */
   T.de = {
+    del_password_why: "Gib zuerst dein Passwort ein, damit wir wissen, dass es dein Konto ist; danach läuft die Löschung durch.",
     google_signin_error: "Die Google-Anmeldung wurde nicht abgeschlossen. Versuche es erneut oder melde dich mit E-Mail und Passwort an.",
     cloud_reset_failed: "Der Link konnte nicht angefordert werden. Versuche es erneut.",
     cloud_login_invalid: "E-Mail-Adresse oder Passwort ist falsch. Versuche es erneut oder tippe auf „Passwort vergessen“.",
@@ -621,6 +624,7 @@
 
   /* ---------------- French ---------------- */
   T.fr = {
+    del_password_why: "Saisis d'abord ton mot de passe pour qu'on sache que c'est bien ton compte, puis la suppression se fait.",
     google_signin_error: "La connexion Google n’a pas abouti. Réessayez ou connectez-vous par e-mail et mot de passe.",
     cloud_reset_failed: "Impossible de demander le lien pour le moment. Réessayez.",
     cloud_login_invalid: "Adresse ou mot de passe incorrect. Réessayez ou utilisez « Mot de passe oublié ».",
@@ -819,6 +823,7 @@
 
   /* ---------------- Italian ---------------- */
   T.it = {
+    del_password_why: "Inserisci prima la password per confermare che è il tuo account, poi la cancellazione va a termine.",
     google_signin_error: "L’accesso con Google non è riuscito. Riprova o accedi con email e password.",
     cloud_reset_failed: "Impossibile richiedere il link. Riprova.",
     cloud_login_invalid: "Email o password errata. Riprova o seleziona «Password dimenticata».",
@@ -1017,6 +1022,7 @@
 
   /* ---------------- Spanish ---------------- */
   T.es = {
+    del_password_why: "Escribe primero tu contraseña para confirmar que es tu cuenta y luego se completa la eliminación.",
     google_signin_error: "No se completó el acceso con Google. Vuelve a intentarlo o accede con correo y contraseña.",
     cloud_reset_failed: "No se pudo solicitar el enlace. Vuelve a intentarlo.",
     cloud_login_invalid: "El correo o la contraseña no son correctos. Inténtalo de nuevo o usa «Olvidé la contraseña».",
@@ -1214,6 +1220,7 @@
   };
   /* ---------------- Dutch ---------------- */
   T.nl = {
+    del_password_why: "Vul eerst je wachtwoord in zodat we weten dat het jouw account is, daarna gaat het verwijderen door.",
     google_signin_error: "Inloggen met Google is niet gelukt. Probeer opnieuw of log in met e-mailadres en wachtwoord.",
     cloud_reset_failed: "De link kon niet worden aangevraagd. Probeer het opnieuw.",
     cloud_login_invalid: "Het e-mailadres of wachtwoord klopt niet. Probeer opnieuw of kies ‘Wachtwoord vergeten’.",
@@ -1412,6 +1419,7 @@
 
   /* ---------------- Turkish ---------------- */
   T.tr = {
+    del_password_why: "Bunun senin hesabın olduğunu doğrulamak için önce şifreni gir, sonra silme işlemi tamamlanır.",
     google_signin_error: "Google ile giriş tamamlanmadı. Tekrar dene veya e-posta ve şifrenle giriş yap.",
     cloud_reset_failed: "Bağlantı istenemedi. Tekrar dene.",
     cloud_login_invalid: "E-posta veya şifre yanlış. Tekrar dene ya da Şifremi unuttum seçeneğini kullan.",
@@ -1609,6 +1617,7 @@
   };
   /* ---------------- Russian ---------------- */
   T.ru = {
+    del_password_why: "Сначала введи пароль, чтобы мы убедились, что это твой аккаунт, потом удаление пройдёт.",
     google_signin_error: "Вход через Google не завершён. Повторите попытку или войдите с почтой и паролем.",
     cloud_reset_failed: "Не удалось запросить ссылку. Повторите попытку.",
     cloud_login_invalid: "Неверная почта или пароль. Попробуйте снова или нажмите «Забыли пароль?».",
@@ -1807,6 +1816,7 @@
 
   /* ---------------- Persian ---------------- */
   T.fa = {
+    del_password_why: "اول رمز عبور را بنویس تا مطمئن شویم حساب خودت است، بعد حذف انجام می‌شود.",
     google_signin_error: "ورود با گوگل کامل نشد. دوباره تلاش کنید یا با ایمیل و گذرواژه وارد شوید.",
     cloud_reset_failed: "درخواست پیوند ممکن نبود. دوباره تلاش کنید.",
     cloud_login_invalid: "ایمیل یا گذرواژه اشتباه است. دوباره تلاش کنید یا «گذرواژه را فراموش کرده‌ام» را بزنید.",
@@ -2004,6 +2014,7 @@
   };
   /* ---------------- Chinese (Simplified) ---------------- */
   T.zh = {
+    del_password_why: "先输入你的密码确认这是你的账号，然后删除就会完成。",
     google_signin_error: "未完成 Google 登录。请重试，或使用邮箱和密码登录。",
     cloud_reset_failed: "暂时无法申请链接，请重试。",
     cloud_login_invalid: "邮箱或密码不正确。请重试或选择“忘记密码”。",
@@ -2202,6 +2213,7 @@
 
   /* ---------------- Japanese ---------------- */
   T.ja = {
+    del_password_why: "本人のアカウントであることを確認するため、先にパスワードを入力してください。その後、削除が完了します。",
     google_signin_error: "Google ログインが完了しませんでした。再試行するか、メールアドレスとパスワードでログインしてください。",
     cloud_reset_failed: "リンクを申請できませんでした。もう一度お試しください。",
     cloud_login_invalid: "メールアドレスかパスワードが正しくありません。再試行するか「パスワードを忘れた」を選択してください。",

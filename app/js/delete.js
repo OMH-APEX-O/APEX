@@ -24,6 +24,10 @@
 
   var picked = '';
   var busy = false;
+  /* the shell keeps the account's token only while the app is running: after a
+     restart it has none, and an email account then has to prove itself with
+     its password before the account can be deleted */
+  var askPassword = false;
 
   function $(id) { return document.getElementById(id); }
   function t(key) { return global.OMH ? global.OMH.t(key) : key; }
@@ -137,6 +141,11 @@
   function openConfirm() {
     if (!global.OMH || !global.OMH.state.user) return;
     picked = '';
+    askPassword = false;
+    var pwField = $('reasonPasswordField');
+    if (pwField) pwField.hidden = true;
+    var pwInput = $('reasonPassword');
+    if (pwInput) pwInput.value = '';
     paint();
     clearNote();
     var other = $('reasonOther');
@@ -199,10 +208,35 @@
     var btn = $('reasonDelete');
     if (btn) btn.disabled = true;
     try {
+      /* an email account whose token the shell no longer holds proves itself
+         with its password first; signing in here puts a fresh token back */
+      if (askPassword) {
+        var pwEl = $('reasonPassword');
+        var pw = pwEl ? pwEl.value : '';
+        if (!pw) {
+          if (err) { err.textContent = t('del_password_why'); err.hidden = false; }
+          return;
+        }
+        try { await global.OMHFirebase.signIn(global.OMH.state.user.email, pw); }
+        catch (signInError) {
+          if (err) { err.textContent = t('cloud_login_invalid'); err.hidden = false; }
+          return;
+        }
+      }
       /* the account record has to go, whichever way he signed in */
       await freshGoogleToken();
       var code = await deleteRemoteRecord();
       if (code === 'NO_SESSION') {
+        var google = await isGoogleAccount();
+        if (!google && !askPassword) {
+          askPassword = true;
+          var field = $('reasonPasswordField');
+          if (field) field.hidden = false;
+          if (err) { err.textContent = t('del_password_why'); err.hidden = false; }
+          var input = $('reasonPassword');
+          if (input && input.focus) { try { input.focus(); } catch (ignored) {} }
+          return;
+        }
         if (err) { err.textContent = t('del_signin_again'); err.hidden = false; }
         return;
       }

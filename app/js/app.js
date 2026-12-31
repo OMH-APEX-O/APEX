@@ -9,7 +9,7 @@
   /* The version the app reports comes from the package itself, through the
      shell, so a stale copy of this file can never make the app lie about which
      build is running. The constant below is only the fallback for a browser. */
-  var FALLBACK_VERSION = '0.3.58';
+  var FALLBACK_VERSION = '0.3.59';
   var APP_VERSION = (function () {
     try {
       var b = global.AndroidBridge;

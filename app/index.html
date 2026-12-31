@@ -672,6 +672,13 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
       <div class="del__list" id="reasonList" role="radiogroup"></div>
       <p class="reason-google" id="reasonGoogle"></p>
       <p class="form__error" id="reasonError" role="alert" hidden></p>
+      <label class="field" id="reasonPasswordField" hidden>
+        <span class="field__label" data-i18n="password_label">كلمة السر</span>
+        <span class="field__wrap">
+          <input class="field__input" id="reasonPassword" type="password" autocomplete="current-password"
+                 dir="ltr" placeholder="••••••••" />
+        </span>
+      </label>
       <label class="field del__free" id="reasonOtherField" hidden>
         <input class="field__input" id="reasonOther" type="text" maxlength="200" />
       </label>
