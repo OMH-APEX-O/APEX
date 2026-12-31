@@ -147,6 +147,13 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
             <button class="seg__btn" type="button" data-gender="f" role="radio" aria-checked="false"><span data-i18n="gender_female">أنثى</span></button>
           </div>
         </div>
+        <div class="field">
+          <span class="field__label" data-i18n="rem_screen_title">ميعاد قياس الأسبوع</span>
+          <button class="row row--pick" id="signupReminder" type="button">
+            <span class="row__value" id="signupReminderValue">—</span>
+            <svg class="row__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
         <div class="accept" id="acceptRow">
           <input class="accept__input" id="acceptLegal" type="checkbox" aria-labelledby="signupLegal" />
           <p class="legal-line" id="signupLegal"></p>
@@ -185,6 +192,13 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
             <button class="seg__btn" type="button" data-gender="m" role="radio" aria-checked="false"><span data-i18n="gender_male">ذكر</span></button>
             <button class="seg__btn" type="button" data-gender="f" role="radio" aria-checked="false"><span data-i18n="gender_female">أنثى</span></button>
           </div>
+        </div>
+        <div class="field">
+          <span class="field__label" data-i18n="rem_screen_title">ميعاد قياس الأسبوع</span>
+          <button class="row row--pick" id="googleReminder" type="button">
+            <span class="row__value" id="googleReminderValue">—</span>
+            <svg class="row__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
         </div>
         <div class="accept" id="acceptRowG">
           <input class="accept__input" id="acceptLegalG" type="checkbox" aria-labelledby="googleLegal" />
@@ -721,6 +735,10 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
         </div>
         <div class="rem-col">
           <h2 class="rem-col__title" data-i18n="rem_col_hour">الساعة</h2>
+          <div class="rem-mer" id="remMer" role="group">
+            <button class="rem-mer__btn" type="button" data-mer="am" aria-pressed="false">ص</button>
+            <button class="rem-mer__btn" type="button" data-mer="pm" aria-pressed="false">م</button>
+          </div>
           <div class="rem-col__list" id="remHours" role="listbox" aria-label="rem_col_hour"></div>
         </div>
         <div class="rem-col">

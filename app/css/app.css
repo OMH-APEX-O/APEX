@@ -1841,6 +1841,10 @@ body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s 
 .rem-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .rem-col{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:8px 6px}
 .rem-col__title{margin:0 0 6px;font-size:11.5px;font-weight:700;color:var(--muted);text-align:center}
+.rem-mer{display:flex;gap:4px;justify-content:center;margin:0 0 6px}
+.rem-mer__btn{appearance:none;border:1px solid rgba(216,180,92,.5);background:transparent;color:var(--gold-2);font:inherit;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer}
+.rem-mer__btn[aria-pressed="true"]{background:linear-gradient(180deg,#f9ecc2,#dcb85f 60%,#a8842f);color:#241a06;border-color:transparent}
+.row--pick{width:100%;justify-content:space-between}
 .rem-col__list{max-height:186px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:none}
 .rem-col__list::-webkit-scrollbar{display:none}
 .rem-opt{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:7px 4px;border-radius:999px;cursor:pointer;text-align:center}

@@ -13,6 +13,9 @@
   var MIN_STEP = 15;
   var day = 0, hour = 10, minute = 30;
   var wired = false;
+  /* where the picker goes back to: the profile from settings, the sign-up
+     screen when the weekly time is being set as part of the first run */
+  var returnTo = 'profile';
 
   function $(id) { return document.getElementById(id); }
   function t(key) { return global.OMH ? global.OMH.t(key) : key; }
@@ -50,6 +53,16 @@
       if (info && typeof info.firstDay === 'number') return info.firstDay % 7; /* 7=Sunday -> 0 */
     } catch (e) {}
     return 6; /* Saturday, the week the mockup draws */
+  }
+  function hour12(h) { return ((h + 11) % 12) + 1; }
+  function to24(h12, mer) { var h = h12 % 12; return mer === 'pm' ? h + 12 : h; }
+  function dayPeriod(h) {
+    try {
+      var d = new Date(2024, 0, 7, h, 0);
+      var parts = new Intl.DateTimeFormat(localeTag(), { hour: 'numeric', hour12: true }).formatToParts(d);
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === 'dayPeriod') return parts[i].value;
+    } catch (e) {}
+    return h < 12 ? 'AM' : 'PM';
   }
   function timeLabel(h, m) {
     try {
@@ -105,7 +118,14 @@
     var hours = $('remHours');
     if (hours) {
       hours.innerHTML = '';
-      for (var h = 0; h < 24; h++) hours.appendChild(option(h, String(h), h === hour, pickHour));
+      for (var h = 1; h <= 12; h++) hours.appendChild(option(h, String(h), h === hour12(hour), pickHour));
+    }
+    var mer = $('remMer');
+    if (mer) {
+      var amBtn = mer.querySelector('[data-mer="am"]');
+      var pmBtn = mer.querySelector('[data-mer="pm"]');
+      if (amBtn) { amBtn.textContent = dayPeriod(9); amBtn.setAttribute('aria-pressed', hour < 12 ? 'true' : 'false'); }
+      if (pmBtn) { pmBtn.textContent = dayPeriod(15); pmBtn.setAttribute('aria-pressed', hour >= 12 ? 'true' : 'false'); }
     }
     var mins = $('remMins');
     if (mins) {
@@ -126,43 +146,69 @@
   }
 
   function pickDay(v) { day = v; paint(); }
-  function pickHour(v) { hour = v; paint(); }
+  function pickHour(v) { hour = to24(v, hour < 12 ? 'am' : 'pm'); paint(); }
+  function pickMer(v) { hour = to24(hour12(hour), v); paint(); }
   function pickMin(v) { minute = v; paint(); }
 
   function load() {
     var v = read();
     if (v) { day = v.day; hour = v.hour; minute = v.minute; return; }
-    var now = new Date();
-    day = now.getDay();
-    hour = now.getHours();
-    minute = Math.round(now.getMinutes() / MIN_STEP) * MIN_STEP;
-    if (minute > 45) { minute = 0; hour = (hour + 1) % 24; }
+    /* nothing saved yet: the slot the mockup drew, so the screen opens on a
+       real choice he can move one step from instead of on the top of a list */
+    day = 0;
+    hour = 10;
+    minute = 30;
   }
 
-  function summaryForRow() {
+  function summaryForRow(useDefault) {
     var v = read();
-    if (!v) return t('rem_none');
+    if (!v) {
+      /* the sign-up rows show the slot that will actually be set when the
+         account is created; the settings row says plainly that nothing has
+         been picked on this device yet */
+      if (!useDefault) return t('rem_none');
+      v = { day: 0, hour: 10, minute: 30 };
+    }
     return weekdayName(v.day) + ' · ' + timeLabel(v.hour, v.minute);
   }
 
   function paintRow() {
-    var el = $('settingsReminderValue');
-    if (el) el.textContent = summaryForRow();
+    var settings = $('settingsReminderValue');
+    if (settings) settings.textContent = summaryForRow(false);
+    ['signupReminderValue', 'googleReminderValue'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.textContent = summaryForRow(true);
+    });
+  }
+
+  /* the account is created after the picker was used, so the choice is handed
+     to the shell once there is a session to keep it for */
+  function pushToShell() {
+    var v = read() || { day: day, hour: hour, minute: minute };
+    try {
+      var bridge = global.AndroidBridge;
+      if (bridge && typeof bridge.setReminderTime === 'function') bridge.setReminderTime(v.day, v.hour, v.minute);
+    } catch (e) {}
   }
 
   function save() {
     var v = { day: day, hour: hour, minute: minute };
     write(v);
-    try {
-      var bridge = global.AndroidBridge;
-      if (bridge && typeof bridge.setReminderTime === 'function') bridge.setReminderTime(day, hour, minute);
-    } catch (e) {}
     paintRow();
+    if (returnTo === 'auth') {
+      if (global.OMH && global.OMH.show) global.OMH.show('auth');
+      return;
+    }
+    try {
+      var bridge2 = global.AndroidBridge;
+      if (bridge2 && typeof bridge2.setReminderTime === 'function') bridge2.setReminderTime(day, hour, minute);
+    } catch (e) {}
     if (global.OMH && global.OMH.toast) global.OMH.toast(t('rem_saved'), 'ok');
     if (global.OMH && global.OMH.show) global.OMH.show('profile');
   }
 
-  function open() {
+  function open(target) {
+    returnTo = target === 'auth' ? 'auth' : 'profile';
     load();
     paint();
     if (global.OMH && global.OMH.show) global.OMH.show('reminder');
@@ -172,15 +218,24 @@
     if (wired) return;
     wired = true;
     var row = $('settingsReminder');
-    if (row) row.addEventListener('click', open);
+    if (row) row.addEventListener('click', function () { open('profile'); });
+    var signRow = $('signupReminder');
+    if (signRow) signRow.addEventListener('click', function () { open('auth'); });
+    var googleRow = $('googleReminder');
+    if (googleRow) googleRow.addEventListener('click', function () { open('auth'); });
     var back = $('reminderBack');
-    if (back) back.addEventListener('click', function () { if (global.OMH) global.OMH.show('profile'); });
+    if (back) back.addEventListener('click', function () { if (global.OMH) global.OMH.show(returnTo); });
+    var mer = $('remMer');
+    if (mer) mer.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-mer]');
+      if (b) pickMer(b.getAttribute('data-mer'));
+    });
     var saveBtn = $('remSave');
     if (saveBtn) saveBtn.addEventListener('click', save);
     paintRow();
   }
 
-  global.OMHReminder = { init: wire, open: open, paint: paint, paintRow: paintRow };
+  global.OMHReminder = { init: wire, open: open, paint: paint, paintRow: paintRow, pushToShell: pushToShell };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();

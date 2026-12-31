@@ -9,7 +9,7 @@
   /* The version the app reports comes from the package itself, through the
      shell, so a stale copy of this file can never make the app lie about which
      build is running. The constant below is only the fallback for a browser. */
-  var FALLBACK_VERSION = '0.3.60';
+  var FALLBACK_VERSION = '0.3.61';
   var APP_VERSION = (function () {
     try {
       var b = global.AndroidBridge;
@@ -952,6 +952,8 @@
         var orEl = document.querySelector('.or'); if (orEl) orEl.hidden = false;
         var passive1 = $('#googlePassive'); if (passive1) passive1.hidden = false;
         await startSession(user);
+        /* the weekly time chosen during sign-up goes to the shell once there is an account */
+        try { if (global.OMHReminder && global.OMHReminder.pushToShell) global.OMHReminder.pushToShell(); } catch (e) {}
         toast(TG('toast_welcome', { name: user.name }), 'ok');
       } catch (e) {
         setError(errEl, T(authErrorKey(e, 'create')));
@@ -1209,6 +1211,8 @@
         state.pw = pass;
         var user = await authenticatedProfile(account, legacy);
         await startSession(user);
+        /* the weekly time chosen during sign-up goes to the shell once there is an account */
+        try { if (global.OMHReminder && global.OMHReminder.pushToShell) global.OMHReminder.pushToShell(); } catch (e) {}
         $('#loginPassword').value = '';
         toast(TG('toast_welcome', { name: user.name }), 'ok');
       } catch (e) {
@@ -1244,6 +1248,8 @@
         state.pw = pass;
         var user = await authenticatedProfile(account, legacy, name, gender);
         await startSession(user);
+        /* the weekly time chosen during sign-up goes to the shell once there is an account */
+        try { if (global.OMHReminder && global.OMHReminder.pushToShell) global.OMHReminder.pushToShell(); } catch (e) {}
         $('#formSignup').reset();
         toast(T('toast_account_created', { name: user.name }), 'ok');
         /* the account is live either way: verification is a warning, not a gate */
@@ -1304,6 +1310,8 @@
         // Use the verified Firebase UID, never a same-email match with an old local profile.
         var user = await authenticatedProfile(account, null, account.name, '', true);
         await startSession(user);
+        /* the weekly time chosen during sign-up goes to the shell once there is an account */
+        try { if (global.OMHReminder && global.OMHReminder.pushToShell) global.OMHReminder.pushToShell(); } catch (e) {}
         toast(TG('toast_welcome', { name: user.name }), 'ok');
       } catch (e) {
         if (e.code !== 'GOOGLE_CANCELLED') {
