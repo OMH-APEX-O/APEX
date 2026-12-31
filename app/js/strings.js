@@ -4255,7 +4255,6 @@
   /* ---- 0.3.57: the measuring guide (mockups 4 and 5) ---- */
   T.ar.measure_open_title = "إزاي تقيس بالمازورة";
   T.ar.measure_open_body = "النقط الخمسة على الصورة، والمازورة تلف إزاي.";
-  T.ar.measure_flip = "بدّل بين الذكر والأنثى";
   T.ar.measure_p1 = "أعرض نقطة عند خط الحلمة";
   T.ar.measure_p2_m = "عند السرة بعد الزفير العادي";
   T.ar.measure_p2_f = "أنخف نقطة، فوق السرة";
@@ -4273,7 +4272,6 @@
   T.ar.measure_foot = "قيس مرتين وخد المتوسط · نفس الناحية كل مرة · الصبح على الريق.";
   T.en.measure_open_title = "How to measure with the tape";
   T.en.measure_open_body = "The five points on the photo, and how the tape goes round.";
-  T.en.measure_flip = "Switch between male and female";
   T.en.measure_p1 = "Widest point at the nipple line";
   T.en.measure_p2_m = "At the navel, after a normal exhale";
   T.en.measure_p2_f = "Lowest point, above the navel";
@@ -4291,7 +4289,6 @@
   T.en.measure_foot = "Measure twice and take the average · same side each time · in the morning, before eating.";
   T.de.measure_open_title = "Messen mit dem Maßband";
   T.de.measure_open_body = "Die fünf Punkte auf dem Foto und wie das Band läuft.";
-  T.de.measure_flip = "Zwischen männlich und weiblich wechseln";
   T.de.measure_p1 = "Breiteste Stelle auf Höhe der Brustwarzen";
   T.de.measure_p2_m = "Am Bauchnabel, nach normalem Ausatmen";
   T.de.measure_p2_f = "Tiefste Stelle, über dem Bauchnabel";
@@ -4309,7 +4306,6 @@
   T.de.measure_foot = "Zweimal messen und den Mittelwert nehmen · immer dieselbe Seite · morgens, vor dem Essen.";
   T.fr.measure_open_title = "Mesurer au mètre ruban";
   T.fr.measure_open_body = "Les cinq points sur la photo, et comment le ruban fait le tour.";
-  T.fr.measure_flip = "Passer d'homme à femme";
   T.fr.measure_p1 = "Point le plus large, à hauteur des tétons";
   T.fr.measure_p2_m = "Au nombril, après une expiration normale";
   T.fr.measure_p2_f = "Point le plus bas, au-dessus du nombril";
@@ -4327,7 +4323,6 @@
   T.fr.measure_foot = "Mesure deux fois et prends la moyenne · toujours le même côté · le matin, à jeun.";
   T.it.measure_open_title = "Misurare col metro da sarta";
   T.it.measure_open_body = "I cinque punti sulla foto e come gira il metro.";
-  T.it.measure_flip = "Passa da uomo a donna";
   T.it.measure_p1 = "Punto più largo all'altezza dei capezzoli";
   T.it.measure_p2_m = "All'ombelico, dopo un'espirazione normale";
   T.it.measure_p2_f = "Punto più basso, sopra l'ombelico";
@@ -4345,7 +4340,6 @@
   T.it.measure_foot = "Misura due volte e prendi la media · sempre lo stesso lato · la mattina, a digiuno.";
   T.es.measure_open_title = "Medir con la cinta métrica";
   T.es.measure_open_body = "Los cinco puntos en la foto y cómo da la vuelta la cinta.";
-  T.es.measure_flip = "Cambiar entre hombre y mujer";
   T.es.measure_p1 = "Punto más ancho a la altura de los pezones";
   T.es.measure_p2_m = "En el ombligo, después de espirar normal";
   T.es.measure_p2_f = "Punto más bajo, por encima del ombligo";
@@ -4363,7 +4357,6 @@
   T.es.measure_foot = "Mide dos veces y toma la media · el mismo lado cada vez · por la mañana, en ayunas.";
   T.nl.measure_open_title = "Meten met het meetlint";
   T.nl.measure_open_body = "De vijf punten op de foto en hoe het lint eromheen gaat.";
-  T.nl.measure_flip = "Wisselen tussen man en vrouw";
   T.nl.measure_p1 = "Breedste punt op tepelhoogte";
   T.nl.measure_p2_m = "Bij de navel, na gewoon uitademen";
   T.nl.measure_p2_f = "Laagste punt, boven de navel";
@@ -4381,7 +4374,6 @@
   T.nl.measure_foot = "Meet twee keer en neem het gemiddelde · elke keer dezelfde kant · 's ochtends, voor het eten.";
   T.tr.measure_open_title = "Mezura ile nasıl ölçülür";
   T.tr.measure_open_body = "Fotoğraftaki beş nokta ve mezuranın nasıl dolandığı.";
-  T.tr.measure_flip = "Erkek ve kadın arasında geçiş yap";
   T.tr.measure_p1 = "Meme ucu hizasında en geniş nokta";
   T.tr.measure_p2_m = "Göbekte, normal nefes verdikten sonra";
   T.tr.measure_p2_f = "En alt nokta, göbeğin üstünde";
@@ -4399,7 +4391,6 @@
   T.tr.measure_foot = "İki kez ölç ve ortalamasını al · her seferinde aynı taraf · sabah, aç karnına.";
   T.zh.measure_open_title = "怎么用软尺量";
   T.zh.measure_open_body = "照片上的五个点，还有软尺怎么绕。";
-  T.zh.measure_flip = "在男性和女性之间切换";
   T.zh.measure_p1 = "乳头线最宽处";
   T.zh.measure_p2_m = "肚脐处，正常呼气后";
   T.zh.measure_p2_f = "最低点，肚脐上方";
@@ -4417,7 +4408,6 @@
   T.zh.measure_foot = "量两次取平均 · 每次同一边 · 早上空腹量。";
   T.ja.measure_open_title = "メジャーでの測り方";
   T.ja.measure_open_body = "写真の5つのポイントと、メジャーの巻き方。";
-  T.ja.measure_flip = "男性と女性を切り替える";
   T.ja.measure_p1 = "乳首ラインの最も広いところ";
   T.ja.measure_p2_m = "へそ、普通に息を吐いたあと";
   T.ja.measure_p2_f = "最も低いところ、へその上";
@@ -4435,7 +4425,6 @@
   T.ja.measure_foot = "2回測って平均を取る · 毎回同じ側 · 朝、食事の前に。";
   T.fa.measure_open_title = "اندازه‌گیری با متر پارچه‌ای";
   T.fa.measure_open_body = "پنج نقطه روی عکس و اینکه متر چطور دور بدن می‌گردد.";
-  T.fa.measure_flip = "جابه‌جایی بین مرد و زن";
   T.fa.measure_p1 = "پهن‌ترین نقطه در خط نوک سینه";
   T.fa.measure_p2_m = "روی ناف، بعد از بازدم معمولی";
   T.fa.measure_p2_f = "پایین‌ترین نقطه، بالای ناف";
@@ -4453,7 +4442,6 @@
   T.fa.measure_foot = "دو بار اندازه بگیر و میانگین بگیر · هر بار همان طرف · صبح، ناشتا.";
   T.ru.measure_open_title = "Как мерить сантиметром";
   T.ru.measure_open_body = "Пять точек на фото и как идёт сантиметр.";
-  T.ru.measure_flip = "Переключить между мужчиной и женщиной";
   T.ru.measure_p1 = "Самое широкое место на линии сосков";
   T.ru.measure_p2_m = "На уровне пупка, после обычного выдоха";
   T.ru.measure_p2_f = "Самая низкая точка, выше пупка";

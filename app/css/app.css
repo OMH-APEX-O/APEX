@@ -1782,13 +1782,10 @@ body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s 
 }
 
 /* ---- the measuring guide: mockups 4 and 5 ----
-   The photo carries the five numbered points; the chip flips it between the
-   two and the one instruction that differs, the waist. */
-.topbar__chip{
-  flex:none;padding:4px 12px;border-radius:999px;border:1px solid rgba(216,180,92,.55);
-  background:transparent;color:var(--gold-2);font:inherit;font-size:12px;font-weight:700;
-  cursor:pointer;
-}
+   The photo carries the five numbered points. Which body it shows, and the one
+   instruction that differs (the waist), follow the gender on the account; the
+   spacer keeps the title centred now that nothing sits on the right. */
+.topbar__spacer{flex:none;width:42px;height:42px}
 .measure-photo{position:relative;margin:2px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#1c1b1a}
 .measure-photo img{display:block;width:100%;height:auto}
 .measure-tag{

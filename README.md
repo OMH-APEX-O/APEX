@@ -10,10 +10,11 @@ APEX تطبيق O.M.H الشخصي، ومش متاح على Google Play. كل ن
 
 ## آخر إصدار
 
-آخر نسخة هي **0.3.57**. نزّل الـ APK من صفحة [Releases](../../releases/latest)، افتح الملف، واضغط تثبيت. لو التطبيق متثبت عندك، التحديث بيتثبت فوق القديم من غير حذف، وحسابك وبياناتك بيفضلوا زي ما هما.
+آخر نسخة هي **0.3.58**. نزّل الـ APK من صفحة [Releases](../../releases/latest)، افتح الملف، واضغط تثبيت. لو التطبيق متثبت عندك، التحديث بيتثبت فوق القديم من غير حذف، وحسابك وبياناتك بيفضلوا زي ما هما.
 
 ## سجل الإصدارات
 
+- **0.3.58**: إرشادات القياس بقت على حسب الجنس اللي في حسابك: الراجل بيشوف إرشادات الراجل، والبنت بتشوف بتاعتها، وشيلنا زرار التبديل من الشاشة.
 - **0.3.57**: شاشة «إزاي تقيس بالمازورة»: النقط الخمسة على الصورة، والمازورة تلف إزاي، وبدّل بين الذكر والأنثى.
 - **0.3.56**: شاشة الجسم: أرقام InBody والمقاسات، قراءة جديدة، إرشادات الأجهزة، وإشعار التحديث الجديد. الأرقام المحسوبة عليها «تقديري».
 - **0.3.2**: رسالة المزود مش متفعّل بقت تحت أزرار Google و Facebook وبتفضل ظاهرة، وبتتبع لغة التطبيق، وشيلنا زرار Microsoft.
@@ -30,9 +31,9 @@ APEX تطبيق O.M.H الشخصي، ومش متاح على Google Play. كل ن
 
 APEX is Omar's own fitness app: train, eat, progress. It is not on Google Play, and every version is downloaded straight from this repo.
 
-Latest version: **0.3.57**. Get the APK from [Releases](../../releases/latest), open it and tap Install. An update installs over the version you already have, so your account and data stay.
+Latest version: **0.3.58**. Get the APK from [Releases](../../releases/latest), open it and tap Install. An update installs over the version you already have, so your account and data stay.
 
-History: 0.1.x first build, 0.2.0 thirteen languages, 0.3.0 the in-app update check, 0.3.1 the new launcher icon, 0.3.2 the provider notice and the two social buttons, and 0.3.56 the body screen, the new-reading form, the device guide and the rebuilt update notification, and 0.3.57 the measuring guide.
+History: 0.1.x first build, 0.2.0 thirteen languages, 0.3.0 the in-app update check, 0.3.1 the new launcher icon, 0.3.2 the provider notice and the two social buttons, and 0.3.56 the body screen, the new-reading form, the device guide and the rebuilt update notification, 0.3.57 the measuring guide, and 0.3.58 the guide following the account gender with no toggle.
 
 Convention: one release per version, tag \`vX.Y.Z\`, APK attached every time.
 
