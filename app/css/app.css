@@ -1763,3 +1763,20 @@ body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s 
 .guide-device{min-width:0}
 .guide-device img{width:100%;height:auto;aspect-ratio:293 / 195;object-fit:contain;background:#f4efe4;border-radius:10px}
 .guide-card__img{object-fit:contain;background:#f4efe4}
+
+/* the measurement row is one tap target: the label wraps the name and the field */
+.body-row__inner{display:flex;align-items:center;gap:10px;width:100%;cursor:text}
+.body-row__input{flex:0 0 96px;width:96px;max-width:96px;min-width:96px;text-align:end}
+.body-row__input:focus{outline:none}
+.body-row__inner:focus-within{color:var(--gold-2)}
+.hrow__icon img{width:20px;height:20px;display:block}
+
+/* which numbers came off a sheet and which the app worked out */
+.body-card__tag{
+  display:inline-block;font-size:9.5px;font-weight:600;color:var(--gold);
+  border:1px solid var(--line-strong);border-radius:6px;padding:0 4px;
+  margin-inline-start:6px;vertical-align:middle;line-height:1.5;
+}
+.body-legend{
+  margin:8px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted);text-align:center;
+}

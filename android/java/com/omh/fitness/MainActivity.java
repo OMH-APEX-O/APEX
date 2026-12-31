@@ -292,7 +292,7 @@ public class MainActivity extends Activity {
             RemoteViews small = new RemoteViews(context.getPackageName(), R.layout.notification_update_collapsed);
             small.setTextViewText(R.id.notifTitleSmall, title);
             small.setTextViewText(R.id.notifBodySmall, body);
-            small.setImageViewResource(R.id.notifIconSmall, R.drawable.notif_icon);
+            small.setImageViewResource(R.id.notifIconSmall, R.mipmap.ic_launcher_round);
 
             RemoteViews big = new RemoteViews(context.getPackageName(), R.layout.notification_update);
             big.setTextViewText(R.id.notifTitle, title);

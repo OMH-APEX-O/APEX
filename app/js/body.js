@@ -51,21 +51,25 @@
     var male = input.gender !== 'f';
     var out = { bodyFat: n(input.bodyFat), muscle: n(input.muscle), water: n(input.water),
                 visceral: n(input.visceral), bmr: n(input.bmr) };
+    /* which of the five he typed off a sheet, and which the app had to work out */
+    var estimated = [];
     var lean = null;
 
     if (out.bodyFat === null && w && h && a) {
       /* Deurenberg body-fat estimate from BMI, age and gender */
       var bmi = w / Math.pow(h / 100, 2);
       var bf = 1.20 * bmi + 0.23 * a - 10.8 * (male ? 1 : 0) - 5.4;
-      if (isFinite(bf)) out.bodyFat = round1(Math.min(60, Math.max(3, bf)));
+      if (isFinite(bf)) { out.bodyFat = round1(Math.min(60, Math.max(3, bf))); estimated.push('bodyFat'); }
     }
     if (w && out.bodyFat !== null) lean = w * (1 - out.bodyFat / 100);
-    if (out.muscle === null && lean !== null) out.muscle = round1(lean * (male ? 0.55 : 0.49));
-    if (out.water === null && lean !== null) out.water = round1(lean * 0.73);
+    if (out.muscle === null && lean !== null) { out.muscle = round1(lean * (male ? 0.55 : 0.49)); estimated.push('muscle'); }
+    if (out.water === null && lean !== null) { out.water = round1(lean * 0.73); estimated.push('water'); }
     if (out.bmr === null && w && h && a) {
       /* Mifflin-St Jeor */
       out.bmr = Math.round(10 * w + 6.25 * h - 5 * a + (male ? 5 : -161));
+      estimated.push('bmr');
     }
+    out.estimated = estimated;
     return out;
   }
 
@@ -144,17 +148,29 @@
       + num(Math.abs(d)) + ' ' + T('body_kg') + ' ' + T('body_vs_prev');
   }
 
+  function estimatedList(reading) {
+    if (!reading) return [];
+    if (reading.estimated && reading.estimated.length) return reading.estimated;
+    /* readings saved before this existed: the old flag said the whole row was estimated */
+    return reading.source === 'estimate' ? ['bodyFat', 'muscle', 'water', 'bmr'] : [];
+  }
+  function mark(key, list) {
+    return list.indexOf(key) >= 0 ? '<span class="body-card__tag">' + T('body_est_tag') + '</span>' : '';
+  }
   function paintNumbers() {
     var last = latest() || {};
-    setValue('bodyFat', unit(last.bodyFat, '%'));
-    setValue('bodyMuscle', unit(last.muscle, T('body_kg')));
-    setValue('bodyWater', unit(last.water, '%'));
-    setValue('bodyVisceral', unit(last.visceral, T('body_level')));
-    setValue('bodyBmr', unit(last.bmr, T('body_kcal_day')));
+    var est = estimatedList(last);
+    setValue('bodyFat', unit(last.bodyFat, '%') + mark('bodyFat', est));
+    setValue('bodyMuscle', unit(last.muscle, T('body_kg')) + mark('muscle', est));
+    setValue('bodyWater', unit(last.water, '%') + mark('water', est));
+    setValue('bodyVisceral', unit(last.visceral, T('body_level')) + mark('visceral', est));
+    setValue('bodyBmr', unit(last.bmr, T('body_kcal_day')) + mark('bmr', est));
+    var legend = el('bodyLegend');
+    if (legend) legend.hidden = !(est.length);
     var note = el('bodyNoSheet');
     if (note) {
       note.innerHTML = emphasis(TG('body_no_sheet'));
-      note.hidden = !!(last && last.source === 'inbody');
+      note.hidden = !!(last && last.bodyFat !== null && last.bodyFat !== undefined && est.indexOf('bodyFat') < 0);
     }
   }
 
@@ -269,8 +285,10 @@
       hips: n(fieldValue('hips')),
       arm: n(fieldValue('arm')),
       thigh: n(fieldValue('thigh')),
-      /* he read the numbers off a sheet when he typed the fat figure himself */
-      source: typed.bodyFat !== null ? 'inbody' : 'estimate'
+      /* a reading is only an InBody one when he typed the InBody numbers himself */
+      source: (typed.bodyFat !== null || typed.muscle !== null || typed.water !== null
+               || typed.visceral !== null || typed.bmr !== null) ? 'manual' : 'estimate',
+      estimated: computed.estimated
     };
     if (height !== null) state.profile.height = height;
     if (age !== null) state.profile.age = age;
@@ -294,7 +312,7 @@
   function init() {
     load();
     var back = el('bodyBack');
-    if (back) back.addEventListener('click', function () { global.OMH.show('profile'); });
+    if (back) back.addEventListener('click', function () { global.OMH.show('home'); });
     var info = el('bodyInfo');
     if (info) info.addEventListener('click', function () { openInfo('body'); });
     var close = el('bodyInfoClose');

@@ -4223,4 +4223,32 @@
   T.zh.close = "关闭";
   T.ko.close = "닫기";
   T.ru.close = "Закрыть";
+
+  /* ---- 0.3.56: measured or estimated, said out loud ---- */
+  T.ar.body_est_tag = "تقديري";
+  T.ar.body_est_legend = "«تقديري» معناه إن الرقم محسوب على التطبيق من الطول والوزن والسن، مش مقروء من جهاز InBody.";
+  T.en.body_est_tag = "Estimated";
+  T.en.body_est_legend = "“Estimated” means the app worked the number out from your height, weight and age, not from an InBody device.";
+  T.de.body_est_tag = "Geschätzt";
+  T.de.body_est_legend = "„Geschätzt“ heißt: Die App hat den Wert aus Größe, Gewicht und Alter berechnet, nicht von einem InBody-Gerät gelesen.";
+  T.fr.body_est_tag = "Estimé";
+  T.fr.body_est_legend = "« Estimé » veut dire que l'app a calculé le chiffre à partir de ta taille, ton poids et ton âge, pas depuis un appareil InBody.";
+  T.es.body_est_tag = "Estimado";
+  T.es.body_est_legend = "«Estimado» significa que la app calculó el número con tu altura, tu peso y tu edad, no con un equipo InBody.";
+  T.it.body_est_tag = "Stimato";
+  T.it.body_est_legend = "«Stimato» significa che l'app ha calcolato il numero da altezza, peso ed età, non da un apparecchio InBody.";
+  T.nl.body_est_tag = "Geschat";
+  T.nl.body_est_legend = "‘Geschat’ betekent dat de app het getal uit je lengte, gewicht en leeftijd heeft berekend, niet van een InBody-apparaat.";
+  T.tr.body_est_tag = "Tahmini";
+  T.tr.body_est_legend = "“Tahmini”, sayıyı uygulamanın boy, kilo ve yaştan hesapladığı anlamına gelir; InBody cihazından okunmadı.";
+  T.fa.body_est_tag = "تقریبی";
+  T.fa.body_est_legend = "«تقریبی» یعنی اپ عدد را از قد، وزن و سن حساب کرده، نه از دستگاه InBody.";
+  T.ja.body_est_tag = "推定";
+  T.ja.body_est_legend = "「推定」は、その数値をInBodyの機器ではなく、身長・体重・年齢からアプリが計算したという意味です。";
+  T.zh.body_est_tag = "估算";
+  T.zh.body_est_legend = "“估算”表示这个数字是应用根据身高、体重和年龄算出来的，不是从 InBody 设备读到的。";
+  T.ko.body_est_tag = "추정";
+  T.ko.body_est_legend = "‘추정’은 그 숫자를 InBody 장비가 아니라 키, 몸무게, 나이로 앱이 계산했다는 뜻입니다.";
+  T.ru.body_est_tag = "Расчёт";
+  T.ru.body_est_legend = "«Расчёт» значит, что приложение вычислило число из роста, веса и возраста, а не считало с прибора InBody.";
 })(window);

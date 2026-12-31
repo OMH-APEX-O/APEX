@@ -9,7 +9,7 @@
   /* The version the app reports comes from the package itself, through the
      shell, so a stale copy of this file can never make the app lie about which
      build is running. The constant below is only the fallback for a browser. */
-  var FALLBACK_VERSION = '0.3.53';
+  var FALLBACK_VERSION = '0.3.56';
   var APP_VERSION = (function () {
     try {
       var b = global.AndroidBridge;
@@ -391,7 +391,7 @@
     if (global.OMHDelete && global.OMHDelete.back && global.OMHDelete.back()) { backArmedUntil = 0; return true; }
     if (state.screen === 'bodyNew') { show('body'); backArmedUntil = 0; return true; }
     if (state.screen === 'bodyInfo') { show(state.bodyInfoReturn === 'bodyNew' ? 'bodyNew' : 'body'); backArmedUntil = 0; return true; }
-    if (state.screen === 'body') { show('profile'); backArmedUntil = 0; return true; }
+    if (state.screen === 'body') { show('home'); backArmedUntil = 0; return true; }
     if (state.screen === 'profile') { show('home'); backArmedUntil = 0; return true; }
     if (state.screen === 'verify') { show(state.user ? 'home' : 'auth'); backArmedUntil = 0; return true; }
     if (state.screen === 'forgot') { show('auth'); setTab('login'); backArmedUntil = 0; return true; }
@@ -2080,8 +2080,6 @@
     wireProfile();
     wireLegal();
     try { OMHBody.init(); } catch (e) {}
-    var bodyOpen = $('#profileBody');
-    if (bodyOpen) bodyOpen.addEventListener('click', function () { show('body'); });
     var bodyHome = $('#homeBody');
     if (bodyHome) bodyHome.addEventListener('click', function () { show('body'); });
     wireAcceptance();

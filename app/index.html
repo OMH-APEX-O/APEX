@@ -252,7 +252,7 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
       </button>
 
       <button class="hrow" id="homeBody" type="button">
-        <span class="hrow__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 10.5l-1.2 4.2M12 10.5l1.2 4.2M10 10v4.4l-1.4 6.1M11 10v4.4l1.4 6.1M8.6 14.4h3.8"/></svg></span>
+        <span class="hrow__icon"><img src="assets/icons/ruler.png" width="20" height="20" alt="" aria-hidden="true" /></span>
         <span class="hrow__label" data-i18n="home_body">جسمك</span>
         <span class="hrow__sub" data-i18n="home_body_sub">القياسات وتحليل InBody</span>
         <svg class="hrow__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -322,11 +322,6 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
         </span>
         <button class="chip chip--state" id="profileVerified" type="button" hidden>—</button>
       </div>
-
-      <section class="block">
-        <h2 class="block__title" data-i18n="body_title">جسمك</h2>
-        <button class="btn btn--ghost body-open" id="profileBody" type="button" data-i18n-g="body_open">افتح جسمك وقياساتك</button>
-      </section>
 
       <section class="block">
         <h2 class="block__title" data-i18n="profile_name_section">الاسم</h2>
@@ -473,6 +468,7 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
       </div>
       <div class="body-card body-card--wide"><span class="body-card__label" data-i18n="body_bmr">معدل الحرق</span><span class="body-card__value" id="bodyBmr">—</span></div>
 
+      <p class="body-legend" id="bodyLegend" data-i18n="body_est_legend" hidden>«تقديري» معناه إن الرقم محسوب على التطبيق من الطول والوزن والسن، مش مقروء من جهاز InBody.</p>
       <p class="body-note" id="bodyNoSheet" data-i18n-g="body_no_sheet">مفيش تحليل InBody؟ دخل الطول والوزن والسن والتطبيق يحسب الباقي.</p>
 
       <h2 class="body-section" data-i18n="body_measures">المقاسات</h2>
@@ -522,11 +518,11 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
       <h2 class="body-section" data-i18n="body_measures">المقاسات</h2>
       <p class="body-unit" data-i18n="body_cm">سم</p>
       <ul class="body-rows body-rows--input">
-        <li class="body-row"><span class="body-row__name" data-i18n="body_chest">الصدر</span><input class="body-field__input body-row__input" id="bodyInChest" type="number" inputmode="decimal" step="0.5" /></li>
-        <li class="body-row"><span class="body-row__name" data-i18n="body_waist">الوسط</span><input class="body-field__input body-row__input" id="bodyInWaist" type="number" inputmode="decimal" step="0.5" /></li>
-        <li class="body-row"><span class="body-row__name" data-i18n="body_hips">الأرداف</span><input class="body-field__input body-row__input" id="bodyInHips" type="number" inputmode="decimal" step="0.5" /></li>
-        <li class="body-row"><span class="body-row__name" data-i18n="body_arm">الذراع</span><input class="body-field__input body-row__input" id="bodyInArm" type="number" inputmode="decimal" step="0.5" /></li>
-        <li class="body-row"><span class="body-row__name" data-i18n="body_thigh">الفخذ</span><input class="body-field__input body-row__input" id="bodyInThigh" type="number" inputmode="decimal" step="0.5" /></li>
+        <li class="body-row"><label class="body-row__inner"><span class="body-row__name" data-i18n="body_chest">الصدر</span><input class="body-field__input body-row__input" id="bodyInChest" type="number" inputmode="decimal" step="0.5" /></label></li>
+        <li class="body-row"><label class="body-row__inner"><span class="body-row__name" data-i18n="body_waist">الوسط</span><input class="body-field__input body-row__input" id="bodyInWaist" type="number" inputmode="decimal" step="0.5" /></label></li>
+        <li class="body-row"><label class="body-row__inner"><span class="body-row__name" data-i18n="body_hips">الأرداف</span><input class="body-field__input body-row__input" id="bodyInHips" type="number" inputmode="decimal" step="0.5" /></label></li>
+        <li class="body-row"><label class="body-row__inner"><span class="body-row__name" data-i18n="body_arm">الذراع</span><input class="body-field__input body-row__input" id="bodyInArm" type="number" inputmode="decimal" step="0.5" /></label></li>
+        <li class="body-row"><label class="body-row__inner"><span class="body-row__name" data-i18n="body_thigh">الفخذ</span><input class="body-field__input body-row__input" id="bodyInThigh" type="number" inputmode="decimal" step="0.5" /></label></li>
       </ul>
 
       <p class="form__error" id="bodyNewError" role="alert" hidden></p>
