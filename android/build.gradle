@@ -15,8 +15,8 @@ android {
         applicationId 'com.omh.fitness'
         minSdk 21
         targetSdk 34
-        versionCode 66
-        versionName '0.3.59'
+        versionCode 67
+        versionName '0.3.60'
         resValue 'string', 'firebase_web_api_key', firebaseKey
         resValue 'string', 'google_web_client_id', webId
     }

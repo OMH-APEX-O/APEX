@@ -391,6 +391,11 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
 
       <section class="block" id="profileSettings">
         <h2 class="block__title" data-i18n="settings_section">الإعدادات</h2>
+        <button class="row" id="settingsReminder" type="button">
+          <span class="row__label" data-i18n="rem_screen_title">ميعاد قياس الأسبوع</span>
+          <span class="row__value" id="settingsReminderValue">—</span>
+          <svg class="row__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
         <button class="row" id="settingsLang" type="button">
           <span class="row__label" data-i18n="settings_lang">اللغة</span>
           <span class="row__value" id="settingsLangValue">العربية</span>
@@ -686,6 +691,54 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
     </div>
   </section>
 
+
+  <!-- ============ the weekly measurement reminder's day and time ============ -->
+  <section class="screen screen--auth" id="screen-reminder">
+    <div class="auth">
+      <div class="topbar">
+        <button class="topbar__back" id="reminderBack" type="button" data-i18n-aria="back" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 class="topbar__title" data-i18n="rem_screen_title">ميعاد قياس الأسبوع</h1>
+      </div>
+      <p class="rem-trail" id="remTrail"></p>
+
+      <div class="rem-clock" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="rem-clock__svg">
+          <circle cx="100" cy="100" r="92" class="rem-clock__face" />
+          <g id="remTicks"></g>
+          <line x1="100" y1="100" x2="100" y2="46" class="rem-clock__hour" id="remHourHand" />
+          <line x1="100" y1="100" x2="100" y2="30" class="rem-clock__min" id="remMinHand" />
+          <circle cx="100" cy="100" r="4" class="rem-clock__pin" />
+        </svg>
+      </div>
+      <p class="rem-time" id="remTime">—</p>
+
+      <div class="rem-cols">
+        <div class="rem-col">
+          <h2 class="rem-col__title" data-i18n="rem_col_day">اليوم</h2>
+          <div class="rem-col__list" id="remDays" role="listbox" aria-label="rem_col_day"></div>
+        </div>
+        <div class="rem-col">
+          <h2 class="rem-col__title" data-i18n="rem_col_hour">الساعة</h2>
+          <div class="rem-col__list" id="remHours" role="listbox" aria-label="rem_col_hour"></div>
+        </div>
+        <div class="rem-col">
+          <h2 class="rem-col__title" data-i18n="rem_col_min">الدقيقة</h2>
+          <div class="rem-col__list" id="remMins" role="listbox" aria-label="rem_col_min"></div>
+        </div>
+      </div>
+
+      <div class="rem-sum">
+        <span class="rem-sum__label" data-i18n="rem_label">الميعاد</span>
+        <span class="rem-sum__value" id="remSummary">—</span>
+      </div>
+      <p class="rem-note" data-i18n="rem_note">الإشعار بيطلع كل أسبوع في الميعاد ده، وتقدر تغيّره من هنا في أي وقت.</p>
+
+      <button class="btn btn--gold rem-save" id="remSave" type="button" data-i18n="rem_save">حفظ الميعاد</button>
+    </div>
+  </section>
+
   <!-- the farewell: a card laid over whatever screen is open, never a screen
        of its own. Fixed markup, fixed size, no viewport units, nothing read
        from the account. It is only ever shown after the deletion succeeded. -->
@@ -723,7 +776,8 @@ try{if(window.AndroidBridge&&AndroidBridge.introReady)AndroidBridge.introReady()
 <script src="js/data.js"></script>
 <script src="js/legal.js"></script>
 <script src="js/update.js"></script>
-<script src="js/delete.js"></script>
+<script src="js/reminder.js"></script>
+  <script src="js/delete.js"></script>
 <script src="js/crop.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/firebase-auth.js"></script>

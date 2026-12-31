@@ -94,6 +94,9 @@ public class MainActivity extends Activity {
     static final String REM_BODY = "rem.body";
     static final String REM_OPEN = "rem.open";
     static final String REM_CLEAR = "rem.clear";
+    static final String REM_DAY = "rem.day";
+    static final String REM_HOUR = "rem.hour";
+    static final String REM_MINUTE = "rem.minute";
     private static final String POSTED_KEY = "notif.posted";
     static final String PREFS = "apex";
     private static boolean RENDERER_DIED = false;
@@ -853,6 +856,21 @@ public class MainActivity extends Activity {
                 }
                 edit.apply();
                 ReminderJob.schedule(MainActivity.this);
+            } catch (RuntimeException unused) {
+            }
+        }
+
+        /* the day (0 = Sunday) and the time the weekly reminder fires at, from
+           the picker; the shell owns the scheduling, so it re-arms from here */
+        @JavascriptInterface
+        public void setReminderTime(int i, int i2, int i3) {
+            if (i < 0 || i > 6 || i2 < 0 || i2 > 23 || i3 < 0 || i3 > 59) {
+                return;
+            }
+            try {
+                getSharedPreferences(PREFS, 0).edit()
+                    .putInt(REM_DAY, i).putInt(REM_HOUR, i2).putInt(REM_MINUTE, i3).apply();
+                ReminderJob.schedule(MainActivity.this, true);
             } catch (RuntimeException unused) {
             }
         }

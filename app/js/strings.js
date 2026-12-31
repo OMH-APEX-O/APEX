@@ -13,6 +13,16 @@
 
   /* ---------------- Arabic ---------------- */
   T.ar = {
+    rem_screen_title: "ميعاد قياس الأسبوع",
+    rem_trail: "بروفايلك ← إعدادات اللغة ← ميعاد قياس الأسبوع",
+    rem_col_day: "اليوم",
+    rem_col_hour: "الساعة",
+    rem_col_min: "الدقيقة",
+    rem_label: "الميعاد",
+    rem_note: "الإشعار بيطلع كل أسبوع في الميعاد ده، وتقدر تغيّره من هنا في أي وقت.",
+    rem_save: "حفظ الميعاد",
+    rem_saved: "اتحفظ الميعاد",
+    rem_none: "لسه مظبوط",
     del_password_why: "اكتب كلمة السر الأول عشان نتأكد إنه حسابك، وبعدين الحذف بيكمل.",
     google_signin_error: "الدخول بجوجل ماكملش. جرّب تاني أو ادخل بالإيميل وكلمة السر.",
     cloud_reset_failed: "مش قادرين نطلب اللينك دلوقتي. جرّب تاني.",
@@ -226,6 +236,16 @@
 
   /* ---------------- English ---------------- */
   T.en = {
+    rem_screen_title: "Weekly measurement time",
+    rem_trail: "Your profile → Language settings → Weekly measurement time",
+    rem_col_day: "Day",
+    rem_col_hour: "Hour",
+    rem_col_min: "Minute",
+    rem_label: "Time",
+    rem_note: "The reminder comes every week at this time, and you can change it here any time.",
+    rem_save: "Save the time",
+    rem_saved: "Time saved",
+    rem_none: "Not set yet",
     del_password_why: "Enter your password first so we know it is your account, then the deletion goes through.",
     google_signin_error: "Google sign-in didn’t finish. Try again or sign in with email and password.",
     cloud_reset_failed: "Could not request a reset link right now. Try again.",
@@ -425,6 +445,16 @@
 
   /* ---------------- German ---------------- */
   T.de = {
+    rem_screen_title: "Wöchentliche Messzeit",
+    rem_trail: "Dein Profil → Spracheinstellungen → Wöchentliche Messzeit",
+    rem_col_day: "Tag",
+    rem_col_hour: "Stunde",
+    rem_col_min: "Minute",
+    rem_label: "Termin",
+    rem_note: "Die Erinnerung kommt jede Woche zu dieser Zeit, du kannst sie hier jederzeit ändern.",
+    rem_save: "Zeit speichern",
+    rem_saved: "Zeit gespeichert",
+    rem_none: "Noch nicht gesetzt",
     del_password_why: "Gib zuerst dein Passwort ein, damit wir wissen, dass es dein Konto ist; danach läuft die Löschung durch.",
     google_signin_error: "Die Google-Anmeldung wurde nicht abgeschlossen. Versuche es erneut oder melde dich mit E-Mail und Passwort an.",
     cloud_reset_failed: "Der Link konnte nicht angefordert werden. Versuche es erneut.",
@@ -624,6 +654,16 @@
 
   /* ---------------- French ---------------- */
   T.fr = {
+    rem_screen_title: "Heure de mesure hebdomadaire",
+    rem_trail: "Ton profil → Réglages de langue → Heure de mesure hebdomadaire",
+    rem_col_day: "Jour",
+    rem_col_hour: "Heure",
+    rem_col_min: "Minute",
+    rem_label: "Rendez-vous",
+    rem_note: "Le rappel arrive chaque semaine à cette heure, et tu peux le changer ici à tout moment.",
+    rem_save: "Enregistrer l'heure",
+    rem_saved: "Heure enregistrée",
+    rem_none: "Pas encore réglée",
     del_password_why: "Saisis d'abord ton mot de passe pour qu'on sache que c'est bien ton compte, puis la suppression se fait.",
     google_signin_error: "La connexion Google n’a pas abouti. Réessayez ou connectez-vous par e-mail et mot de passe.",
     cloud_reset_failed: "Impossible de demander le lien pour le moment. Réessayez.",
@@ -823,6 +863,16 @@
 
   /* ---------------- Italian ---------------- */
   T.it = {
+    rem_screen_title: "Orario della misura settimanale",
+    rem_trail: "Il tuo profilo → Impostazioni lingua → Orario della misura settimanale",
+    rem_col_day: "Giorno",
+    rem_col_hour: "Ora",
+    rem_col_min: "Minuto",
+    rem_label: "Orario",
+    rem_note: "Il promemoria arriva ogni settimana a quest'ora e puoi cambiarlo qui quando vuoi.",
+    rem_save: "Salva l'orario",
+    rem_saved: "Orario salvato",
+    rem_none: "Non ancora impostato",
     del_password_why: "Inserisci prima la password per confermare che è il tuo account, poi la cancellazione va a termine.",
     google_signin_error: "L’accesso con Google non è riuscito. Riprova o accedi con email e password.",
     cloud_reset_failed: "Impossibile richiedere il link. Riprova.",
@@ -1022,6 +1072,16 @@
 
   /* ---------------- Spanish ---------------- */
   T.es = {
+    rem_screen_title: "Hora de la medición semanal",
+    rem_trail: "Tu perfil → Ajustes de idioma → Hora de la medición semanal",
+    rem_col_day: "Día",
+    rem_col_hour: "Hora",
+    rem_col_min: "Minuto",
+    rem_label: "Hora",
+    rem_note: "El aviso llega cada semana a esta hora y puedes cambiarlo aquí cuando quieras.",
+    rem_save: "Guardar la hora",
+    rem_saved: "Hora guardada",
+    rem_none: "Aún sin fijar",
     del_password_why: "Escribe primero tu contraseña para confirmar que es tu cuenta y luego se completa la eliminación.",
     google_signin_error: "No se completó el acceso con Google. Vuelve a intentarlo o accede con correo y contraseña.",
     cloud_reset_failed: "No se pudo solicitar el enlace. Vuelve a intentarlo.",
@@ -1220,6 +1280,16 @@
   };
   /* ---------------- Dutch ---------------- */
   T.nl = {
+    rem_screen_title: "Tijd van de wekelijkse meting",
+    rem_trail: "Je profiel → Taalinstellingen → Tijd van de wekelijkse meting",
+    rem_col_day: "Dag",
+    rem_col_hour: "Uur",
+    rem_col_min: "Minuut",
+    rem_label: "Tijd",
+    rem_note: "De herinnering komt elke week op dit tijdstip, je kunt het hier altijd wijzigen.",
+    rem_save: "Tijd opslaan",
+    rem_saved: "Tijd opgeslagen",
+    rem_none: "Nog niet ingesteld",
     del_password_why: "Vul eerst je wachtwoord in zodat we weten dat het jouw account is, daarna gaat het verwijderen door.",
     google_signin_error: "Inloggen met Google is niet gelukt. Probeer opnieuw of log in met e-mailadres en wachtwoord.",
     cloud_reset_failed: "De link kon niet worden aangevraagd. Probeer het opnieuw.",
@@ -1419,6 +1489,16 @@
 
   /* ---------------- Turkish ---------------- */
   T.tr = {
+    rem_screen_title: "Haftalık ölçüm saati",
+    rem_trail: "Profilin → Dil ayarları → Haftalık ölçüm saati",
+    rem_col_day: "Gün",
+    rem_col_hour: "Saat",
+    rem_col_min: "Dakika",
+    rem_label: "Zaman",
+    rem_note: "Hatırlatma her hafta bu saatte gelir, buradan istediğin zaman değiştirebilirsin.",
+    rem_save: "Saati kaydet",
+    rem_saved: "Saat kaydedildi",
+    rem_none: "Henüz ayarlanmadı",
     del_password_why: "Bunun senin hesabın olduğunu doğrulamak için önce şifreni gir, sonra silme işlemi tamamlanır.",
     google_signin_error: "Google ile giriş tamamlanmadı. Tekrar dene veya e-posta ve şifrenle giriş yap.",
     cloud_reset_failed: "Bağlantı istenemedi. Tekrar dene.",
@@ -1617,6 +1697,16 @@
   };
   /* ---------------- Russian ---------------- */
   T.ru = {
+    rem_screen_title: "Время еженедельного замера",
+    rem_trail: "Твой профиль → Языковые настройки → Время еженедельного замера",
+    rem_col_day: "День",
+    rem_col_hour: "Час",
+    rem_col_min: "Минута",
+    rem_label: "Время",
+    rem_note: "Напоминание приходит каждую неделю в это время, и его можно поменять здесь в любой момент.",
+    rem_save: "Сохранить время",
+    rem_saved: "Время сохранено",
+    rem_none: "Пока не задано",
     del_password_why: "Сначала введи пароль, чтобы мы убедились, что это твой аккаунт, потом удаление пройдёт.",
     google_signin_error: "Вход через Google не завершён. Повторите попытку или войдите с почтой и паролем.",
     cloud_reset_failed: "Не удалось запросить ссылку. Повторите попытку.",
@@ -1816,6 +1906,16 @@
 
   /* ---------------- Persian ---------------- */
   T.fa = {
+    rem_screen_title: "زمان اندازه‌گیری هفتگی",
+    rem_trail: "پروفایل تو ← تنظیمات زبان ← زمان اندازه‌گیری هفتگی",
+    rem_col_day: "روز",
+    rem_col_hour: "ساعت",
+    rem_col_min: "دقیقه",
+    rem_label: "زمان",
+    rem_note: "یادآور هر هفته در این زمان می‌آید و هر وقت بخواهی از همین‌جا عوضش کن.",
+    rem_save: "ذخیره زمان",
+    rem_saved: "زمان ذخیره شد",
+    rem_none: "هنوز تنظیم نشده",
     del_password_why: "اول رمز عبور را بنویس تا مطمئن شویم حساب خودت است، بعد حذف انجام می‌شود.",
     google_signin_error: "ورود با گوگل کامل نشد. دوباره تلاش کنید یا با ایمیل و گذرواژه وارد شوید.",
     cloud_reset_failed: "درخواست پیوند ممکن نبود. دوباره تلاش کنید.",
@@ -2014,6 +2114,16 @@
   };
   /* ---------------- Chinese (Simplified) ---------------- */
   T.zh = {
+    rem_screen_title: "每周测量时间",
+    rem_trail: "你的资料 → 语言设置 → 每周测量时间",
+    rem_col_day: "日",
+    rem_col_hour: "时",
+    rem_col_min: "分",
+    rem_label: "时间",
+    rem_note: "提醒每周在这个时间到来，你可以随时在这里修改。",
+    rem_save: "保存时间",
+    rem_saved: "时间已保存",
+    rem_none: "还没设置",
     del_password_why: "先输入你的密码确认这是你的账号，然后删除就会完成。",
     google_signin_error: "未完成 Google 登录。请重试，或使用邮箱和密码登录。",
     cloud_reset_failed: "暂时无法申请链接，请重试。",
@@ -2213,6 +2323,16 @@
 
   /* ---------------- Japanese ---------------- */
   T.ja = {
+    rem_screen_title: "毎週の測定時間",
+    rem_trail: "プロフィール → 言語設定 → 毎週の測定時間",
+    rem_col_day: "日",
+    rem_col_hour: "時",
+    rem_col_min: "分",
+    rem_label: "時間",
+    rem_note: "リマインダーは毎週この時間に届きます。ここでいつでも変更できます。",
+    rem_save: "時間を保存",
+    rem_saved: "時間を保存しました",
+    rem_none: "まだ設定していません",
     del_password_why: "本人のアカウントであることを確認するため、先にパスワードを入力してください。その後、削除が完了します。",
     google_signin_error: "Google ログインが完了しませんでした。再試行するか、メールアドレスとパスワードでログインしてください。",
     cloud_reset_failed: "リンクを申請できませんでした。もう一度お試しください。",

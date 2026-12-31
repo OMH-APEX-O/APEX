@@ -1,6 +1,6 @@
 # APEX source
 
-Real source tree for the APK in the releases, as of 0.3.59.
+Real source tree for the APK in the releases, as of 0.3.60.
 
 - `app/` — the WebView layer (html, css, js, assets) exactly as it ships inside the APK's `assets/www`.
 - `android/` — the native shell: `AndroidManifest.xml`, Gradle files, `java/`, `res/`.

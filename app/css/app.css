@@ -1825,3 +1825,28 @@ body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s 
 .guide-link__body{font-size:11.5px;line-height:1.45;color:var(--muted)}
 .guide-link__chev{flex:none;color:var(--gold);font-size:18px;line-height:1}
 [dir="ltr"] .guide-link__chev{transform:scaleX(-1)}
+
+/* ---- the weekly reminder's day and time (mockup 8) ----
+   A clock that shows the choice, three columns to make it, the summary line
+   and the save button. The shell does the scheduling; this screen only picks. */
+.rem-trail{margin:2px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);text-align:center}
+.rem-clock{display:flex;justify-content:center;margin:10px 0 2px}
+.rem-clock__svg{width:190px;height:190px;overflow:visible}
+.rem-clock__face{fill:#141310;stroke:rgba(216,180,92,.35);stroke-width:1.5}
+.rem-clock__tick{stroke:rgba(216,180,92,.55);stroke-width:2;stroke-linecap:round}
+.rem-clock__hour{stroke:var(--gold-2);stroke-width:7;stroke-linecap:round;transform-box:view-box;transform-origin:100px 100px}
+.rem-clock__min{stroke:#f4f1ea;stroke-width:3.5;stroke-linecap:round;transform-box:view-box;transform-origin:100px 100px}
+.rem-clock__pin{fill:var(--gold-2)}
+.rem-time{margin:6px 0 12px;text-align:center;font-size:26px;font-weight:800;color:var(--gold-2)}
+.rem-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rem-col{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:8px 6px}
+.rem-col__title{margin:0 0 6px;font-size:11.5px;font-weight:700;color:var(--muted);text-align:center}
+.rem-col__list{max-height:186px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:none}
+.rem-col__list::-webkit-scrollbar{display:none}
+.rem-opt{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:7px 4px;border-radius:999px;cursor:pointer;text-align:center}
+.rem-opt.is-on{background:linear-gradient(180deg,#f9ecc2,#dcb85f 60%,#a8842f);color:#241a06}
+.rem-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:12px 14px;border:1px solid rgba(216,180,92,.45);border-radius:14px}
+.rem-sum__label{font-size:12px;color:var(--muted)}
+.rem-sum__value{font-size:15px;font-weight:800;color:var(--gold-2)}
+.rem-note{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:12px;line-height:1.75;color:var(--muted)}
+.rem-save{margin-top:14px}
