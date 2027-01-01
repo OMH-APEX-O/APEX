@@ -1854,3 +1854,14 @@ body.tr-settle .screen.tr-to{transform-origin:50% 50%;animation:trSettleIn .48s 
 .rem-sum__value{font-size:15px;font-weight:800;color:var(--gold-2)}
 .rem-note{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:12px;line-height:1.75;color:var(--muted)}
 .rem-save{margin-top:14px}
+
+/* ---- rolling numbers (js/roll.js) ----
+   The digits are wrapped only for the length of the roll and the plain text
+   is put back afterwards; the height is one line box so nothing shifts. */
+.roll{display:inline-block;white-space:nowrap}
+.roll__col{display:inline-block;position:relative;overflow:hidden;height:1em;line-height:1em;vertical-align:baseline}
+.roll__strip{display:block;will-change:transform}
+.roll__strip i{display:block;height:1em;line-height:1em;font-style:normal}
+.roll__strip i{display:block;height:1em;line-height:1em;font-style:normal}
+.roll__strip{height:2em}
+.roll{display:inline-block;overflow:hidden;height:1em;line-height:1em;vertical-align:baseline}

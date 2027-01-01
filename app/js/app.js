@@ -9,7 +9,7 @@
   /* The version the app reports comes from the package itself, through the
      shell, so a stale copy of this file can never make the app lie about which
      build is running. The constant below is only the fallback for a browser. */
-  var FALLBACK_VERSION = '0.3.62';
+  var FALLBACK_VERSION = '0.3.63';
   var APP_VERSION = (function () {
     try {
       var b = global.AndroidBridge;
@@ -395,6 +395,13 @@
     resetScroll();
     if (global.requestAnimationFrame) global.requestAnimationFrame(resetScroll);
     else global.setTimeout(resetScroll, 16);
+    /* every figure on the screen rolls to its new value (js/roll.js); the sweep
+       runs after the screen has painted so it sees the numbers it just drew */
+    if (global.OMHRoll && target) {
+      var sweep = function () { try { global.OMHRoll.sweep(target); } catch (e) {} };
+      if (global.requestAnimationFrame) global.requestAnimationFrame(sweep);
+      else global.setTimeout(sweep, 16);
+    }
   }
 
   /* ---------------- back ----------------

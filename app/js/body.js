@@ -157,6 +157,11 @@
   function mark(key, list) {
     return list.indexOf(key) >= 0 ? '<span class="body-card__tag">' + T('body_est_tag') + '</span>' : '';
   }
+  /* after the cards are drawn, the figures on them roll to their values */
+  function sweepRoll() {
+    try { if (global.OMHRoll) global.OMHRoll.sweep(el('screen-body') || document.body); } catch (e) {}
+  }
+
   function paintNumbers() {
     var last = latest() || {};
     var est = estimatedList(last);
@@ -208,6 +213,8 @@
     paintHero();
     paintNumbers();
     paintMeasurements();
+    if (global.requestAnimationFrame) global.requestAnimationFrame(sweepRoll);
+    else global.setTimeout(sweepRoll, 16);
   }
 
   /* ---------------- a new reading ---------------- */
