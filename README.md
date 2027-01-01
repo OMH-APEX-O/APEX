@@ -10,10 +10,11 @@ APEX تطبيق O.M.H الشخصي، ومش متاح على Google Play. كل ن
 
 ## آخر إصدار
 
-آخر نسخة هي **0.3.61**. نزّل الـ APK من صفحة [Releases](../../releases/latest)، افتح الملف، واضغط تثبيت. لو التطبيق متثبت عندك، التحديث بيتثبت فوق القديم من غير حذف، وحسابك وبياناتك بيفضلوا زي ما هما.
+آخر نسخة هي **0.3.62**. نزّل الـ APK من صفحة [Releases](../../releases/latest)، افتح الملف، واضغط تثبيت. لو التطبيق متثبت عندك، التحديث بيتثبت فوق القديم من غير حذف، وحسابك وبياناتك بيفضلوا زي ما هما.
 
 ## سجل الإصدارات
 
+- **0.3.62**: تسجيل الخروج بقى بينضّف كل حاجة على الشاشة (البروفايل والصفحة الرئيسية وبيانات جوجل الناقصة)، والرجوع من شاشة الميعاد بيرجع للتسجيل مش لبروفايل قديم، وشاشة الميعاد بتفتح من أولها.
 - **0.3.61**: ميعاد الإشعار الأسبوعي بقى بيتحدد وقت التسجيل زي الاسم والنوع، والساعة بقت ١٢ ساعة بـ ص/م، والشاشة بتفتح على الميعاد المحفوظ.
 - **0.3.60**: ميعاد قياس الأسبوع: تختار اليوم والساعة والدقيقة من الإعدادات، والإشعار الأسبوعي ييجي في الميعاد ده.
 - **0.3.59**: حذف الحساب بالإيميل بقى بيسأل كلمة السر ويكمّل الحذف لو التطبيق اتقفل واتفتح، بدل ما يقف. والحذف بيرجعك لشاشة الدخول وتقدر تسجّل بنفس الإيميل تاني.
@@ -34,9 +35,9 @@ APEX تطبيق O.M.H الشخصي، ومش متاح على Google Play. كل ن
 
 APEX is Omar's own fitness app: train, eat, progress. It is not on Google Play, and every version is downloaded straight from this repo.
 
-Latest version: **0.3.61**. Get the APK from [Releases](../../releases/latest), open it and tap Install. An update installs over the version you already have, so your account and data stay.
+Latest version: **0.3.62**. Get the APK from [Releases](../../releases/latest), open it and tap Install. An update installs over the version you already have, so your account and data stay.
 
-History: 0.1.x first build, 0.2.0 thirteen languages, 0.3.0 the in-app update check, 0.3.1 the new launcher icon, 0.3.2 the provider notice and the two social buttons, and 0.3.56 the body screen, the new-reading form, the device guide and the rebuilt update notification, 0.3.57 the measuring guide, and 0.3.58 the guide following the account gender with no toggle, 0.3.59 the account deletion asking for the password after a restart, 0.3.60 the weekly reminder day and time picker, and 0.3.61 the 12-hour clock and the weekly time set at sign-up.
+History: 0.1.x first build, 0.2.0 thirteen languages, 0.3.0 the in-app update check, 0.3.1 the new launcher icon, 0.3.2 the provider notice and the two social buttons, and 0.3.56 the body screen, the new-reading form, the device guide and the rebuilt update notification, 0.3.57 the measuring guide, and 0.3.58 the guide following the account gender with no toggle, 0.3.59 the account deletion asking for the password after a restart, 0.3.60 the weekly reminder day and time picker, 0.3.61 the 12-hour clock and the weekly time set at sign-up, and 0.3.62 the sign-out clean-up and the picker opening at its top.
 
 Convention: one release per version, tag \`vX.Y.Z\`, APK attached every time.
 

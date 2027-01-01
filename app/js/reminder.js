@@ -207,6 +207,16 @@
     if (global.OMH && global.OMH.show) global.OMH.show('profile');
   }
 
+  /* where the picker goes on back: the screen it was opened from, and never a
+     signed-in screen once the account has been signed out */
+  function back() {
+    if (!global.OMH || !global.OMH.show) return false;
+    var to = returnTo;
+    if (to === 'profile' && !(global.OMH.state && global.OMH.state.user)) to = 'auth';
+    global.OMH.show(to);
+    return true;
+  }
+
   function open(target) {
     returnTo = target === 'auth' ? 'auth' : 'profile';
     load();
@@ -223,8 +233,8 @@
     if (signRow) signRow.addEventListener('click', function () { open('auth'); });
     var googleRow = $('googleReminder');
     if (googleRow) googleRow.addEventListener('click', function () { open('auth'); });
-    var back = $('reminderBack');
-    if (back) back.addEventListener('click', function () { if (global.OMH) global.OMH.show(returnTo); });
+    var backBtn = $('reminderBack');
+    if (backBtn) backBtn.addEventListener('click', back);
     var mer = $('remMer');
     if (mer) mer.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-mer]');
@@ -235,7 +245,7 @@
     paintRow();
   }
 
-  global.OMHReminder = { init: wire, open: open, paint: paint, paintRow: paintRow, pushToShell: pushToShell };
+  global.OMHReminder = { init: wire, open: open, paint: paint, paintRow: paintRow, pushToShell: pushToShell, back: back };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();

@@ -9,7 +9,7 @@
   /* The version the app reports comes from the package itself, through the
      shell, so a stale copy of this file can never make the app lie about which
      build is running. The constant below is only the fallback for a browser. */
-  var FALLBACK_VERSION = '0.3.61';
+  var FALLBACK_VERSION = '0.3.62';
   var APP_VERSION = (function () {
     try {
       var b = global.AndroidBridge;
@@ -326,7 +326,48 @@
     }, ms + 60);
   }
 
+  /* a sign-out has to leave nothing of the account on the device screen: the
+     profile, the home card and the half-finished Google sign-up all keep their
+     last values in the DOM, so they are wiped here rather than re-rendered */
+  function clearSignedInUi() {
+    try {
+      pendingGoogle = null;
+      var gf = $('#googleFinish'); if (gf) gf.hidden = true;
+      var gn = $('#googleName'); if (gn) gn.value = '';
+      var gg = $('#googleGender'); if (gg) paintGender(gg, '');
+      var gb = $('#acceptLegalG'); if (gb) gb.checked = false;
+      var tb = document.querySelector('.tabs'); if (tb) tb.hidden = false;
+      var so = document.querySelector('.social'); if (so) so.hidden = false;
+      var orEl = document.querySelector('.or'); if (orEl) orEl.hidden = false;
+      var gp = $('#googlePassive'); if (gp) gp.hidden = true;
+      var sn = $('#signupName'); if (sn) sn.value = '';
+      var se = $('#signupEmail'); if (se) se.value = '';
+      var sp = $('#signupPassword'); if (sp) sp.value = '';
+      var sp2 = $('#signupPassword2'); if (sp2) sp2.value = '';
+      var sg = $('#signupGender'); if (sg) paintGender(sg, '');
+      var al = $('#acceptLegal'); if (al) al.checked = false;
+      var pn = $('#profileName'); if (pn) pn.textContent = '—';
+      var pe = $('#profileEmail'); if (pe) pe.textContent = '—';
+      var pa = $('#profileAvatar'); if (pa) pa.textContent = '';
+      var ni = $('#profileNameInput'); if (ni) ni.value = '';
+      var ap = $('#profileAvatarPreview'); if (ap) ap.textContent = '';
+      var ci = $('#profileCoverImg'); if (ci) ci.setAttribute('src', 'assets/cover-default.jpg');
+      var pv = $('#profileVerified'); if (pv) pv.hidden = true;
+      var hn = $('#homeName'); if (hn) hn.textContent = '—';
+      var ha = $('#homeAvatar'); if (ha) ha.textContent = '';
+      var hcv = $('#homeCoverImg'); if (hcv) hcv.setAttribute('src', 'assets/cover-default.jpg');
+      setError($('#loginError'), '');
+      setError($('#signupError'), '');
+      setError($('#googleFinishError'), '');
+    } catch (e) {}
+  }
+
+  /* screens that only make sense with an account behind them: after a sign-out
+     none of them may be reachable, however the user gets back to them */
+  var NEEDS_USER = { home: 1, profile: 1, body: 1, bodyInfo: 1, bodyNew: 1, measure: 1 };
+
   function show(name) {
+    if (NEEDS_USER[name] && !state.user) name = 'auth';
     if (name === 'body') { try { OMHBody.load(); OMHBody.paint(); } catch (e) {} }
     /* the auth screen scrolls on a small phone: start it at the top so the logo
        is never half off-screen when the screen opens */
@@ -336,12 +377,24 @@
     var target = document.getElementById('screen-' + (SCREEN_ALIAS[name] || name));
     /* never end with nothing on top: an unknown name falls back to sign-in */
     if (!target) target = document.getElementById('screen-auth');
-    if (target) target.classList.add('is-active');
+    if (target) { target.classList.add('is-active'); try { target.scrollTop = 0; } catch (e) {} }
     var trName = (from && from.id === 'screen-intro' && TR_HANDOFF) ? TR_HANDOFF : '';
     runTransition(from, target, trName);
     state.screen = name;
     if (name !== 'verify') stopVerifyPoll();
-    try { window.scrollTo(0, 0); } catch (e) {}
+    /* a screen must open at its own top: the page and the screen both carry a
+       scroll offset, and a screen opened from the bottom of a long form (the
+       sign-up form is the long one) would otherwise start half way down. The
+       second pass runs after layout, because the browser can restore a scroll
+       offset of its own when the active screen changes. */
+    var resetScroll = function () {
+      try { window.scrollTo(0, 0); } catch (e) {}
+      try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+      if (target) { try { target.scrollTop = 0; } catch (e) {} }
+    };
+    resetScroll();
+    if (global.requestAnimationFrame) global.requestAnimationFrame(resetScroll);
+    else global.setTimeout(resetScroll, 16);
   }
 
   /* ---------------- back ----------------
@@ -391,7 +444,12 @@
     if (global.OMHDelete && global.OMHDelete.back && global.OMHDelete.back()) { backArmedUntil = 0; return true; }
     if (state.screen === 'bodyNew') { show('body'); backArmedUntil = 0; return true; }
     if (state.screen === 'measure') { show('bodyInfo'); backArmedUntil = 0; return true; }
-    if (state.screen === 'reminder') { show('profile'); backArmedUntil = 0; return true; }
+    if (state.screen === 'reminder') {
+      if (global.OMHReminder && global.OMHReminder.back) global.OMHReminder.back();
+      else show(state.user ? 'profile' : 'auth');
+      backArmedUntil = 0;
+      return true;
+    }
     if (state.screen === 'bodyInfo') { show(state.bodyInfoReturn === 'bodyNew' ? 'bodyNew' : 'body'); backArmedUntil = 0; return true; }
     if (state.screen === 'body') { show('home'); backArmedUntil = 0; return true; }
     if (state.screen === 'profile') { show('home'); backArmedUntil = 0; return true; }
@@ -1379,6 +1437,7 @@
       state.pw = '';
       state.verified = false;
       state.resendAt = 0;
+      clearSignedInUi();
       $('#loginPassword').value = '';
       setError($('#loginError'), '');
       setTab('login');
